@@ -440,7 +440,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">联系人名称为 1-64 个字符，且不能以 rand1 或 randpay: 开头</string>
+    <string name="contacts_name_rule">联系人名称为 1-64 个字符，且不能以 rand1、rand2、rand3 或 randpay: 开头</string>
     <string name="contacts_needs_address">联系人需要地址</string>
     <string name="contacts_name_exists">已存在名为 %1$s 的联系人</string>
     <string name="contacts_address_saved_as">此地址已保存为 %1$s</string>

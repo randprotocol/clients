@@ -473,7 +473,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1 அல்லது randpay: எனத் தொடங்கக் கூடாது</string>
+    <string name="contacts_name_rule">தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1, rand2, rand3 அல்லது randpay: எனத் தொடங்கக் கூடாது</string>
     <string name="contacts_needs_address">தொடர்புக்கு ஒரு முகவரி தேவை</string>
     <string name="contacts_name_exists">%1$s என்ற பெயரில் ஒரு தொடர்பு உள்ளது</string>
     <string name="contacts_address_saved_as">இந்த முகவரி ஏற்கெனவே %1$s எனச் சேமிக்கப்பட்டுள்ளது</string>

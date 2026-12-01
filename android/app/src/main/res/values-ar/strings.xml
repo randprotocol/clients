@@ -480,7 +480,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو randpay:</string>
+    <string name="contacts_name_rule">اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو rand2 أو rand3 أو randpay:</string>
     <string name="contacts_needs_address">تحتاج جهة الاتصال إلى عنوان</string>
     <string name="contacts_name_exists">توجد جهة اتصال باسم %1$s</string>
     <string name="contacts_address_saved_as">هذا العنوان محفوظ بالفعل باسم %1$s</string>

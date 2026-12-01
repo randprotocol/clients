@@ -440,7 +440,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">連絡先の名前は1〜64文字で、rand1 や randpay: で始めることはできません</string>
+    <string name="contacts_name_rule">連絡先の名前は1〜64文字で、rand1、rand2、rand3 や randpay: で始めることはできません</string>
     <string name="contacts_needs_address">連絡先にはアドレスが必要です</string>
     <string name="contacts_name_exists">%1$s という連絡先は既に存在します</string>
     <string name="contacts_address_saved_as">このアドレスは既に %1$s として保存されています</string>

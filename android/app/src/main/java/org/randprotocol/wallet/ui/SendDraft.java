@@ -29,7 +29,9 @@ public final class SendDraft {
 
         public static RecipientKind of(String text) {
             String s = text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
-            if (s.startsWith("rand1")) return ADDRESS;
+            // Any address kind (fullnode issue #217): rand1 ML-KEM-768, rand2 ML-KEM-1024,
+            // rand3 X25519 + ML-KEM-1024. Whether the chain admits rand2/rand3 is the node's rule.
+            if (Contacts.looksLikeAddress(s)) return ADDRESS;
             if (s.startsWith("randpay:")) return LINK;
             return NAME;
         }

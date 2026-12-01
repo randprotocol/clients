@@ -440,7 +440,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">연락처 이름은 1~64자이며 rand1 또는 randpay:로 시작할 수 없습니다</string>
+    <string name="contacts_name_rule">연락처 이름은 1~64자이며 rand1, rand2, rand3 또는 randpay:로 시작할 수 없습니다</string>
     <string name="contacts_needs_address">연락처에는 주소가 필요합니다</string>
     <string name="contacts_name_exists">%1$s(이)라는 연락처가 이미 있습니다</string>
     <string name="contacts_address_saved_as">이 주소는 이미 %1$s(으)로 저장되어 있습니다</string>

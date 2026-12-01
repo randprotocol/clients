@@ -72,6 +72,11 @@ public class SendLinkTest {
         assertEquals(SendDraft.RecipientKind.LINK, SendDraft.RecipientKind.of("randpay:rand1abc?amount=1"));
         assertEquals(SendDraft.RecipientKind.LINK, SendDraft.RecipientKind.of("RANDPAY:rand1abc"));
         assertEquals(SendDraft.RecipientKind.NAME, SendDraft.RecipientKind.of("alice"));
+        // rand2 (ML-KEM-1024) and rand3 (X25519 + ML-KEM-1024) addresses, fullnode issue #217.
+        assertEquals(SendDraft.RecipientKind.ADDRESS, SendDraft.RecipientKind.of("rand2abc"));
+        assertEquals(SendDraft.RecipientKind.ADDRESS, SendDraft.RecipientKind.of(" Rand3abc "));
+        assertEquals(SendDraft.RecipientKind.LINK, SendDraft.RecipientKind.of("randpay:rand3abc?amount=1"));
+        assertEquals(SendDraft.RecipientKind.NAME, SendDraft.RecipientKind.of("rand4abc"));
     }
 
     @Test
