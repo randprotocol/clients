@@ -22,8 +22,9 @@
 // (ML-KEM-1024) and `rand3` (X25519 + ML-KEM-1024) addresses can be shown, copied and linked
 // (fullnode issue #217): every kind receives into this wallet, but the chain admits payments to the
 // newer two only after a network upgrade, which the note there says. They are longer, so a QR of
-// their link holds less memo (level M, version 40: about 116 ASCII bytes beside a rand2 address,
-// 66 beside a rand3 one); past that the QR gives way to the same too-long notice as ever.
+// their link holds less memo (level M, version 40, beside `amount=1`: about 116 ASCII bytes with
+// the longest rand2 address, 72 with the longest rand3 one — web/wallet's real-core test pins
+// them); past that the QR gives way to the same too-long notice as ever.
 import { h, raw, on } from '../lib/dom.js';
 import { t } from '../i18n.js';
 import { icons } from '../lib/icons.js';
@@ -283,6 +284,9 @@ registerScreen('receive', {
         fpEl.textContent = fingerprint;
         root.querySelector('[data-role="fingerprint-row"]').removeAttribute('hidden');
       } else if (ctx.backend.address && typeof ctx.backend.address.fingerprint === 'function') {
+        // Never the previous kind's fingerprint beside this address, not even for a moment.
+        fpEl.textContent = '';
+        root.querySelector('[data-role="fingerprint-row"]').setAttribute('hidden', '');
         ctx.backend.address.fingerprint(address).then((fp) => {
           if (!ctx.isCurrent() || address !== next) return;
           fpEl.textContent = fp;
@@ -301,6 +305,8 @@ registerScreen('receive', {
           const res = await kemAddressOf(scheme);
           kind = { address: String(res.address), fingerprint: res.fingerprint ? String(res.fingerprint) : null };
           kindCache.set(scheme, kind);
+          // The user picked another kind while this one was being derived: that choice stands.
+          if ((select || evt.target).value !== scheme) return;
         } catch (err) {
           if (!ctx.isCurrent()) return;
           ctx.toast((err && err.message) || t('Something went wrong.'), { kind: 'negative' });
