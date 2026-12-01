@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "证明由你的证明器生成；这部手机会在发送任何内容之前检查它。请保持应用打开——关闭应用会丢失此证明，且不会发送任何内容。",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "无法打开你的证明器配对信息。请在设置中重新配对该证明器。",
     "Your secret key": "你的私密密钥",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "联系人名称为 1-64 个字符，且不能以 rand1 或 randpay: 开头",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "联系人名称为 1-64 个字符，且不能以 rand1、rand2、rand3 或 randpay: 开头",
     "a contact named %@ exists": "已存在名为 %@ 的联系人",
     "a contact needs an address": "联系人需要地址",
     "a spend key is 64 hex characters, or a wallet.key.json": "花费密钥是 64 个十六进制字符，或一个 wallet.key.json 文件",

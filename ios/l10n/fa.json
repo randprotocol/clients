@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "اثبات‌گر شما اثبات را می‌سازد؛ این گوشی پیش از ارسال هر چیزی آن را بررسی می‌کند. برنامه را باز نگه دارید — بستن آن این اثبات را از بین می‌برد و چیزی ارسال نمی‌شود.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "جفت‌سازی اثبات‌گر شما باز نشد. اثبات‌گر را دوباره در تنظیمات جفت کنید.",
     "Your secret key": "کلید مخفی شما",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1 یا randpay: شروع شود",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1، rand2، rand3 یا randpay: شروع شود",
     "a contact named %@ exists": "مخاطبی با نام %@ وجود دارد",
     "a contact needs an address": "مخاطب به یک آدرس نیاز دارد",
     "a spend key is 64 hex characters, or a wallet.key.json": "کلید خرج 64 نویسه‌ی هگز است، یا یک wallet.key.json",

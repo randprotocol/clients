@@ -334,7 +334,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "Dein Prover erstellt den Beweis; dieses Telefon prüft ihn, bevor etwas gesendet wird. Lass die App geöffnet – schließt du sie, geht dieser Beweis verloren, und nichts wird gesendet.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "Die Kopplung deines Provers konnte nicht geöffnet werden. Kopple den Prover in den Einstellungen erneut.",
     "Your secret key": "Dein geheimer Schlüssel",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1 oder randpay: beginnen",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1, rand2, rand3 oder randpay: beginnen",
     "a contact named %@ exists": "ein Kontakt namens %@ existiert bereits",
     "a contact needs an address": "ein Kontakt braucht eine Adresse",
     "a spend key is 64 hex characters, or a wallet.key.json": "ein Ausgabeschlüssel ist 64 Hex-Zeichen lang oder eine wallet.key.json",

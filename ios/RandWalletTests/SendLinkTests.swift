@@ -17,6 +17,11 @@ final class SendLinkTests: XCTestCase {
         XCTAssertEqual(RecipientKind("randpay:rand1abc?amount=1"), .link)
         XCTAssertEqual(RecipientKind("RANDPAY:rand1abc"), .link)
         XCTAssertEqual(RecipientKind("alice"), .name)
+        // rand2 (ML-KEM-1024) and rand3 (X25519 + ML-KEM-1024) addresses, fullnode issue #217.
+        XCTAssertEqual(RecipientKind("rand2abc"), .address)
+        XCTAssertEqual(RecipientKind(" Rand3abc "), .address)
+        XCTAssertEqual(RecipientKind("randpay:rand3abc?amount=1"), .link)
+        XCTAssertEqual(RecipientKind("rand4abc"), .name)
     }
 
     func testALinkFillsAnEmptyAmountAndMemo() {
@@ -190,6 +195,27 @@ final class SendLinkTests: XCTestCase {
         XCTAssertNil(ReceiveLinkRules.linkMemo("hi", envelopeBytes: 1024))
         XCTAssertNil(ReceiveLinkRules.linkMemo("", envelopeBytes: 1860))
         XCTAssertEqual(ReceiveLinkRules.linkMemo("hi", envelopeBytes: 1860), "hi")
+    }
+
+    /// Fullnode issue #217, on the real core: this wallet's rand2 (ML-KEM-1024) and rand3
+    /// (X25519 + ML-KEM-1024) addresses resolve as an address, a link and a contact, like rand1;
+    /// a prefix that disagrees with its key is refused.
+    func testResolveRand2AndRand3Recipients() throws {
+        let w = try RandCore.keygen()
+        var book = ContactBook()
+        for (scheme, prefix) in [("ml-kem-1024", "rand2"), ("x25519-ml-kem-1024", "rand3")] {
+            let k = try XCTUnwrap(try RandCore.call("kem_address", ["spend_key": w.spendKey, "scheme": scheme]) as? [String: Any])
+            let address = try XCTUnwrap(k["address"] as? String)
+            XCTAssertTrue(address.hasPrefix(prefix))
+            XCTAssertTrue(try RandCore.parseAddress(address).valid)
+            try book.add(name: "c-\(prefix)", address: address)
+            XCTAssertEqual(try SendLinkRules.resolve(address, contacts: book).name, "c-\(prefix)")
+            XCTAssertEqual(try SendLinkRules.resolve("randpay:\(address)?amount=1", contacts: book).address, address)
+            XCTAssertEqual(try SendLinkRules.resolve("c-\(prefix)", contacts: book).address, address)
+        }
+        let mismatched = "rand2" + w.address.dropFirst(5)
+        XCTAssertFalse(try RandCore.parseAddress(mismatched).valid)
+        XCTAssertThrowsError(try SendLinkRules.resolve(mismatched, contacts: book))
     }
 
     /// Resolution in the CLI's order: address, link, contact name.

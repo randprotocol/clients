@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "證明由你的證明器生成；這部手機會在傳送任何東西之前檢查它。請保持應用程式開啟：關閉它會令此證明遺失，亦不會傳送任何東西。",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "無法打開你的證明器配對資料。請在設定中重新配對該證明器。",
     "Your secret key": "你的秘密私鑰",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "聯絡人名稱為 1 至 64 個字元，且不能以 rand1 或 randpay: 開頭",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "聯絡人名稱為 1 至 64 個字元，且不能以 rand1、rand2、rand3 或 randpay: 開頭",
     "a contact named %@ exists": "已有名為 %@ 的聯絡人",
     "a contact needs an address": "聯絡人需要地址",
     "a spend key is 64 hex characters, or a wallet.key.json": "花費私鑰為 64 個十六進位字元，或 wallet.key.json 檔案",

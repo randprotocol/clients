@@ -2,7 +2,7 @@ import XCTest
 @testable import RandWallet
 
 /// The contact rules (spec 2026-09-26 §3.3), word for word the CLI's and the shared UI's
-/// (`ui/lib/contacts.js`): a name is 1–64 characters, never starts with `rand1` or `randpay:` in
+/// (`ui/lib/contacts.js`): a name is 1–64 characters, never starts with `rand1`/`rand2`/`rand3` or `randpay:` in
 /// any case, is unique, and an address lives under one name only.
 final class ContactsTests: XCTestCase {
     private let a1 = "rand1" + String(repeating: "A", count: 40)
@@ -10,13 +10,17 @@ final class ContactsTests: XCTestCase {
 
     func testNameRules() {
         let rule = ContactBook.nameRule
-        XCTAssertEqual(rule, "a contact name is 1-64 characters and cannot start with rand1 or randpay:")
+        XCTAssertEqual(rule, "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:")
         XCTAssertEqual(ContactBook.checkName(""), rule)
         XCTAssertEqual(ContactBook.checkName(String(repeating: "x", count: 65)), rule)
         XCTAssertNil(ContactBook.checkName(String(repeating: "x", count: 64)))
         XCTAssertEqual(ContactBook.checkName("rand1alice"), rule)
         XCTAssertEqual(ContactBook.checkName("RAND1alice"), rule)
         XCTAssertEqual(ContactBook.checkName("RandPay:alice"), rule)
+        // Every address kind (fullnode issue #217), in any case; rand4 and other rand… names are names.
+        XCTAssertEqual(ContactBook.checkName("rand2alice"), rule)
+        XCTAssertEqual(ContactBook.checkName("RAND3alice"), rule)
+        XCTAssertNil(ContactBook.checkName("rand4"))
         XCTAssertNil(ContactBook.checkName("randy"))
         XCTAssertNil(ContactBook.checkName("alice"))
         // Characters as the CLI counts them (Unicode scalars): 64 two-byte letters are fine.

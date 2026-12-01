@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "증명은 프루버가 만들고, 이 휴대폰은 무엇이든 전송하기 전에 증명을 확인합니다. 앱을 열어 두세요 — 닫으면 이 증명을 잃으며 아무것도 전송되지 않습니다.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "프루버의 페어링 정보를 열 수 없습니다. 설정에서 프루버를 다시 페어링하세요.",
     "Your secret key": "비밀 키",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "연락처 이름은 1~64자이며 rand1 또는 randpay:로 시작할 수 없습니다",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "연락처 이름은 1~64자이며 rand1, rand2, rand3 또는 randpay:로 시작할 수 없습니다",
     "a contact named %@ exists": "%@(이)라는 연락처가 이미 있습니다",
     "a contact needs an address": "연락처에는 주소가 필요합니다",
     "a spend key is 64 hex characters, or a wallet.key.json": "지출 키는 16진수 64자 또는 wallet.key.json 파일입니다",

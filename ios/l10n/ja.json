@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "証明はプルーバーが作成し、このスマートフォンが何かを送信する前に検証します。アプリを開いたままにしてください — 閉じるとこの証明は失われ、何も送信されません。",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "プルーバーのペアリング情報を開けませんでした。設定でプルーバーをもう一度ペアリングしてください。",
     "Your secret key": "秘密鍵",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "連絡先の名前は1〜64文字で、rand1 や randpay: で始めることはできません",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "連絡先の名前は1〜64文字で、rand1、rand2、rand3 や randpay: で始めることはできません",
     "a contact named %@ exists": "%@ という連絡先は既に存在します",
     "a contact needs an address": "連絡先にはアドレスが必要です",
     "a spend key is 64 hex characters, or a wallet.key.json": "支出キーは16進数64文字、または wallet.key.json です",

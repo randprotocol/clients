@@ -6,7 +6,7 @@ import Security
 /// The rules are the CLI's (`randprotocol-client/src/contacts.rs`) and the shared UI's
 /// (`ui/lib/contacts.js`), word for word in the refusals:
 ///   * a name is 1–64 characters (Unicode scalars, as Rust counts `chars`) and does not start with
-///     `rand1` or `randpay:` in any case — a name that looked like an address or a link would make
+///     `rand1`, `rand2`, `rand3` (any address kind, fullnode issue #217) or `randpay:` in any case — a name that looked like an address or a link would make
 ///     "is this a name or a recipient?" ambiguous in the send field;
 ///   * a name is unique;
 ///   * an address lives under one name only, so the confirmation line can never name the wrong one.
@@ -25,7 +25,17 @@ struct ContactBook: Equatable {
         var errorDescription: String? { message }
     }
 
-    static var nameRule: String { String(localized: "a contact name is 1-64 characters and cannot start with rand1 or randpay:") }
+    static var nameRule: String { String(localized: "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:") }
+
+    /// Every shielded-address prefix (fullnode issue #217): rand1 ML-KEM-768 (the wallet's own),
+    /// rand2 ML-KEM-1024, rand3 X25519 + ML-KEM-1024.
+    static let addressPrefixes = ["rand1", "rand2", "rand3"]
+
+    /// Whether `text` starts like an address of any kind, in any case.
+    static func looksLikeAddress(_ text: String) -> Bool {
+        let lower = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return addressPrefixes.contains { lower.hasPrefix($0) }
+    }
 
     private(set) var entries: [String: String] = [:]
 
@@ -37,7 +47,7 @@ struct ContactBook: Equatable {
     static func checkName(_ name: String) -> String? {
         let chars = name.unicodeScalars.count
         let lower = name.lowercased()
-        if chars == 0 || chars > 64 || lower.hasPrefix("rand1") || lower.hasPrefix("randpay:") { return nameRule }
+        if chars == 0 || chars > 64 || Self.looksLikeAddress(lower) || lower.hasPrefix("randpay:") { return nameRule }
         return nil
     }
 
