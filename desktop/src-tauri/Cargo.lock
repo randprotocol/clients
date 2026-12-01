@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "bridge-codec"
-version = "0.8.8"
+version = "0.8.9"
 
 [[package]]
 name = "brotli"
@@ -1025,6 +1025,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "curve25519-dalek"
+version = "5.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "curve25519-dalek-derive",
+ "fiat-crypto",
+ "rustc_version",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek-derive"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "darling"
 version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1483,6 +1509,12 @@ dependencies = [
  "rand_core 0.10.1",
  "subtle",
 ]
+
+[[package]]
+name = "fiat-crypto"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "field-offset"
@@ -3934,7 +3966,7 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
 name = "randprotocol-core"
-version = "0.8.8"
+version = "0.8.9"
 dependencies = [
  "bincode",
  "blake3",
@@ -3954,7 +3986,7 @@ dependencies = [
 
 [[package]]
 name = "randprotocol-msig"
-version = "0.8.8"
+version = "0.8.9"
 dependencies = [
  "getrandom 0.2.17",
  "getrandom 0.4.3",
@@ -3968,7 +4000,7 @@ dependencies = [
 
 [[package]]
 name = "randprotocol-prover"
-version = "0.8.8"
+version = "0.8.9"
 dependencies = [
  "anyhow",
  "axum",
@@ -3998,7 +4030,7 @@ dependencies = [
 
 [[package]]
 name = "randprotocol-zkvm"
-version = "0.8.8"
+version = "0.8.9"
 dependencies = [
  "chacha20",
  "chacha20poly1305",
@@ -4027,6 +4059,9 @@ dependencies = [
  "sbpf-core",
  "serde",
  "serde_json",
+ "sha3 0.11.0",
+ "x25519-dalek",
+ "zeroize",
 ]
 
 [[package]]
@@ -6649,6 +6684,17 @@ dependencies = [
  "libc",
  "once_cell",
  "pkg-config",
+]
+
+[[package]]
+name = "x25519-dalek"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
+dependencies = [
+ "curve25519-dalek",
+ "rand_core 0.10.1",
+ "zeroize",
 ]
 
 [[package]]
