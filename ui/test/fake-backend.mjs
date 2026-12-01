@@ -180,9 +180,19 @@ function createBackend(initial = {}, overrides = {}) {
       if (!state.wallet) throw new Error('no wallet');
       return { address: state.wallet.address, pk: state.wallet.pk };
     },
+    // Any kind of address (fullnode issue #217): `rand1`, `rand2` or `rand3`.
     parseAddress: (address) => {
-      const valid = typeof address === 'string' && address.startsWith('rand1') && address.length >= 45;
+      const valid = typeof address === 'string' && /^rand[123]/.test(address) && address.length >= 45;
       return valid ? { valid: true } : { valid: false, reason: 'not a rand1 address' };
+    },
+    // OPTIONAL: this wallet's address of another kind. NOT a real derivation: the rand1 address
+    // with its prefix swapped and a scheme tag, enough for a screen to tell the kinds apart.
+    kemAddress: (scheme) => {
+      if (!state.wallet) throw new Error('no wallet');
+      const prefix = { 'ml-kem-768': 'rand1', 'ml-kem-1024': 'rand2', 'x25519-ml-kem-1024': 'rand3' }[scheme];
+      if (!prefix) throw new Error(`${JSON.stringify(scheme)} is not a KEM scheme`);
+      const address = prefix === 'rand1' ? state.wallet.address : `${prefix}${state.wallet.address.slice(5)}${prefix === 'rand2' ? 'm' : 'x'.repeat(4)}`;
+      return { address, scheme, prefix, fingerprint: fakeFingerprint(address) };
     },
     viewingKey: () => `vk-${state.wallet ? state.wallet.pk : ''}`,
     exportSpendKey: () => `sk-${state.wallet ? state.wallet.pk : ''}`,
@@ -378,7 +388,7 @@ function createBackend(initial = {}, overrides = {}) {
   // OPTIONAL in the contract (ui/backend.js): the address-sharing formats. The link grammar here
   // is the real one's shape (`randpay:<address>[?amount=…&asset=…&memo=…]`, percent-encoded
   // memo) without its checks beyond what the screens' tests lean on.
-  const isAddress = (a) => typeof a === 'string' && a.startsWith('rand1') && a.length >= 45;
+  const isAddress = (a) => typeof a === 'string' && /^rand[123]/.test(a) && a.length >= 45;
   const addressDefs = {
     fingerprint: (a) => {
       if (!isAddress(a)) throw new Error('address: not a shielded address');
@@ -412,8 +422,8 @@ function createBackend(initial = {}, overrides = {}) {
     list: () => [...state.contacts.keys()].sort().map((name) => ({ name, address: state.contacts.get(name) })),
     add: (name, address) => {
       const lower = String(name).toLowerCase();
-      if (!name || [...String(name)].length > 64 || lower.startsWith('rand1') || lower.startsWith('randpay:')) {
-        throw new Error('a contact name is 1-64 characters and cannot start with rand1 or randpay:');
+      if (!name || [...String(name)].length > 64 || /^rand[123]/.test(lower) || lower.startsWith('randpay:')) {
+        throw new Error('a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:');
       }
       if (!isAddress(address)) throw new Error('not a shielded address');
       if (state.contacts.has(name)) throw new Error(`a contact named ${name} exists`);

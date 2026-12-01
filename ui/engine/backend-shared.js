@@ -1145,9 +1145,24 @@ export function makeSharedBackend({
     async parseAddress(address) {
       const answer = await c.parseAddress(String(address || ''));
       // The core says `error`; the contract's screens read `reason`.
+      // Any kind of address (fullnode issue #217): `prefix` is `rand1`, `rand2` or `rand3`, and
+      // `scheme` the core's name for its KEM.
       return answer && answer.valid
-        ? { valid: true, pk: answer.pk }
+        ? { valid: true, pk: answer.pk, prefix: answer.prefix ?? null, scheme: answer.scheme ?? null }
         : { valid: false, reason: answer && answer.error ? translateCoreError(answer.error) : t('not a shielded address') };
+    },
+
+    /**
+     * OPTIONAL in the contract: this wallet's address of another kind (fullnode issue #217) —
+     * `scheme` `'ml-kem-768'` (the `rand1` one `info()` already gives), `'ml-kem-1024'` (`rand2`)
+     * or `'x25519-ml-kem-1024'` (`rand3`) → `{address, scheme, prefix, fingerprint}`. All three
+     * receive into this wallet (the scan opens every kind); only shown on request, never a
+     * default. Needs the unlocked session: the core derives it from the spend key.
+     */
+    async kemAddress(scheme) {
+      const u = await requireUnlocked();
+      const res = await c.call('kem_address', { spend_key: u.spend_key, scheme: String(scheme || '') });
+      return { address: String(res.address), scheme: String(res.scheme), prefix: String(res.prefix), fingerprint: String(res.fingerprint) };
     },
 
     async viewingKey() {

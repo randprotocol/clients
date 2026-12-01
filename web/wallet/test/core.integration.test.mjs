@@ -405,6 +405,68 @@ test('contacts: a real address is saved; something the core cannot parse is not'
   await assert.rejects(backend.contacts.add('nobody', 'rand1nope'));
 });
 
+// ------------------------------------------- address kinds (fullnode issue #217) on the real core --
+// `rand1` ML-KEM-768 (the wallet's own, always the default), `rand2` ML-KEM-1024 and `rand3`
+// X25519 + ML-KEM-1024. Vectors: fullnode `address-sharing.json`, `kem_addresses` (spend key [7; 8]).
+const KEM_VECTORS = new URL('../../../core/vendor/fullnode/crates/randprotocol-core/tests/vectors/address-sharing.json', import.meta.url);
+
+test('address kinds: the real core reads, fingerprints and links every kind, and refuses a mismatched prefix', { skip: skip || (!existsSync(KEM_VECTORS) && 'the fullnode submodule is not checked out') }, async () => {
+  const { backend } = await build();
+  const own = await backend.wallet.create(PASSWORD);
+  assert.ok(own.address.startsWith('rand1'), 'a new wallet’s address is rand1');
+  const rows = JSON.parse(readFileSync(KEM_VECTORS, 'utf8')).kem_addresses;
+  assert.equal(rows.length, 3);
+  for (const row of rows) {
+    const parsed = await backend.wallet.parseAddress(row.address);
+    assert.equal(parsed.valid, true, row.prefix);
+    assert.equal(parsed.prefix, row.prefix);
+    assert.equal(parsed.scheme, row.scheme);
+    assert.equal(await backend.address.fingerprint(row.address), row.fingerprint);
+    const link = await backend.address.formatLink({ address: row.address, amount: '1', memo: 'hi' });
+    assert.equal((await backend.address.parseLink(link)).address, row.address);
+    await backend.contacts.add(`c-${row.prefix}x`, row.address);
+  }
+  // A prefix that names one scheme over another scheme's key is refused, never read as either.
+  const wrong = rows[2].address.replace(/^rand3/, 'rand2');
+  const refused = await backend.wallet.parseAddress(wrong);
+  assert.equal(refused.valid, false);
+  await assert.rejects(backend.address.formatLink({ address: wrong }));
+  await assert.rejects(backend.contacts.add('wrong', wrong));
+  // This wallet's own rand2 / rand3 addresses: on request only, each a valid address of its kind.
+  for (const [scheme, prefix] of [['ml-kem-1024', 'rand2'], ['x25519-ml-kem-1024', 'rand3']]) {
+    const k = await backend.wallet.kemAddress(scheme);
+    assert.ok(k.address.startsWith(prefix), scheme);
+    assert.equal(k.prefix, prefix);
+    assert.equal(k.fingerprint, await backend.address.fingerprint(k.address));
+    assert.equal((await backend.wallet.parseAddress(k.address)).valid, true);
+  }
+  assert.equal((await backend.wallet.kemAddress('ml-kem-768')).address, own.address);
+  assert.equal((await backend.wallet.info()).address, own.address, 'still rand1 by default');
+});
+
+test('address kinds: the receive QR (level M, ui/lib/qr.js) holds a memo up to its budget and refuses one past it', { skip: skip || (!existsSync(KEM_VECTORS) && 'the fullnode submodule is not checked out') }, async () => {
+  const { encodeBytes } = await import('../../../ui/lib/qr.js');
+  const { backend } = await build();
+  await backend.wallet.create(PASSWORD);
+  const rows = JSON.parse(readFileSync(KEM_VECTORS, 'utf8')).kem_addresses;
+  const fits = async (address, memo) => {
+    const uri = await backend.address.formatLink({ address, amount: '1', memo });
+    try { encodeBytes(new TextEncoder().encode(uri), 1, 'M'); return true; } catch { return false; }
+  };
+  // The longest address of each kind, `amount=1`: unreserved-ASCII and percent-encoded budgets.
+  // rand1 and rand2 are fullnode's qr.rs figures exactly; rand3 measures 72 / 24 here against
+  // qr.rs's 66 / 22 (the Rust encoder segments the link differently) — either way, past the
+  // budget the receive screen shows its too-long notice instead of a QR.
+  for (const [prefix, ascii, encoded] of [['rand1', 510, 214], ['rand2', 116, 38], ['rand3', 72, 24]]) {
+    const { address } = rows.find((r) => r.prefix === prefix);
+    assert.equal(await fits(address, ''), true, `${prefix}: the bare link fits`);
+    assert.equal(await fits(address, 'x'.repeat(ascii)), true, `${prefix}: ${ascii} ASCII bytes fit`);
+    assert.equal(await fits(address, ' '.repeat(encoded)), true, `${prefix}: ${encoded} encoded bytes fit`);
+    if (ascii < 510) assert.equal(await fits(address, 'x'.repeat(ascii + 1)), false, `${prefix}: one more does not`);
+    assert.equal(await fits(address, ' '.repeat(encoded + 1)), false, `${prefix}: one more encoded byte does not`);
+  }
+});
+
 // -------------------------------------------- delegated proving (plan 2026-09-28, Task 3) -----
 // `parse_prover_link` and `prover_fingerprint` against the REAL core, on a link built here from a
 // known key: 1 184 bytes of 0x07 (the parser checks only the length; it need not be a valid

@@ -499,7 +499,7 @@ registerScreen('send', {
       } else if (next === 'proving') paintProving();
       else if (next === 'failed') {
         const err = attached && attached.error;
-        stepEl.innerHTML = failedStepMarkup(explainProvingError(err), { resumable: resumableFailure(err) });
+        stepEl.innerHTML = failedStepMarkup(explainProvingError(err, { to: draft.recipient && draft.recipient.address }), { resumable: resumableFailure(err) });
       }
       else if (next === 'unknown') paintUnknown();
       paintIndicator();

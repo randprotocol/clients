@@ -82,7 +82,7 @@
  * `time` is a unix timestamp in **seconds** (`lastSyncMs` and every other `*Ms` field is
  * milliseconds, as named). These further fields are **OPTIONAL** — a backend may supply none of
  * them, and every screen renders each one only when it is present:
- *  - `address?` — the counterparty's shielded address (`rand1…`).
+ *  - `address?` — the counterparty's shielded address (`rand1…`, or `rand2…` / `rand3…`).
  *  - `block?`   — the block height the transaction landed in.
  *  - `fee?`     — the fee paid, a units string in the *native* asset (index 0).
  *  - `txKey?`   — the transaction key. A secret: it must never reach a URL, storage, the console,
@@ -113,7 +113,8 @@
  * ---- sending (task 1.5) ----
  *
  * A **send request** is `{asset, to, amount, memo?}` — `asset` an asset index, `to` a `rand1…`
- * address (never a link or a contact name: the screen resolves those first), `amount` a units
+ * address, or a `rand2…` / `rand3…` one (fullnode issue #217: the chain admits those only from a
+ * KEM activation height, and the node refuses the payment before it) (never a link or a contact name: the screen resolves those first), `amount` a units
  * string **in units of `asset`**, `memo` the text sealed with the payment (`''` or absent for
  * none; at most 510 UTF-8 bytes, and only on a chain whose `send.limits()` reports an envelope
  * size — the core refuses a memo on any other chain before proving). Every index can be transferred: chain 14's
@@ -423,7 +424,7 @@
  *       out.
  *  - `contacts?` — a whole OPTIONAL GROUP, the address book (ui/lib/contacts.js; stored under
  *    `contacts` beside the other keys, cleared by a wipe), with the CLI's rules: a name is 1–64
- *    characters, never starts with `rand1`/`randpay:` in any case, is unique, and an address lives
+ *    characters, never starts with `rand1`/`rand2`/`rand3`/`randpay:` in any case, is unique, and an address lives
  *    under one name. `list()` → `[{name, address}]` by name; `add(name, address)` (the address is
  *    checked by the core first); `remove(name)`; `nameOf(address)` / `addressOf(name)` → string or
  *    `null`. Rejections carry the CLI's sentences.
@@ -444,6 +445,12 @@
  *    outside its own object (a BroadcastChannel, a port, a watcher). The shell calls it from
  *    `destroy()`, last, after the wallet session has ended; it must be idempotent and must not
  *    throw. A disposed backend is not required to keep working.
+ *  - `wallet.kemAddress?(scheme)` → `{address, scheme, prefix, fingerprint}`: this wallet's
+ *    address of another kind (fullnode issue #217) — `'ml-kem-1024'` (`rand2…`) or
+ *    `'x25519-ml-kem-1024'` (`rand3…`); `'ml-kem-768'` is `info()`'s `rand1` one. Every kind
+ *    receives into this wallet. Receive offers them behind "Other address formats" only, never as
+ *    the default. Where it is missing, no such choice is offered. `wallet.parseAddress` answers
+ *    `prefix` and `scheme` beside `valid` for any kind.
  *  - `wallet.onLocked?(cb)` → an unsubscribe function. For a backend that can lock the wallet **on
  *    its own** — every real shell does, on an idle timer built from `settings.autoLockMin`. The
  *    shell subscribes at mount and, when `cb` fires, ends the wallet session and routes to

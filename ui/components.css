@@ -1418,6 +1418,13 @@ body.wide .narrow { max-width: 440px; margin: 0 auto; }
   color: var(--text-mute);
 }
 
+/* ------------------------------------------------------------- receive: other address kinds --- */
+/* Receive's "Other address formats" (fullnode issue #217): a native disclosure, closed by default,
+   so the rand1 address stays the one on screen unless the user asks. */
+.address-kinds summary { cursor: pointer; color: var(--text-strong); font-size: 13px; }
+.address-kinds summary::marker { color: var(--text-soft); }
+.address-kinds[open] summary { margin-bottom: var(--s-2); }
+
 /* ------------------------------------------------------------------------- the explore tree --- */
 /* A collapsible JSON tree (ui/screens/explore.js's Lookup result): one `<details>` per
    object/array, native disclosure rather than a hand-rolled expand/collapse control. */
