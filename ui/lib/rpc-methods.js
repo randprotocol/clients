@@ -96,6 +96,10 @@ export const METHODS = {
   getProposer: { params: ['view'] },
   // Admission by vote (fullnode v0.6.8): which node addresses the validators admitted.
   getAdmitted: { params: [] },
+  // The legacy (pre-PQ-agility) keys still holding level-3 roles at the tip (fullnode v0.8.10,
+  // issue #214). Operator-side: not in the node's PUBLIC_METHODS, so a public RPC refuses it.
+  // Nothing in the wallet calls it.
+  getPqLegacyKeys: { params: [] },
 
   // -- perps and multisig accounts (fullnode v0.8.0; genesis-gated, `{"enabled": false}` or a
   // refusal on a chain without the section). Nothing in the wallet calls these yet.
