@@ -7,6 +7,14 @@ stores': one document, so that what the four listings say about the wallet canno
 The file to upload is `rand-wallet-chrome-<version>.zip`, built by `chrome/pack.sh` and
 attached to every [release](https://github.com/randprotocol/clients/releases/latest).
 
+## Version 0.8.10
+
+For Rand testnet chain 22: the wallet core vendors fullnode v0.8.10 (node-side forks at chain 22
+blocks 900 000 and 1 000 000). The wallet reads the new `rand2…`/`rand3…` address kinds and can show
+its own on request; the network accepts payments to them only after an upgrade, and the wallet says
+so before sending. The `rand1…` address, keys and notes are the same. The permissions, the hosts and
+the content scripts are the same as in 0.8.8.
+
 ## Version 0.8.8
 
 For Rand testnet chain 22: the wallet core vendors fullnode v0.8.8 (the open validator mint, a
