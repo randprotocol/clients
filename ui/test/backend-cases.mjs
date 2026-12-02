@@ -2290,6 +2290,24 @@ const scoped = (name, fn) => test(`${label}: ${name}`, fn);
 
   // ---------------------------------------------- address sharing and the memo (spec 2026-09-26) ---
 
+  scoped('wallet.kemAddress and parseAddress: every address kind (fullnode issue #217), the core’s answer', async () => {
+    const { backend, core } = build();
+    await backend.wallet.create(PASSWORD);
+    const r3 = await backend.wallet.kemAddress('x25519-ml-kem-1024');
+    assert.deepEqual(r3, { address: `rand3${ADDRESS.slice(5)}`, scheme: 'x25519-ml-kem-1024', prefix: 'rand3', fingerprint: 'STUB-FING-ERPR-INT0' });
+    const call = core.calls.filter(([m]) => m === 'kem_address').pop()[1];
+    assert.equal(call.scheme, 'x25519-ml-kem-1024');
+    assert.equal(typeof call.spend_key, 'string', 'derived from the unlocked spend key');
+    assert.equal((await backend.wallet.info()).address, ADDRESS, 'info() is still the rand1 address');
+    const parsed = await backend.wallet.parseAddress(r3.address);
+    assert.equal(parsed.valid, true);
+    assert.equal(parsed.prefix, 'rand3');
+    assert.equal(parsed.scheme, 'x25519-ml-kem-1024');
+    await assert.rejects(backend.wallet.kemAddress('ml-kem-512'), /not a KEM scheme/);
+    await backend.wallet.lock();
+    await assert.rejects(backend.wallet.kemAddress('ml-kem-1024'), (err) => !!err);
+  });
+
   scoped('address: fingerprint, parseLink and formatLink are the core’s, over its one call()', async () => {
     const { backend, core } = build();
     await backend.wallet.create(PASSWORD);
@@ -2311,7 +2329,7 @@ const scoped = (name, fn) => test(`${label}: ${name}`, fn);
     assert.deepEqual(await backend.contacts.list(), [{ name: 'alice', address: ADDRESS }]);
     assert.deepEqual(storage.local.get('contacts'), { entries: { alice: ADDRESS } });
     assert.equal(await backend.contacts.nameOf(ADDRESS), 'alice');
-    await assert.rejects(backend.contacts.add('RandPay:x', `rand1${'z'.repeat(60)}`), /cannot start with rand1 or randpay:/);
+    await assert.rejects(backend.contacts.add('RandPay:x', `rand1${'z'.repeat(60)}`), /cannot start with rand1, rand2, rand3 or randpay:/);
     await assert.rejects(backend.contacts.add('bob', 'not-an-address'), /not a shielded address/);
     await assert.rejects(backend.contacts.add('alias', ADDRESS), /already saved as alice/);
     await backend.contacts.remove('alice');

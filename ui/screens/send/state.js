@@ -8,6 +8,7 @@ import { formatUnits, parseUnits, elapsed } from '../../lib/format.js';
 import { TX_HASH_RE } from '../../lib/explorer.js';
 import { displayMemo } from '../../lib/memo.js';
 import { t } from '../../i18n.js';
+import { looksLikeAddress, newKemPrefix } from '../../lib/address-kinds.js';
 
 // Every sentence here is a function (or built inside one), read at each render: the language can
 // change while the wallet is up, so nothing is translated at import.
@@ -119,13 +120,14 @@ export function utf8Length(text) {
 }
 
 /**
- * What a recipient field holds, in the order the CLI's `rand send <to>` tries them: a `rand1…`
- * address, a `randpay:` link, or (anything else) a contact name. Case-insensitive prefixes, like
- * the CLI's and like the contact-name rule that keeps a name from ever looking like either.
+ * What a recipient field holds, in the order the CLI's `rand send <to>` tries them: an address
+ * (`rand1…`, or a `rand2…` / `rand3…` one — fullnode issue #217), a `randpay:` link, or (anything
+ * else) a contact name. Case-insensitive prefixes, like the CLI's and like the contact-name rule
+ * that keeps a name from ever looking like either.
  */
 export function recipientKind(text) {
   const s = String(text || '').trim();
-  if (/^rand1/i.test(s)) return 'address';
+  if (looksLikeAddress(s)) return 'address';
   if (/^randpay:/i.test(s)) return 'link';
   return 'name';
 }
@@ -231,8 +233,15 @@ export function safeHash(hash) {
  *
  * Moved here from the old extension UI's views.js.
  */
-export function explainProvingError(msg) {
+export function explainProvingError(msg, { to = null } = {}) {
   const text = String((msg && msg.message) || msg || '').trim();
+  // A rand2 / rand3 recipient (fullnode issue #217) on a chain with no KEM activation height: the
+  // node refuses the payment's longer envelope (`EnvelopeSize` / `EnvelopeTooLarge` on chain 22,
+  // `KemNotAllowed` before a scheduled height). Nothing was spent; say so in words.
+  if (/not admitted before the KEM activation height/i.test(text)
+    || (newKemPrefix(to) && /envelope (is \d+ bytes|exceeds \d+ bytes)/i.test(text))) {
+    return t('The network does not accept payments to rand2 or rand3 addresses yet. Nothing was sent and your funds are still in your wallet. Ask the recipient for their rand1 address.');
+  }
   if (/unreachable|out of memory|alloc|worker failed|memory access/i.test(text)) {
     return `${t('This device ran out of memory while proving. A transfer proof needs about 6.2 GB and a '
       + 'browser gives WebAssembly at most 4 GB. Your notes are untouched.')} ${t('Turn the RandProtocol provers on in Settings, pair your own prover, or send from the desktop app.')}`;

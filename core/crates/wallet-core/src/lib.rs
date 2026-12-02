@@ -18,7 +18,10 @@
 //! nullifiers, roots, witness levels) are 64 lowercase hex characters, little-endian word by
 //! word; amounts of value are decimal strings of units (1 RAND = 10^9 units), never a JSON number
 //! (see [`dispatch`]'s `amount_param`); heights, leaf indices and counts are plain JSON numbers
-//! (see `index_param`); addresses are `rand1` + base58.
+//! (see `index_param`); addresses are `rand1` + base58 — the wallet's own, always — and a
+//! recipient may also be a `rand2` (ML-KEM-1024) or `rand3` (X25519 + ML-KEM-1024) address
+//! (fullnode issue #217, `ShieldedAddress::parse_any`), which the chain admits only from its KEM
+//! activation height.
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -44,7 +47,9 @@ use randprotocol_zkvm::isa::Program;
 use randprotocol_zkvm::hidden::{self, HiddenDigestInput, HiddenDigestInputV3, HiddenOutput, A_SLOTS, SLOTS};
 use randprotocol_zkvm::machine::{Backend, FriProfile};
 use randprotocol_zkvm::notes::{Note, SpendKey, ViewingKey};
+use randprotocol_zkvm::pq_kem::ScanKeys;
 use randprotocol_zkvm::viewing::TxKey;
+use randprotocol_core::kem::KemScheme;
 
 mod msauth;
 
@@ -59,7 +64,12 @@ pub use randprotocol_core::UNITS_PER_RAND;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// The fullnode commit the vendored chain crates come from (core/vendor/fullnode): fullnode's
-/// tag `v0.8.8` `abef4490` (PR #202): the open validator mint, a height-activated ledger rule on
+/// tag `v0.8.10` `1ba07081`: the perps engine-v2 fork on chain 22 from block 1 000 000, the
+/// dormant post-quantum agility (#213–#217: `rand2…` ML-KEM-1024 and `rand3…` X25519+ML-KEM-1024
+/// addresses beside `rand1…` ML-KEM-768, refused as recipients until the chain sets a KEM height,
+/// which chain 22 does not) and the RUSTSEC fixes (#212); over fullnode's tag `v0.8.9`
+/// `7c797926` (the hardening fork, chain 22 block 900 000: seven height-gated validity rules).
+/// Before them: fullnode's tag `v0.8.8` `abef4490` (PR #202): the open validator mint, a height-activated ledger rule on
 /// chain 22 from block 140 000 (a registered validator may mint to any recipient; the genesis
 /// `faucet_recipients` / `faucet_minters` lists stop applying), plus chain 22's constraint-set
 /// row; node and ledger only, the proof guests, keys and wire are v0.8.7's. Before it: fullnode's
@@ -116,7 +126,7 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// set 7 — the delegated prover, `randprotocol-prover`'s sealed job wire, unchanged since),
 /// `e6d1327`, `109f47d`, `1a13359` (`feat/address-sharing` on v0.5.9: the address fingerprint,
 /// `randpay:` links and the encrypted memo), `9c142c1` (v0.5.1).
-pub const CHAIN_BUILD: &str = "abef449";
+pub const CHAIN_BUILD: &str = "1ba0708";
 /// The chain the defaults below describe: chain 22 (fullnode v0.8.7, constraint set 11), cut from
 /// chain 21's state. A wallet built against it refuses a node on any other chain until 22 is up,
 /// then adopts 22's genesis on its first scan. Before it, chain 21 (fullnode v0.8.0, constraint
@@ -318,13 +328,31 @@ fn bad<T>(msg: impl Into<String>) -> Result<T> {
 pub struct Wallet {
     pub sk: SpendKey,
     pub vk: ViewingKey,
+    /// The wallet's `rand1` (ML-KEM-768) address: the one every client shows and shares by
+    /// default, byte for byte what every earlier release derived.
     pub address: ShieldedAddress,
+    /// The keys a scan opens envelopes with, derived once (fullnode issue #217, as
+    /// `randprotocol_client::wallet::Wallet::scan_keys`): the ML-KEM-768 key of the `rand1`
+    /// address and the ML-KEM-1024 and hybrid keys of the same viewing key's `rand2` / `rand3`
+    /// addresses — one decapsulation per leaf, of the scheme its `kem_ct` names.
+    pub scan_keys: ScanKeys,
 }
 
 impl Wallet {
     pub fn from_spend_key(sk: SpendKey) -> Wallet {
         let vk = sk.viewing_key();
-        Wallet { sk, vk, address: address_of(&vk) }
+        Wallet { sk, vk, address: address_of(&vk), scan_keys: ScanKeys::of(&vk) }
+    }
+
+    /// This wallet's address under `scheme` (issue #217): `rand1` (the default, [`Wallet::address`]),
+    /// `rand2` (ML-KEM-1024) or `rand3` (X25519 + ML-KEM-1024). All three receive into this wallet
+    /// (the scan opens every scheme); a chain admits notes to `rand2` / `rand3` only from its KEM
+    /// activation height.
+    pub fn address_for(&self, scheme: KemScheme) -> ShieldedAddress {
+        match scheme {
+            KemScheme::MlKem768 => self.address.clone(),
+            _ => randprotocol_zkvm::pq_kem::address_of(&self.vk, scheme),
+        }
     }
 
     pub fn from_hex(spend_key_hex: &str) -> Result<Wallet> {
@@ -394,13 +422,68 @@ pub struct AddressInfo {
     pub valid: bool,
     pub pk: Option<String>,
     pub error: Option<String>,
+    /// The address's KEM scheme (issue #217), [`scheme_name`]: `"ml-kem-768"` (`rand1`),
+    /// `"ml-kem-1024"` (`rand2`) or `"x25519-ml-kem-1024"` (`rand3`); `null` when not valid.
+    pub scheme: Option<&'static str>,
+    /// The address's prefix, `rand1` / `rand2` / `rand3`; `null` when not valid.
+    pub prefix: Option<&'static str>,
+}
+
+/// The name a KEM scheme goes by on the JSON API — the vectors' and the CLI's `--kem` spelling.
+pub fn scheme_name(s: KemScheme) -> &'static str {
+    match s {
+        KemScheme::MlKem768 => "ml-kem-768",
+        KemScheme::MlKem1024 => "ml-kem-1024",
+        KemScheme::XWingMlKem1024 => "x25519-ml-kem-1024",
+    }
+}
+
+/// [`scheme_name`] read back, plus the CLI's `hybrid` for the X25519 + ML-KEM-1024 scheme.
+pub fn scheme_of_name(s: &str) -> Result<KemScheme> {
+    match s.trim() {
+        "hybrid" => Ok(KemScheme::XWingMlKem1024),
+        other => KemScheme::parse(other)
+            .ok_or_else(|| format!("{other:?} is not a KEM scheme: ml-kem-768, ml-kem-1024 or x25519-ml-kem-1024 (hybrid)")),
+    }
+}
+
+/// A recipient's address under any KEM scheme (issue #217): `rand1…` (ML-KEM-768), `rand2…`
+/// (ML-KEM-1024) or `rand3…` (X25519 + ML-KEM-1024), its prefix agreeing with its key
+/// (`ShieldedAddress::parse_any`). What a payee, a contact, a `randpay:` link or a payout names.
+/// Whether the chain admits a `rand2` / `rand3` one yet is the ledger's rule at submission: chain
+/// 22 refuses it until a network upgrade sets a KEM height. The places a protocol field must be
+/// ML-KEM-768 (the bridge fee recipient here) keep `ShieldedAddress::parse`.
+pub fn parse_recipient(s: &str) -> std::result::Result<ShieldedAddress, randprotocol_core::notes::AddressError> {
+    ShieldedAddress::parse_any(s.trim())
 }
 
 pub fn parse_address(s: &str) -> AddressInfo {
-    match ShieldedAddress::parse(s.trim()) {
-        Ok(a) => AddressInfo { valid: true, pk: Some(word8_to_hex(&a.pk)), error: None },
-        Err(e) => AddressInfo { valid: false, pk: None, error: Some(e.to_string()) },
+    match parse_recipient(s) {
+        Ok(a) => {
+            let scheme = a.kem_scheme().unwrap_or(KemScheme::MlKem768);
+            AddressInfo {
+                valid: true,
+                pk: Some(word8_to_hex(&a.pk)),
+                error: None,
+                scheme: Some(scheme_name(scheme)),
+                prefix: Some(scheme.address_prefix()),
+            }
+        }
+        Err(e) => AddressInfo { valid: false, pk: None, error: Some(e.to_string()), scheme: None, prefix: None },
     }
+}
+
+/// `kem_address` (issue #217): this wallet's address under `scheme`, with its fingerprint — for a
+/// client's explicit "other address formats" view. Never a default: `wallet_info`'s `address` is
+/// the `rand1` one.
+pub fn kem_address(w: &Wallet, scheme: KemScheme) -> Value {
+    let a = w.address_for(scheme);
+    json!({
+        "address": a.to_string(),
+        "scheme": scheme_name(scheme),
+        "prefix": scheme.address_prefix(),
+        "fingerprint": a.fingerprint().to_string(),
+    })
 }
 
 // ------------------------------------------------------------------ sharing an address
@@ -410,7 +493,7 @@ pub fn parse_address(s: &str) -> AddressInfo {
 /// Display only — two people compare it out loud; nothing on the wire carries it. Always
 /// recomputed from the address in hand, by fullnode's own `ShieldedAddress::fingerprint`.
 pub fn address_fingerprint(address: &str) -> Result<String> {
-    let a = ShieldedAddress::parse(address.trim()).map_err(|e| format!("address: {e}"))?;
+    let a = parse_recipient(address).map_err(|e| format!("address: {e}"))?;
     Ok(a.fingerprint().to_string())
 }
 
@@ -433,7 +516,7 @@ pub fn uri_parse(uri: &str) -> Result<Value> {
 /// form's blank field means "the payer decides"). The link is parsed back before it is returned,
 /// so this never hands out a link [`uri_parse`] — or another wallet — would refuse.
 pub fn uri_format(address: &str, amount: Option<&str>, asset: Option<&str>, memo: Option<&str>) -> Result<String> {
-    let address = ShieldedAddress::parse(address.trim()).map_err(|e| format!("address: {e}"))?;
+    let address = parse_recipient(address).map_err(|e| format!("address: {e}"))?;
     let given = |v: Option<&str>| v.filter(|s| !s.is_empty()).map(str::to_string);
     let uri = PaymentUri { address, amount: given(amount), asset: given(asset), memo: given(memo) }.format();
     PaymentUri::parse(&uri).map_err(|e| e.to_string())?;
@@ -596,12 +679,15 @@ pub fn classify(w: &Wallet, cm: Word8, envelope: &Envelope) -> Found {
     let pk_self = w.vk.pk();
     // The memo opens under the same transaction key the note did; a legacy body, an empty field
     // or a malformed one is `None` (a malformed memo never costs the payee the note).
-    if let Some((key, note)) = env.open_as_receiver(cm, &w.vk) {
+    // Every KEM scheme's receiver key (issue #217): a note sent to this wallet's `rand2` or `rand3`
+    // address opens here as one sent to its `rand1` address does.
+    if let Some((key, note)) = w.scan_keys.open_as_receiver(envelope, cm) {
         if note.pk == pk_self {
             return Found::Received(note, env.memo(cm, &key));
         }
     }
-    if let Some((key, note)) = env.open_as_sender(cm, &w.vk) {
+    // The sender part opens through `ovk`, the same for every scheme.
+    if let Some((key, note)) = w.scan_keys.open_as_sender(envelope, cm) {
         if note.from == pk_self {
             return Found::Sent(note, env.memo(cm, &key));
         }
@@ -683,6 +769,8 @@ pub fn rebuilt_deposit(w: &Wallet, action: &Value) -> Option<OwnedNote> {
 /// action's `fee_note` — so the treasury finds it only by rebuilding it here; it is checked
 /// against the commitment the node rendered, so a lying node only makes a note go unfound.
 pub fn rebuilt_fee_note(w: &Wallet, action: &Value, fee_recipient: Option<&str>) -> Option<OwnedNote> {
+    // The bridge fee recipient is ML-KEM-768 at every height (`genesis::check_bridge`, fixed-width
+    // `BridgeFees::commit_bytes`), so `parse`, never `parse_any`.
     let recipient = ShieldedAddress::parse(fee_recipient?.trim()).ok()?;
     if recipient.pk != w.vk.pk() {
         return None;
@@ -708,7 +796,8 @@ pub fn rebuilt_fee_note(w: &Wallet, action: &Value, fee_recipient: Option<&str>)
 /// [`PROGRAM_FROM`], `asset`, `cm`). `None` unless the recipient is this wallet and the
 /// commitment the node rendered is the one these fields hash to.
 fn rebuilt_public_note(w: &Wallet, v: &Value, from: Word8, asset_field: &str, cm_field: &str, amount_name: &str) -> Option<OwnedNote> {
-    let recipient = ShieldedAddress::parse(v["recipient"].as_str()?).ok()?;
+    // A deposit's or a payout's recipient may be any scheme's address (issue #217).
+    let recipient = parse_recipient(v["recipient"].as_str()?).ok()?;
     if recipient.pk != w.vk.pk() {
         return None;
     }
@@ -1661,7 +1750,7 @@ pub struct ProveRequest {
     /// [`binding_domain_of`]), ignored on the chain-id-bound chains 14–19.
     #[serde(default)]
     pub genesis: Option<String>,
-    /// Recipient `rand1…` address.
+    /// Recipient address: `rand1…`, or a `rand2…` / `rand3…` one (issue #217, [`parse_recipient`]).
     pub to: String,
     /// Units of `asset`, decimal string.
     pub amount: String,
@@ -1845,7 +1934,9 @@ struct TransferBuild {
 
 fn build_transfer_unproven(req: &ProveRequest, guests: &ChainGuests) -> Result<(Wallet, TransferBuild)> {
     let w = Wallet::from_hex(&req.spend_key)?;
-    let dest = ShieldedAddress::parse(req.to.trim()).map_err(|e| format!("recipient: {e}"))?;
+    // Any KEM scheme's address (issue #217); before the chain's KEM height the node refuses a
+    // `rand2` / `rand3` payee, after the proof — the clients warn before they send to one.
+    let dest = parse_recipient(&req.to).map_err(|e| format!("recipient: {e}"))?;
     let amount = parse_units(&req.amount, "amount")?;
     let fee = parse_units(&req.fee, "fee")?;
     if amount == 0 {
@@ -2714,7 +2805,7 @@ pub fn transition_from_hex(t: &TransitionHex) -> Result<Transition> {
                 Ok(Payout {
                     asset: p.asset,
                     amount: parse_units(&p.amount, &format!("{what} amount"))?,
-                    recipient: ShieldedAddress::parse(p.recipient.trim()).map_err(|e| format!("{what} recipient: {e}"))?,
+                    recipient: parse_recipient(&p.recipient).map_err(|e| format!("{what} recipient: {e}"))?,
                     r: word8_param(&p.r, &format!("{what} r"))?,
                     envelope: p.envelope.decode()?,
                 })
@@ -3406,7 +3497,7 @@ fn refuse_prover_fee(fee: &Value) -> Result<()> {
     }
     let amount: u64 = amount.parse().map_err(|_| unreadable("the amount does not fit 64 bits"))?;
     let address = fee.get("address").and_then(Value::as_str).ok_or_else(|| unreadable("no address"))?;
-    ShieldedAddress::parse(address).map_err(|e| unreadable(&format!("the address: {e}")))?;
+    parse_recipient(address).map_err(|e| unreadable(&format!("the address: {e}")))?;
     if amount == 0 {
         return Ok(());
     }
@@ -3959,6 +4050,9 @@ pub fn constants() -> Value {
         "explorer_url": EXPLORER_URL,
         "rpc_namespace": RPC_NAMESPACE,
         "address_hrp": ADDRESS_HRP,
+        // Every prefix a recipient may carry (issue #217): `rand1` ML-KEM-768 (the wallet's own,
+        // `address_hrp`), `rand2` ML-KEM-1024, `rand3` X25519 + ML-KEM-1024.
+        "address_prefixes": randprotocol_core::notes::ADDRESS_PREFIXES,
         "token_symbol": "RAND",
         "token_decimals": 9,
         "units_per_rand": UNITS_PER_RAND.to_string(),
@@ -4133,7 +4227,11 @@ fn asset_param(p: &Value) -> Result<u32> {
 /// - `keygen` `{}` → wallet info for a fresh key
 /// - `wallet_info` `{spend_key}` → `{spend_key, viewing_key, pk, address, key_file}`
 /// - `import_key` `{input}` (64 hex or a key file) → wallet info
-/// - `parse_address` `{address}` → `{valid, pk, error}`
+/// - `parse_address` `{address}` → `{valid, pk, error, scheme, prefix}`: any KEM scheme's address
+///   (`rand1` / `rand2` / `rand3`, issue #217), its prefix agreeing with its key
+/// - `kem_address` `{spend_key, scheme}` → `{address, scheme, prefix, fingerprint}`: this wallet's
+///   address under `scheme` (`ml-kem-768`, `ml-kem-1024`, `x25519-ml-kem-1024` or `hybrid`).
+///   Shown only on request: the wallet's address is `wallet_info`'s `rand1` one
 /// - `address_fingerprint` `{address}` → `{fingerprint}` (`"1WCV-YC8F-47BY-5RZY"`, display only)
 /// - `uri_parse` `{uri}` → `{address, amount, asset, memo, fingerprint}`; absent parameters are
 ///   `null`, `amount` is the display decimal as written, `fingerprint` is recomputed
@@ -4268,6 +4366,10 @@ pub fn dispatch(method: &str, params: &Value) -> Result<Value> {
             Ok(ser(&wallet_info(&Wallet::from_hex(&sk)?)))
         }
         "parse_address" => Ok(ser(&parse_address(str_param(params, "address")?))),
+        "kem_address" => {
+            let w = Wallet::from_hex(str_param(params, "spend_key")?)?;
+            Ok(kem_address(&w, scheme_of_name(str_param(params, "scheme")?)?))
+        }
         "address_fingerprint" => Ok(json!({ "fingerprint": address_fingerprint(str_param(params, "address")?)? })),
         "uri_parse" => uri_parse(str_param(params, "uri")?),
         "uri_format" => {
@@ -6318,7 +6420,7 @@ mod tests {
         fn version_reports_chain_fourteen() {
             let v = constants();
             assert_eq!(v["default_chain_id"], 22);
-            assert_eq!(v["chain_build"], "abef449");
+            assert_eq!(v["chain_build"], "1ba0708");
             assert_eq!(v["rpl_transfer"], true);
             assert_eq!(v["bridge_burn"], true);
             assert_eq!(v["bridge_burn_proofs"], 1);
@@ -6338,6 +6440,181 @@ mod tests {
             assert_eq!(v["split_authorisation"], true);
             assert_eq!(v["prover_witness_kinds"], json!(["viewing_key", "spend_key"]));
             assert_eq!(v["prover_history_warning"], PROVER_HISTORY_WARNING);
+        }
+    }
+
+    // ================================================================= KEM address kinds
+    //
+    // Fullnode issue #217: `rand1` ML-KEM-768 (the wallet's own and default address, unchanged),
+    // `rand2` ML-KEM-1024 and `rand3` X25519 + ML-KEM-1024. A recipient, a contact and a link may
+    // be any of the three; the scan opens notes sent to every one of this wallet's addresses.
+    mod kem_addresses {
+        use super::*;
+        use randprotocol_core::notes::{EnvelopeFormat, MEMO_ENVELOPE_BYTES};
+        use randprotocol_zkvm::address::{open_memo, seal_note_as};
+
+        /// fullnode `crates/randprotocol-core/tests/vectors/address-sharing.json`, `kem_addresses`:
+        /// spend key `[7; 8]`, one row per scheme, in `KemScheme::ALL` order.
+        fn vectors() -> Vec<Value> {
+            let v: Value = serde_json::from_str(include_str!(
+                "../../../vendor/fullnode/crates/randprotocol-core/tests/vectors/address-sharing.json"
+            ))
+            .unwrap();
+            let rows = v["kem_addresses"].as_array().unwrap().clone();
+            assert_eq!(rows.len(), 3);
+            rows
+        }
+
+        fn env_len(e: &Envelope) -> usize {
+            e.kem_ct.len() + e.to_receiver.len() + e.to_sender.len() + e.body.len()
+        }
+
+        fn row_of(index: u64, cm: Word8, env: &Envelope) -> CommitmentRow {
+            CommitmentRow {
+                index,
+                cm: word8_to_hex(&cm),
+                height: 9,
+                envelope: EnvelopeHex {
+                    kem_ct: hex::encode(&env.kem_ct),
+                    to_receiver: hex::encode(&env.to_receiver),
+                    to_sender: hex::encode(&env.to_sender),
+                    body: hex::encode(&env.body),
+                },
+            }
+        }
+
+        #[test]
+        fn every_vector_parses_formats_and_fingerprints_under_its_own_prefix() {
+            for (row, scheme) in vectors().iter().zip(KemScheme::ALL) {
+                let text = row["address"].as_str().unwrap();
+                let name = row["scheme"].as_str().unwrap();
+                assert_eq!(name, scheme_name(scheme));
+                assert_eq!(scheme_of_name(name).unwrap(), scheme);
+                assert_eq!(row["prefix"].as_str().unwrap(), scheme.address_prefix());
+                // parse_address: valid, with its scheme and prefix.
+                let v = dispatch("parse_address", &json!({ "address": text })).unwrap();
+                assert_eq!(v["valid"], true, "{name}: {v}");
+                assert_eq!(v["scheme"], name);
+                assert_eq!(v["prefix"], scheme.address_prefix());
+                assert!(v["error"].is_null());
+                // The fingerprint is the vector's, recomputed by the core.
+                let fp = dispatch("address_fingerprint", &json!({ "address": text })).unwrap();
+                assert_eq!(fp["fingerprint"], row["fingerprint"], "{name}");
+                // A link to it round-trips, bare and with fields.
+                let bare = dispatch("uri_format", &json!({ "address": text })).unwrap();
+                assert_eq!(bare["uri"], format!("randpay:{text}"));
+                let u = dispatch("uri_format", &json!({ "address": text, "amount": "1", "memo": "hi" })).unwrap();
+                let p = dispatch("uri_parse", &json!({ "uri": u["uri"] })).unwrap();
+                assert_eq!(p["address"], text);
+                assert_eq!(p["fingerprint"], row["fingerprint"]);
+                assert_eq!((p["amount"].as_str(), p["memo"].as_str()), (Some("1"), Some("hi")));
+                // The wallet's own address under the scheme is the vector's.
+                let sk = row["spend_key"].as_str().unwrap();
+                let k = dispatch("kem_address", &json!({ "spend_key": sk, "scheme": name })).unwrap();
+                assert_eq!(k["address"], text, "{name}");
+                assert_eq!(k["prefix"], scheme.address_prefix());
+                assert_eq!(k["scheme"], name);
+                assert_eq!(k["fingerprint"], row["fingerprint"]);
+            }
+            let hybrid = &vectors()[2];
+            let k = dispatch("kem_address", &json!({ "spend_key": hybrid["spend_key"], "scheme": "hybrid" })).unwrap();
+            assert_eq!(k["address"], hybrid["address"], "`hybrid` is the CLI's name for x25519-ml-kem-1024");
+            let e = dispatch("kem_address", &json!({ "spend_key": hybrid["spend_key"], "scheme": "ml-kem-512" })).unwrap_err();
+            assert!(e.contains("not a KEM scheme"), "{e}");
+        }
+
+        /// The default stays `rand1`, byte for byte: `wallet_info`'s address is the ML-KEM-768 one,
+        /// and `version` still names `rand1` as the address prefix.
+        #[test]
+        fn the_wallets_address_is_still_rand1() {
+            let row = &vectors()[0];
+            let v = dispatch("wallet_info", &json!({ "spend_key": row["spend_key"] })).unwrap();
+            assert_eq!(v["address"], row["address"]);
+            assert!(v["address"].as_str().unwrap().starts_with("rand1"));
+            let c = constants();
+            assert_eq!(c["address_hrp"], "rand1");
+            assert_eq!(c["address_prefixes"], json!(["rand1", "rand2", "rand3"]));
+        }
+
+        /// A prefix that disagrees with its key is refused everywhere an address is read: `rand1`
+        /// with an ML-KEM-1024 key, `rand2` with a hybrid one, and so on — never read as the other.
+        #[test]
+        fn a_prefix_that_disagrees_with_its_key_is_refused() {
+            let rows = vectors();
+            for (named, _) in KemScheme::ALL.iter().zip(&rows) {
+                for (key, row) in KemScheme::ALL.iter().zip(&rows) {
+                    if named == key {
+                        continue;
+                    }
+                    let text = row["address"].as_str().unwrap().replacen(key.address_prefix(), named.address_prefix(), 1);
+                    let v = parse_address(&text);
+                    assert!(!v.valid, "{named} prefix on a {key} key");
+                    let e = v.error.unwrap();
+                    assert!(e.contains(&format!("prefix {}", named.address_prefix())) && e.contains(key.address_prefix()), "{e}");
+                    assert!(dispatch("address_fingerprint", &json!({ "address": text })).is_err());
+                    assert!(dispatch("uri_format", &json!({ "address": text })).is_err());
+                    assert!(dispatch("uri_parse", &json!({ "uri": format!("randpay:{text}") })).is_err());
+                }
+            }
+            // A short rand2 / rand3 body names its scheme's length.
+            let e = parse_address("rand2abc").error.unwrap();
+            assert!(e.contains("rand2") && e.contains("ML-KEM-1024"), "{e}");
+            assert!(!parse_address("rand4abc").valid);
+            assert_eq!(parse_address("rand4abc").error.unwrap(), "shielded address must start with rand1");
+        }
+
+        /// The receiving half: a note sent to this wallet's `rand2` or `rand3` address is found by
+        /// `scan_page` as one sent to its `rand1` address is, with its memo; a stranger opens none
+        /// of them; and the sender finds its own payment to a `rand3` address as sent.
+        #[test]
+        fn scan_finds_notes_sent_to_every_address_of_this_wallet() {
+            let me = wallet(31);
+            let payer = wallet(32);
+            let stranger = wallet(33);
+            let mut rows = Vec::new();
+            for (i, scheme) in KemScheme::ALL.into_iter().enumerate() {
+                let to = me.address_for(scheme);
+                assert!(to.to_string().starts_with(scheme.address_prefix()));
+                let note = Note::new(me.vk.pk(), payer.vk.pk(), 100 + i as u64, 0, 3);
+                let e = seal_note_as(EnvelopeFormat::Memo, &payer.vk, &to, &note, &TxKey::random(), "for you").unwrap();
+                assert_eq!(env_len(&e), MEMO_ENVELOPE_BYTES + scheme.envelope_overhead(), "{scheme}");
+                rows.push(row_of(i as u64, note.commitment(), &e));
+            }
+            let mine = scan_page(&me, &rows).unwrap();
+            assert_eq!(mine.received.len(), 3);
+            for (i, n) in mine.received.iter().enumerate() {
+                assert_eq!((n.index, n.amount.as_str(), n.memo.as_deref()), (i as u64, (100 + i).to_string().as_str(), Some("for you")));
+            }
+            let theirs = scan_page(&payer, &rows).unwrap();
+            assert_eq!((theirs.received.len(), theirs.sent.len()), (0, 3), "the payer sees its payments as sent");
+            let nobody = scan_page(&stranger, &rows).unwrap();
+            assert_eq!((nobody.received.len(), nobody.sent.len(), nobody.sent_unverified.len()), (0, 0, 0));
+        }
+
+        /// The sending half, without the proof: a transfer to a `rand3` address seals the payment
+        /// in the hybrid envelope (513 bytes longer) and every other output in the chain's own, and
+        /// the payee's scan opens it with the memo. Whether the chain admits it is the node's rule.
+        #[test]
+        fn a_transfer_to_a_rand2_or_rand3_address_seals_the_payment_to_its_scheme() {
+            for scheme in [KemScheme::MlKem1024, KemScheme::XWingMlKem1024] {
+                let payee = wallet(34);
+                let mut req = fixture_prove_request("test", 0).unwrap();
+                req["memo"] = json!("rent");
+                req["envelope_bytes"] = json!(1860);
+                req["to"] = json!(payee.address_for(scheme).to_string());
+                let req: ProveRequest = serde_json::from_value(req).unwrap();
+                let (_w, b) = transfer_unproven(&req).unwrap();
+                let bundle = &b.prepared.bundle;
+                let pay = b.plan.payment_slot().unwrap();
+                for (k, e) in bundle.envelopes.iter().enumerate() {
+                    let want = 1860 + if k == pay { scheme.envelope_overhead() } else { 0 };
+                    assert_eq!(env_len(e), want, "{scheme} slot {k}");
+                }
+                assert_eq!(open_memo(&bundle.envelopes[pay], bundle.commitments[pay], &b.prepared.tx_keys[pay]).as_deref(), Some("rent"));
+                let found = scan_page(&payee, &[row_of(5, bundle.commitments[pay], &bundle.envelopes[pay])]).unwrap();
+                assert_eq!(found.received.len(), 1, "{scheme}");
+                assert_eq!(found.received[0].memo.as_deref(), Some("rent"));
+            }
         }
     }
 

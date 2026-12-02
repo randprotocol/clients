@@ -440,7 +440,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1 atau randpay:</string>
+    <string name="contacts_name_rule">nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1, rand2, rand3 atau randpay:</string>
     <string name="contacts_needs_address">kontak memerlukan alamat</string>
     <string name="contacts_name_exists">kontak bernama %1$s sudah ada</string>
     <string name="contacts_address_saved_as">alamat ini sudah disimpan sebagai %1$s</string>

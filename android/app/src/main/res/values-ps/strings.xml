@@ -448,7 +448,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">د اړیکې نوم 1-64 توري دی او نشي کولی په rand1 یا randpay: پیل شي</string>
+    <string name="contacts_name_rule">د اړیکې نوم 1-64 توري دی او نشي کولی په rand1، rand2، rand3 یا randpay: پیل شي</string>
     <string name="contacts_needs_address">اړیکې ته پته اړینه ده</string>
     <string name="contacts_name_exists">د %1$s په نوم یوه اړیکه شته</string>
     <string name="contacts_address_saved_as">دا پته دمخه د %1$s په توګه خوندي شوې</string>

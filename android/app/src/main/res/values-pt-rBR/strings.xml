@@ -456,7 +456,7 @@
     <string name="amount_with_symbol">%1$s %2$s</string>
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
-    <string name="contacts_name_rule">o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1 nem randpay:</string>
+    <string name="contacts_name_rule">o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1, rand2, rand3 nem randpay:</string>
     <string name="contacts_needs_address">um contato precisa de um endereço</string>
     <string name="contacts_name_exists">já existe um contato chamado %1$s</string>
     <string name="contacts_address_saved_as">este endereço já está salvo como %1$s</string>

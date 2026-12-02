@@ -346,7 +346,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "ستاسو ثبوت جوړوونکی ثبوت جوړوي؛ دا تلیفون یې مخکې له دې چې څه ولېږل شي، کتل کوي. اپ خلاص وساتئ — بندول یې دا ثبوت له منځه وړي، او هېڅ نه لېږل کېږي.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "ستاسو د ثبوت جوړوونکي جوړه خلاصه نه شوه. په امستنو کې ثبوت جوړوونکی بیا جوړه کړئ.",
     "Your secret key": "ستاسو پټه کیلي",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1 یا randpay: پیل شي",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1، rand2، rand3 یا randpay: پیل شي",
     "a contact named %@ exists": "د %@ په نوم یوه اړیکه شته",
     "a contact needs an address": "اړیکې ته پته اړینه ده",
     "a spend key is 64 hex characters, or a wallet.key.json": "د لګښت کیلي 64 hex توري دي، یا wallet.key.json",

@@ -210,9 +210,21 @@ export function stubCore(overrides = {}) {
     keygen: () => ({ ...info }),
     wallet_info: () => ({ ...info }),
     import_key: () => ({ ...info }),
-    parse_address: ({ address }) => (String(address).startsWith('rand1')
-      ? { valid: true, pk: PK, error: null }
-      : { valid: false, pk: null, error: 'not a shielded address' }),
+    // Any kind (fullnode issue #217): the real core answers the prefix and the KEM scheme too.
+    parse_address: ({ address }) => {
+      const prefix = /^rand[123]/.exec(String(address));
+      const scheme = prefix && { rand1: 'ml-kem-768', rand2: 'ml-kem-1024', rand3: 'x25519-ml-kem-1024' }[prefix[0]];
+      return prefix
+        ? { valid: true, pk: PK, error: null, prefix: prefix[0], scheme }
+        : { valid: false, pk: null, error: 'not a shielded address', prefix: null, scheme: null };
+    },
+    // This wallet's address of another kind: NOT a derivation, just the shape the core answers.
+    kem_address: ({ spend_key, scheme }) => {
+      const prefix = { 'ml-kem-768': 'rand1', 'ml-kem-1024': 'rand2', 'x25519-ml-kem-1024': 'rand3', hybrid: 'rand3' }[scheme];
+      if (!prefix) throw new Error(`${JSON.stringify(scheme)} is not a KEM scheme`);
+      if (spend_key !== SPEND_KEY) throw new Error('wrong spend key');
+      return { address: prefix === 'rand1' ? ADDRESS : `${prefix}${ADDRESS.slice(5)}`, scheme, prefix, fingerprint: 'STUB-FING-ERPR-INT0' };
+    },
     scan_page: ({ rows }) => ({ received: [], sent: [], next_index: rows.length ? rows[rows.length - 1].index + 1 : 0, rows: rows.length }),
     pending_cleared: () => false,
     select_inputs: ({ notes, need }) => {

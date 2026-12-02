@@ -343,7 +343,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "உங்கள் நிரூபிப்பான் நிரூபணத்தை உருவாக்கும்; எதையும் அனுப்பும் முன் இந்தத் தொலைபேசி அதைச் சரிபார்க்கும். ஆப்பைத் திறந்தே வையுங்கள் — மூடினால் இந்த நிரூபணம் இழக்கப்படும், எதுவும் அனுப்பப்படாது.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "உங்கள் நிரூபிப்பானின் இணைத்தல் விவரங்களைத் திறக்க முடியவில்லை. அமைப்புகளில் நிரூபிப்பானை மீண்டும் இணைக்கவும்.",
     "Your secret key": "உங்கள் ரகசிய விசை",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1 அல்லது randpay: எனத் தொடங்கக் கூடாது",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1, rand2, rand3 அல்லது randpay: எனத் தொடங்கக் கூடாது",
     "a contact named %@ exists": "%@ என்ற பெயரில் ஒரு தொடர்பு உள்ளது",
     "a contact needs an address": "தொடர்புக்கு ஒரு முகவரி தேவை",
     "a spend key is 64 hex characters, or a wallet.key.json": "செலவு விசை என்பது 64 hex எழுத்துகள், அல்லது ஒரு wallet.key.json",

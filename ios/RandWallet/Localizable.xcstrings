@@ -41240,126 +41240,126 @@
         }
       }
     },
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:" : {
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "a contact name is 1-64 characters and cannot start with rand1 or randpay:"
+            "value" : "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو randpay:"
+            "value" : "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو rand2 أو rand3 أو randpay:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1 oder randpay: beginnen"
+            "value" : "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1, rand2, rand3 oder randpay: beginnen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1 ni randpay:"
+            "value" : "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1, rand2, rand3 ni randpay:"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1 یا randpay: شروع شود"
+            "value" : "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1، rand2، rand3 یا randpay: شروع شود"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "un nom de contact compte de 1 à 64 caractères et ne peut pas commencer par rand1 ni randpay:"
+            "value" : "un nom de contact compte de 1 à 64 caractères et ne peut pas commencer par rand1, rand2, rand3 ni randpay:"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1 atau randpay:"
+            "value" : "nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1, rand2, rand3 atau randpay:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "il nome di un contatto è di 1-64 caratteri e non può iniziare con rand1 o randpay:"
+            "value" : "il nome di un contatto è di 1-64 caratteri e non può iniziare con rand1, rand2, rand3 o randpay:"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連絡先の名前は1〜64文字で、rand1 や randpay: で始めることはできません"
+            "value" : "連絡先の名前は1〜64文字で、rand1、rand2、rand3 や randpay: で始めることはできません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "연락처 이름은 1~64자이며 rand1 또는 randpay:로 시작할 수 없습니다"
+            "value" : "연락처 이름은 1~64자이며 rand1, rand2, rand3 또는 randpay:로 시작할 수 없습니다"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1 atau randpay:"
+            "value" : "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1, rand2, rand3 atau randpay:"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nazwa kontaktu ma 1–64 znaki i nie może zaczynać się od rand1 ani randpay:"
+            "value" : "nazwa kontaktu ma 1–64 znaki i nie może zaczynać się od rand1, rand2, rand3 ani randpay:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1 nem randpay:"
+            "value" : "o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1, rand2, rand3 nem randpay:"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "имя контакта — от 1 до 64 символов и не может начинаться с rand1 или randpay:"
+            "value" : "имя контакта — от 1 до 64 символов и не может начинаться с rand1, rand2, rand3 или randpay:"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "联系人名称为 1-64 个字符，且不能以 rand1 或 randpay: 开头"
+            "value" : "联系人名称为 1-64 个字符，且不能以 rand1、rand2、rand3 或 randpay: 开头"
           }
         },
         "zh-Hant-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "聯絡人名稱為 1 至 64 個字元，且不能以 rand1 或 randpay: 開頭"
+            "value" : "聯絡人名稱為 1 至 64 個字元，且不能以 rand1、rand2、rand3 或 randpay: 開頭"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संपर्क का नाम 1-64 अक्षरों का होता है और rand1 या randpay: से शुरू नहीं हो सकता"
+            "value" : "संपर्क का नाम 1-64 अक्षरों का होता है और rand1, rand2, rand3 या randpay: से शुरू नहीं हो सकता"
           }
         },
         "ps" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1 یا randpay: پیل شي"
+            "value" : "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1، rand2، rand3 یا randpay: پیل شي"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1 அல்லது randpay: எனத் தொடங்கக் கூடாது"
+            "value" : "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1, rand2, rand3 அல்லது randpay: எனத் தொடங்கக் கூடாது"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابطے کا نام 1 سے 64 حروف کا ہوتا ہے اور rand1 یا randpay: سے شروع نہیں ہو سکتا"
+            "value" : "رابطے کا نام 1 سے 64 حروف کا ہوتا ہے اور rand1، rand2، rand3 یا randpay: سے شروع نہیں ہو سکتا"
           }
         }
       }

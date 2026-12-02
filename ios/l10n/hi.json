@@ -334,7 +334,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "आपका प्रूवर प्रूफ़ बनाता है; यह फ़ोन कुछ भी भेजने से पहले उसकी जाँच करता है। ऐप खुला रखें — इसे बंद करने से यह प्रूफ़ खो जाता है, और कुछ भी नहीं भेजा जाता।",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "आपके प्रूवर की पेयरिंग खोली नहीं जा सकी। सेटिंग्स में प्रूवर को फिर से पेयर करें।",
     "Your secret key": "आपकी गुप्त की",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "संपर्क का नाम 1-64 अक्षरों का होता है और rand1 या randpay: से शुरू नहीं हो सकता",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "संपर्क का नाम 1-64 अक्षरों का होता है और rand1, rand2, rand3 या randpay: से शुरू नहीं हो सकता",
     "a contact named %@ exists": "%@ नाम का संपर्क पहले से मौजूद है",
     "a contact needs an address": "संपर्क के लिए पता चाहिए",
     "a spend key is 64 hex characters, or a wallet.key.json": "स्पेंड की 64 हेक्स अक्षरों की होती है, या एक wallet.key.json",

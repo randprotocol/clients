@@ -1576,3 +1576,78 @@ test('home: a RESCAN whose node changed underneath it also triggers a fresh scan
   // node), never a note about the stale one.
   assert.ok(root.querySelector('[data-role="behind"]'), 'the fresh scan’s own answer is what shows');
 });
+
+// ----------------------------------------- receive: other address formats (fullnode issue #217) --
+
+test('receive: the rand1 address is shown by default; rand2/rand3 sit behind a closed "Other address formats"', async (t) => {
+  const b = unlockedBackend();
+  const own = (await b.wallet.info()).address;
+  const { root } = await at(t, '#receive', b);
+  assert.equal(root.querySelector('[data-role="full-address"]').textContent, own);
+  assert.ok(own.startsWith('rand1'));
+  const kinds = root.querySelector('[data-role="address-kinds"]');
+  assert.ok(kinds, 'the disclosure is offered where the backend has wallet.kemAddress');
+  assert.equal(kinds.hasAttribute('open'), false, 'closed by default');
+  assert.equal(root.querySelector('select[name=address-kind]').value, 'ml-kem-768');
+  assert.match(kinds.textContent, /accepted only after a network upgrade\. Until then, share your rand1 address/);
+});
+
+test('receive: picking rand3 shows, fingerprints, links and copies the rand3 address; rand1 again restores it', async (t) => {
+  const b = unlockedBackend();
+  const own = (await b.wallet.info()).address;
+  const rand3 = (await b.wallet.kemAddress('x25519-ml-kem-1024')).address;
+  const { root, app } = await at(t, '#receive', b);
+  const select = root.querySelector('select[name=address-kind]');
+  select.querySelector('option[value="x25519-ml-kem-1024"]').selected = true;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 250));
+  await app.idle();
+  assert.equal(root.querySelector('[data-role="full-address"]').textContent, rand3);
+  assert.equal(root.querySelector('[data-role="fingerprint"]').textContent, fakeFingerprint(rand3));
+  assert.equal(root.querySelector('[data-role="link"]').textContent, `randpay:${rand3}`);
+  root.querySelector('[data-role="copy-block"]').click();
+  await app.idle();
+  assert.equal(await b.platform.paste(), rand3);
+  select.querySelector('option[value="ml-kem-768"]').selected = true;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 250));
+  await app.idle();
+  assert.equal(root.querySelector('[data-role="full-address"]').textContent, own);
+  assert.equal(root.querySelector('[data-role="link"]').textContent, `randpay:${own}`);
+});
+
+test('receive: no "Other address formats" where the backend has no wallet.kemAddress', async (t) => {
+  const b = unlockedBackend({ wallet: { kemAddress: undefined } });
+  const { root } = await at(t, '#receive', b);
+  assert.equal(root.querySelector('[data-role="address-kinds"]'), null);
+});
+
+test('receive: a rand3 link leaves little room for a memo in the QR; past it, the too-long notice, never a crash', async (t) => {
+  // The longest rand3 address is 2 236 characters; a level-M QR code holds 2 331 bytes.
+  const rand3 = `rand3${'x'.repeat(2231)}`;
+  const b = unlockedBackend({ wallet: { kemAddress: async (scheme) => ({ address: rand3, scheme, prefix: 'rand3', fingerprint: fakeFingerprint(rand3) }) } });
+  const { root, app } = await at(t, '#receive', b);
+  const select = root.querySelector('select[name=address-kind]');
+  select.querySelector('option[value="x25519-ml-kem-1024"]').selected = true;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 250));
+  await app.idle();
+  const wrap = root.querySelector('.qr');
+  const note = root.querySelector('[data-role="qr-too-long"]');
+  assert.ok(!wrap.hasAttribute('hidden') && note.hasAttribute('hidden'), 'the bare rand3 link fits');
+  const amount = root.querySelector('input[name=link-amount]');
+  amount.value = '1';
+  amount.dispatchEvent(new Event('input', { bubbles: true }));
+  const memo = root.querySelector('textarea[name=link-memo]');
+  const room = 2331 - `randpay:${rand3}?amount=1&memo=`.length;
+  for (const [len, fits] of [[room, true], [room + 1, false], [200, false], [10, true]]) {
+    memo.value = 'm'.repeat(len);
+    memo.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 250));
+    await app.idle();
+    assert.equal(root.querySelector('[data-role="link"]').textContent, `randpay:${rand3}?amount=1&memo=${'m'.repeat(len)}`);
+    assert.equal(!wrap.hasAttribute('hidden'), fits, `memo of ${len} bytes`);
+    assert.equal(!note.hasAttribute('hidden'), !fits, `memo of ${len} bytes`);
+  }
+  assert.equal(note.textContent, 'This link is too long for a QR code; share or copy it instead.');
+});

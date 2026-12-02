@@ -496,7 +496,7 @@
     <string name="amount_in">+%1$s</string>
     <string name="amount_out">−%1$s</string>
     <!-- The contact book's refusals (store/Contacts.java). -->
-    <string name="contacts_name_rule">a contact name is 1-64 characters and cannot start with rand1 or randpay:</string>
+    <string name="contacts_name_rule">a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:</string>
     <string name="contacts_needs_address">a contact needs an address</string>
     <string name="contacts_name_exists">a contact named %1$s exists</string>
     <string name="contacts_address_saved_as">this address is already saved as %1$s</string>

@@ -325,7 +325,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "Pembukti anda membuat bukti; telefon ini menyemaknya sebelum apa-apa dihantar. Biarkan aplikasi terbuka — menutupnya akan menghilangkan bukti ini, dan tiada apa-apa dihantar.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "Pasangan pembukti anda tidak dapat dibuka. Pasangkan pembukti semula dalam Tetapan.",
     "Your secret key": "Kunci rahsia anda",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1 atau randpay:",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1, rand2, rand3 atau randpay:",
     "a contact named %@ exists": "kenalan bernama %@ sudah wujud",
     "a contact needs an address": "kenalan memerlukan alamat",
     "a spend key is 64 hex characters, or a wallet.key.json": "kunci perbelanjaan ialah 64 aksara heks, atau wallet.key.json",

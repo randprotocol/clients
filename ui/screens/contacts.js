@@ -19,6 +19,7 @@ import { shortAddress } from '../lib/format.js';
 import { canScanQr, scanQr } from '../lib/scan-qr.js';
 import { displayMemo } from '../lib/memo.js';
 import { t } from '../i18n.js';
+import { checkContactName } from '../lib/contacts.js';
 
 function topbarMarkup() {
   return h`<div class="topbar"><button class="btn-icon icon-flip" type="button" data-go="settings" aria-label="${t('Back')}">${raw(icons.chevron())}</button><span class="topbar-title">${t('Contacts')}</span><span class="spacer"></span></div>`;
@@ -177,9 +178,9 @@ registerScreen('contacts', {
       if (!ctx.isCurrent()) return;
       // The backend is where the rules live, but a name it is certain to refuse should not make
       // the user read a fingerprint first. The same sentence the backend would give.
-      const lower = name.toLowerCase();
-      if ([...name].length > 64 || lower.startsWith('rand1') || lower.startsWith('randpay:')) {
-        showError(t('a contact name is 1-64 characters and cannot start with rand1 or randpay:'));
+      const ruleBroken = checkContactName(name);
+      if (ruleBroken) {
+        showError(ruleBroken);
         return;
       }
       if (taken) { showError(t('this address is already saved as {name}', { name: taken })); return; }

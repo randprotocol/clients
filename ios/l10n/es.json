@@ -337,7 +337,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "Tu probador genera la prueba; este teléfono la verifica antes de enviar nada. Mantén la app abierta: si la cierras se pierde esta prueba y no se envía nada.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "No se pudo abrir la vinculación de tu probador. Vuelve a vincular el probador en Ajustes.",
     "Your secret key": "Tu clave secreta",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1 ni randpay:",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1, rand2, rand3 ni randpay:",
     "a contact named %@ exists": "ya existe un contacto llamado %@",
     "a contact needs an address": "un contacto necesita una dirección",
     "a spend key is 64 hex characters, or a wallet.key.json": "una clave de gasto son 64 caracteres hexadecimales, o un wallet.key.json",

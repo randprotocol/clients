@@ -340,7 +340,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "Доказательство строит ваш прувер; этот телефон проверяет его, прежде чем что-либо отправить. Не закрывайте приложение — если закрыть его, доказательство пропадёт и ничего не отправится.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "Не удалось открыть сопряжение с вашим прувером. Подключите прувер заново в настройках.",
     "Your secret key": "Ваш секретный ключ",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "имя контакта — от 1 до 64 символов и не может начинаться с rand1 или randpay:",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "имя контакта — от 1 до 64 символов и не может начинаться с rand1, rand2, rand3 или randpay:",
     "a contact named %@ exists": "контакт с именем %@ уже есть",
     "a contact needs an address": "у контакта должен быть адрес",
     "a spend key is 64 hex characters, or a wallet.key.json": "ключ расходования — это 64 шестнадцатеричных символа или файл wallet.key.json",

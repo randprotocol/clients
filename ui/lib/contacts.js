@@ -7,8 +7,8 @@
 // which clears storage, takes it with it. No sync between devices.
 //
 // The rules are the CLI's, word for word in the refusals:
-//   * a name is 1–64 characters (characters, not UTF-16 units) and does not start with `rand1` or
-//     `randpay:` in any case — a name that looked like an address or a link would make "is this a
+//   * a name is 1–64 characters (characters, not UTF-16 units) and does not start with `rand1`,
+//     `rand2`, `rand3` (any address kind, fullnode issue #217) or `randpay:` in any case — a name that looked like an address or a link would make "is this a
 //     name or a recipient?" ambiguous at the one place it must not be, the send field;
 //   * a name is unique;
 //   * an address lives under one name only, so the confirmation line can never name the wrong one.
@@ -16,18 +16,19 @@
 // This module does not decide what a valid address is — that is the core's (`parse_address`), and
 // the backend checks it before calling `addContact`. Importable under plain Node.
 import { t } from '../i18n.js';
+import { looksLikeAddress } from './address-kinds.js';
 
 export const CONTACTS_KEY = 'contacts';
 
 /** The CLI's sentence, in the language in force (read at each call, never at import). */
-export const nameRule = () => t('a contact name is 1-64 characters and cannot start with rand1 or randpay:');
+export const nameRule = () => t('a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:');
 
 /** `null` if `name` is a name the CLI would accept, else the CLI's sentence. */
 export function checkContactName(name) {
   const s = typeof name === 'string' ? name : '';
   const lower = s.toLowerCase();
   const chars = [...s].length;
-  if (chars === 0 || chars > 64 || lower.startsWith('rand1') || lower.startsWith('randpay:')) return nameRule();
+  if (chars === 0 || chars > 64 || looksLikeAddress(s) || lower.startsWith('randpay:')) return nameRule();
   return null;
 }
 

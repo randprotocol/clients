@@ -346,7 +346,7 @@
     "Your prover makes the proof; this phone checks it before anything is sent. Keep the app open — closing it loses this proof, and nothing is sent.": "يُعِدّ مُثبِتك الإثبات، ويتحقق منه هذا الهاتف قبل إرسال أي شيء. أبقِ التطبيق مفتوحًا — إغلاقه يُضيع هذا الإثبات، ولا يُرسل شيء.",
     "Your prover's pairing could not be opened. Pair the prover again in Settings.": "تعذّر فتح إقران مُثبِتك. اقرن المُثبِت مجددًا في الإعدادات.",
     "Your secret key": "مفتاحك السري",
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو randpay:",
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو rand2 أو rand3 أو randpay:",
     "a contact named %@ exists": "توجد جهة اتصال باسم %@",
     "a contact needs an address": "تحتاج جهة الاتصال إلى عنوان",
     "a spend key is 64 hex characters, or a wallet.key.json": "مفتاح الإنفاق 64 حرفًا ست عشريًا، أو ملف wallet.key.json",

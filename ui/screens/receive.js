@@ -16,6 +16,15 @@
 // scuffed screen. The optional amount / asset / memo form rebuilds the link and the QR; the link
 // is formatted by the core, which parses it back before returning it, so this screen cannot hand
 // out a link another wallet would refuse. Everything the user types reaches the page as text only.
+//
+// The address is the wallet's `rand1` one (ML-KEM-768), always, by default. Behind "Other address
+// formats" — offered only where the backend has `wallet.kemAddress` — the same wallet's `rand2`
+// (ML-KEM-1024) and `rand3` (X25519 + ML-KEM-1024) addresses can be shown, copied and linked
+// (fullnode issue #217): every kind receives into this wallet, but the chain admits payments to the
+// newer two only after a network upgrade, which the note there says. They are longer, so a QR of
+// their link holds less memo (level M, version 40, beside `amount=1`: about 116 ASCII bytes with
+// the longest rand2 address, 72 with the longest rand3 one — web/wallet's real-core test pins
+// them); past that the QR gives way to the same too-long notice as ever.
 import { h, raw, on } from '../lib/dom.js';
 import { t } from '../i18n.js';
 import { icons } from '../lib/icons.js';
@@ -25,6 +34,7 @@ import { encodeBytes, drawQr } from '../lib/qr.js';
 import { markInvalid, markValid } from '../lib/forms.js';
 import { isUnlisted } from '../lib/assets.js';
 import { memoSupportedFor } from '../lib/memo.js';
+import { ADDRESS_KINDS } from '../lib/address-kinds.js';
 
 // The sentence iOS (`ReceiveView`) and Android (`receive_qr_too_long`) show in place of a QR when
 // the link is longer than a level-M QR code holds (version 40: 2 331 bytes). A function, read when
@@ -63,7 +73,20 @@ registerScreen('receive', {
     }
     if (!ctx.isCurrent()) return;
 
-    const address = info.address || '';
+    // The rand1 address, and the one on screen now: another kind's when the user picked one.
+    const ownAddress = info.address || '';
+    let address = ownAddress;
+    const kemAddressOf = typeof ctx.backend.wallet.kemAddress === 'function' ? ctx.backend.wallet.kemAddress : null;
+    const kinds = kemAddressOf
+      ? raw(h`
+          <details class="address-kinds" data-role="address-kinds">
+            <summary>${t('Other address formats')}</summary>
+            <div class="stack">
+              <select name="address-kind" data-role="address-kind" aria-label="${t('Other address formats')}">${raw(ADDRESS_KINDS.map((k, i) => h`<option value="${k.scheme}"${raw(i === 0 ? ' selected' : '')}>${k.label}</option>`).join(''))}</select>
+              <p class="caption">${t('Payments to rand2 and rand3 addresses are accepted only after a network upgrade. Until then, share your rand1 address.')}</p>
+            </div>
+          </details>`)
+      : '';
     const formats = ctx.backend.address && typeof ctx.backend.address.formatLink === 'function' ? ctx.backend.address : null;
     const canShare = typeof ctx.backend.platform.share === 'function';
     const share = canShare
@@ -88,6 +111,7 @@ registerScreen('receive', {
           </div>
           <button class="btn block" type="button" data-role="copy-block" aria-label="${t('Copy address')}">${raw(icons.copy())}${t('Copy address')}</button>
           <p class="caption">${t('This address is reusable — share it to receive any asset. It never expires. Whoever pays you sees the fingerprint above on their confirmation; if it does not match, it is not your address.')}</p>
+          ${kinds}
         </div>
       </div>
       <h2 class="section-title">${t('Payment link')}</h2>
@@ -248,6 +272,54 @@ registerScreen('receive', {
     const offAsset = on(root, 'select[name=link-asset]', 'change', () => scheduleRebuild());
     const offSubmit = on(root, '[data-role="link-form"]', 'submit', (evt) => { evt.preventDefault(); rebuild(); });
 
+    // Another kind of this wallet's address (fullnode issue #217): asked of the backend once per
+    // kind, then the address, its fingerprint, the link and the QR all follow it.
+    const kindCache = new Map([['ml-kem-768', { address: ownAddress, fingerprint: null }]]);
+    function showAddress(next, fingerprint) {
+      address = next;
+      root.querySelector('[data-role="copy-chip"] .mono').textContent = shortAddress(address);
+      root.querySelector('[data-role="full-address"]').textContent = address;
+      const fpEl = root.querySelector('[data-role="fingerprint"]');
+      if (fingerprint) {
+        fpEl.textContent = fingerprint;
+        root.querySelector('[data-role="fingerprint-row"]').removeAttribute('hidden');
+      } else if (ctx.backend.address && typeof ctx.backend.address.fingerprint === 'function') {
+        // Never the previous kind's fingerprint beside this address, not even for a moment.
+        fpEl.textContent = '';
+        root.querySelector('[data-role="fingerprint-row"]').setAttribute('hidden', '');
+        ctx.backend.address.fingerprint(address).then((fp) => {
+          if (!ctx.isCurrent() || address !== next) return;
+          fpEl.textContent = fp;
+          root.querySelector('[data-role="fingerprint-row"]').removeAttribute('hidden');
+        }).catch(() => { /* no fingerprint is better than a wrong one */ });
+      }
+      link = `randpay:${address}`;
+      paint();
+      rebuild();
+    }
+    const offKind = on(root, 'select[name=address-kind]', 'change', async (evt, select) => {
+      const scheme = (select || evt.target).value;
+      let kind = kindCache.get(scheme);
+      if (!kind) {
+        try {
+          const res = await kemAddressOf(scheme);
+          kind = { address: String(res.address), fingerprint: res.fingerprint ? String(res.fingerprint) : null };
+          kindCache.set(scheme, kind);
+          // The user picked another kind while this one was being derived: that choice stands.
+          if ((select || evt.target).value !== scheme) return;
+        } catch (err) {
+          if (!ctx.isCurrent()) return;
+          ctx.toast((err && err.message) || t('Something went wrong.'), { kind: 'negative' });
+          const first = (select || evt.target).querySelector('option[value="ml-kem-768"]');
+          if (first) first.selected = true;
+          if (address !== ownAddress) showAddress(ownAddress, null);
+          return;
+        }
+      }
+      if (!ctx.isCurrent()) return;
+      showAddress(kind.address, kind.fingerprint);
+    });
+
     // The rest is filled in as it arrives, each part on its own: none of it is needed to show the
     // address and the plain link, which are already on screen.
     const fills = [];
@@ -259,8 +331,8 @@ registerScreen('receive', {
       }).catch(() => { /* the plain `randpay:<address>` already on screen is the same link */ }));
     }
     if (ctx.backend.address && typeof ctx.backend.address.fingerprint === 'function') {
-      fills.push(ctx.backend.address.fingerprint(address).then((fp) => {
-        if (!ctx.isCurrent()) return;
+      fills.push(ctx.backend.address.fingerprint(ownAddress).then((fp) => {
+        if (!ctx.isCurrent() || address !== ownAddress) return;
         root.querySelector('[data-role="fingerprint"]').textContent = fp;
         root.querySelector('[data-role="fingerprint-row"]').removeAttribute('hidden');
       }).catch(() => { /* no fingerprint is better than a wrong one */ }));
@@ -285,7 +357,7 @@ registerScreen('receive', {
 
     return () => {
       clearTimeout(debounce);
-      offChip(); offBlock(); offLink(); offShare(); offInput(); offAsset(); offSubmit();
+      offChip(); offBlock(); offLink(); offShare(); offInput(); offAsset(); offSubmit(); offKind();
     };
   },
 });

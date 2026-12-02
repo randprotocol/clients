@@ -4,7 +4,7 @@
 // value, or an object of CLDR plural categories ({one, few, many, other}) for a key with an
 // {n} hole whose translation inflects by number. `{name}` holes and the words in the glossary
 // at the top of each dictionary are kept as they are.
-// 1132 strings.
+// 1136 strings.
 export default {
   "{amount} {symbol}": "{amount} {symbol}",
   "{blocks} blocks left to prove it.": "{blocks} blocks left to prove it.",
@@ -82,7 +82,7 @@ export default {
   "A 20-byte address on {chain}, for example 0x… — it is padded to 32 bytes for the bridge.": "A 20-byte address on {chain}, for example 0x… — it is padded to 32 bytes for the bridge.",
   "A 32-byte recipient on {chain}, written as 64 hex characters.": "A 32-byte recipient on {chain}, written as 64 hex characters.",
   "a burn of zero moves nothing": "a burn of zero moves nothing",
-  "a contact name is 1-64 characters and cannot start with rand1 or randpay:": "a contact name is 1-64 characters and cannot start with rand1 or randpay:",
+  "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:": "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:",
   "a contact named {name} exists": "a contact named {name} exists",
   "a contact needs an address": "a contact needs an address",
   "A different chain": "A different chain",
@@ -504,6 +504,7 @@ export default {
   "Or use the RandProtocol provers — {n} machine operated by RandProtocol, with its own key.": "Or use the RandProtocol provers — {n} machine operated by RandProtocol, with its own key.",
   "Or use the RandProtocol provers — {n} machines operated by RandProtocol, each with its own key.": "Or use the RandProtocol provers — {n} machines operated by RandProtocol, each with its own key.",
   "Or use the RandProtocol provers — machines operated by RandProtocol, each with its own key.": "Or use the RandProtocol provers — machines operated by RandProtocol, each with its own key.",
+  "Other address formats": "Other address formats",
   "Outcome unknown": "Outcome unknown",
   "output {slot} does not open as this account's: refusing to sign value it cannot see": "output {slot} does not open as this account's: refusing to sign value it cannot see",
   "own={value}, expected 1 or absent": "own={value}, expected 1 or absent",
@@ -533,6 +534,7 @@ export default {
   "Payment links cannot be read in this app; paste the address instead.": "Payment links cannot be read in this app; paste the address instead.",
   "Payment links cannot be read in this app.": "Payment links cannot be read in this app.",
   "Payments changed: check them again before signing.": "Payments changed: check them again before signing.",
+  "Payments to rand2 and rand3 addresses are accepted only after a network upgrade. Until then, share your rand1 address.": "Payments to rand2 and rand3 addresses are accepted only after a network upgrade. Until then, share your rand1 address.",
   "Peers": "Peers",
   "Pending": "Pending",
   "Permission to reach that host was not granted, so the node was left as it was.": "Permission to reach that host was not granted, so the node was left as it was.",
@@ -774,6 +776,7 @@ export default {
   "the link's url is empty": "the link's url is empty",
   "The lookup failed": "The lookup failed",
   "The memo is {n} bytes; the limit is {max}.": "The memo is {n} bytes; the limit is {max}.",
+  "The network does not accept payments to rand2 or rand3 addresses yet. Nothing was sent and your funds are still in your wallet. Ask the recipient for their rand1 address.": "The network does not accept payments to rand2 or rand3 addresses yet. Nothing was sent and your funds are still in your wallet. Ask the recipient for their rand1 address.",
   "The node could not be reached.": "The node could not be reached.",
   "The node could not be saved.": "The node could not be saved.",
   "the node did not answer": "the node did not answer",
@@ -961,6 +964,7 @@ export default {
   "This device seems to be offline: none of the {pool} provers can be reached ({reasons}). Check its internet connection, then try again.": "This device seems to be offline: none of the {pool} provers can be reached ({reasons}). Check its internet connection, then try again.",
   "This device, or where it cannot · {name} provers": "This device, or where it cannot · {name} provers",
   "This forgets the notes and history read from the old chain and reads this node from the start. Your keys and your password are not touched.": "This forgets the notes and history read from the old chain and reads this node from the start. Your keys and your password are not touched.",
+  "This is a {prefix} address, a newer kind that the network accepts only after an upgrade. Until then it refuses the payment and your funds stay in your wallet.": "This is a {prefix} address, a newer kind that the network accepts only after an upgrade. Until then it refuses the payment and your funds stay in your wallet.",
   "This key can spend your funds": "This key can spend your funds",
   "this key is not one of the policy's signers": "this key is not one of the policy's signers",
   "This key is your wallet. Anyone who has it can spend your funds, and without it a lost device means lost funds. You can view it again in Settings with your password.": "This key is your wallet. Anyone who has it can spend your funds, and without it a lost device means lost funds. You can view it again in Settings with your password.",
