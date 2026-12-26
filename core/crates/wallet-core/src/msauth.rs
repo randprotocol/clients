@@ -121,7 +121,8 @@ fn seed_from_hex(s: &str) -> Result<Zeroizing<[u8; 32]>> {
     Ok(seed)
 }
 
-/// A `rand-node keygen` file (`{seed, address, public_key}`) or a bare 64-hex seed: the seed, the
+/// A `rand-node keygen` file (`{seed, address, public_key}`), a bare 64-hex seed or its 24-word
+/// recovery phrase: the seed, the
 /// key it derives, and — given the policy — this key's position in it (refused if absent). A file
 /// whose `public_key` or `address` is not its seed's is refused. No error repeats the seed.
 pub fn signer_import(input: &str, policy: Option<&str>) -> Result<Value> {
@@ -130,6 +131,8 @@ pub fn signer_import(input: &str, policy: Option<&str>) -> Result<Value> {
         let v: Value = serde_json::from_str(input).map_err(|_| SIGNER_KEY_SHAPE.to_string())?;
         let s = v["seed"].as_str().ok_or(SIGNER_KEY_SHAPE)?;
         (seed_from_hex(s).map_err(|_| SIGNER_KEY_SHAPE.to_string())?, v["public_key"].as_str().map(str::to_owned), v["address"].as_str().map(str::to_owned))
+    } else if crate::recovery::looks_like_phrase(input) {
+        (crate::recovery::secret_of(input)?, None, None)
     } else {
         (seed_from_hex(input).map_err(|_| SIGNER_KEY_SHAPE.to_string())?, None, None)
     };

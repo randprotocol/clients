@@ -52,6 +52,7 @@ use randprotocol_zkvm::viewing::TxKey;
 use randprotocol_core::kem::KemScheme;
 
 mod msauth;
+mod recovery;
 
 /// The RPC namespace the fullnode defines (`rand_getCommitments`, …). A wire name: it follows
 /// the node, never this wallet.
@@ -400,7 +401,8 @@ pub fn wallet_info(w: &Wallet) -> WalletInfo {
     }
 }
 
-/// Accept a spend key as 64 hex characters or as the contents of a `wallet.key.json`.
+/// Accept a spend key as 64 hex characters, as the contents of a `wallet.key.json`, or as its
+/// 24-word recovery phrase ([`recovery`]).
 pub fn spend_key_from_input(input: &str) -> Result<String> {
     let s = input.trim();
     if s.starts_with('{') {
@@ -411,6 +413,9 @@ pub fn spend_key_from_input(input: &str) -> Result<String> {
         let sk = v["spend_key"].as_str().ok_or("key file has no spend_key")?;
         word8_from_hex(sk).ok_or("spend_key must be 64 hex characters")?;
         return Ok(sk.to_lowercase());
+    }
+    if recovery::looks_like_phrase(s) {
+        return Ok(hex::encode(&recovery::secret_of(s)?[..]));
     }
     let s = s.trim_start_matches("0x");
     word8_from_hex(s).ok_or("a spend key is 64 hex characters, or a wallet.key.json")?;
@@ -4226,7 +4231,11 @@ fn asset_param(p: &Value) -> Result<u32> {
 ///   `fingerprint`
 /// - `keygen` `{}` → wallet info for a fresh key
 /// - `wallet_info` `{spend_key}` → `{spend_key, viewing_key, pk, address, key_file}`
-/// - `import_key` `{input}` (64 hex or a key file) → wallet info
+/// - `import_key` `{input}` (64 hex, a key file or a 24-word recovery phrase) → wallet info
+/// - `recovery_phrase` `{spend_key}` → `{phrase}`: the spend key as 24 words ([`recovery`])
+/// - `signer_recovery` `{input, scheme?}` (a `rand-node keygen` file, 64 hex or 24 words) →
+///   `{phrase, scheme, address, public_key, key_file}`; `scheme` is required unless the input is a
+///   file, and `key_file` is what `rand-node` reads
 /// - `parse_address` `{address}` → `{valid, pk, error, scheme, prefix}`: any KEM scheme's address
 ///   (`rand1` / `rand2` / `rand3`, issue #217), its prefix agreeing with its key
 /// - `kem_address` `{spend_key, scheme}` → `{address, scheme, prefix, fingerprint}`: this wallet's
@@ -4365,6 +4374,8 @@ pub fn dispatch(method: &str, params: &Value) -> Result<Value> {
             let sk = spend_key_from_input(str_param(params, "input")?)?;
             Ok(ser(&wallet_info(&Wallet::from_hex(&sk)?)))
         }
+        "recovery_phrase" => recovery::wallet_phrase(str_param(params, "spend_key")?),
+        "signer_recovery" => recovery::signer_recovery(str_param(params, "input")?, params.get("scheme").and_then(Value::as_str)),
         "parse_address" => Ok(ser(&parse_address(str_param(params, "address")?))),
         "kem_address" => {
             let w = Wallet::from_hex(str_param(params, "spend_key")?)?;
