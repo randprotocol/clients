@@ -33,6 +33,8 @@ enum CoreErrors {
         "spend key must be 64 hex characters": { String(localized: "spend key must be 64 hex characters") },
         "spend_key must be 64 hex characters": { String(localized: "spend_key must be 64 hex characters") },
         "a spend key is 64 hex characters, or a wallet.key.json": { String(localized: "a spend key is 64 hex characters, or a wallet.key.json") },
+        "these 24 words do not belong together: check each word and their order":
+            { String(localized: "these 24 words do not belong together: check each word and their order") },
         "key file must be version 2": { String(localized: "key file must be version 2") },
         "key file has no spend_key": { String(localized: "key file has no spend_key") },
         // parse_address / address_fingerprint (ShieldedAddress::parse)
@@ -94,6 +96,13 @@ enum CoreErrors {
     }
 
     private static let patterns: [Rule] = [
+        // import_key / msauth_signer_import, a recovery phrase
+        Rule(#"a recovery phrase is 24 words; this has (\d+)"#) { g in
+            String(localized: "a recovery phrase is 24 words; this has \(g[0])")
+        },
+        Rule(#"word (\d+) is not a recovery phrase word"#) { g in
+            String(localized: "word \(g[0]) is not a recovery phrase word")
+        },
         Rule(#"shielded address decodes to (\d+) bytes, expected (\d+)"#) { g in
             String(localized: "shielded address decodes to \(g[0]) bytes, expected \(g[1])")
         },

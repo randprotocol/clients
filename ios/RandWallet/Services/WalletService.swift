@@ -125,6 +125,8 @@ final class WalletService: ObservableObject {
 
     /// The spend key for export; the caller has already authenticated.
     func exportSpendKey() -> String? { spendKey }
+    /// The same key as its 24 words, under the same rule.
+    func exportRecoveryPhrase() -> String? { spendKey.flatMap { try? RandCore.recoveryPhrase(spendKey: $0) } }
     func exportKeyFile() -> String? { info?.keyFile }
     var viewingKey: String? { info?.viewingKey }
 

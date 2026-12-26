@@ -53,6 +53,14 @@ enum RandCore {
     static func importKey(_ input: String) throws -> WalletInfo {
         try call("import_key", ["input": input], as: WalletInfo.self)
     }
+    /// The spend key as its 24-word recovery phrase, single-spaced: the key itself in another
+    /// alphabet, so every wallet has one. It is as secret as the key — never log it.
+    static func recoveryPhrase(spendKey: String) throws -> String {
+        guard let v = try call("recovery_phrase", ["spend_key": spendKey]) as? [String: Any], let phrase = v["phrase"] as? String else {
+            throw CoreError(message: "recovery_phrase returned no phrase")
+        }
+        return phrase
+    }
     static func parseAddress(_ address: String) throws -> AddressInfo {
         try call("parse_address", ["address": address], as: AddressInfo.self)
     }

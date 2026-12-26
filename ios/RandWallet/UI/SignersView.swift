@@ -95,7 +95,7 @@ struct AddSignerView: View {
                 TextField("Label", text: $label).onChange(of: label) { _ in preview = nil }
             }
             fileSection("Policy file", text: $policy, target: .policy)
-            fileSection("Signer key file, or its 64-hex seed", text: $key, target: .key)
+            fileSection("Signer key file, its 64-hex seed or its 24 words", text: $key, target: .key)
             Section("Highest fee this signer accepts, in RAND") {
                 TextField(text: $maxFee, prompt: Text(verbatim: "0.1")) { Text("Highest fee this signer accepts, in RAND") }
                     .font(.mono).keyboardType(.decimalPad).autocorrectionDisabled()

@@ -15,6 +15,7 @@
 		0A6223CE486B1A4F13208D52 /* DepartureMono-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 96401A24D2E186DDE3D3FE48 /* DepartureMono-Regular.otf */; };
 		0EC3D5DBC6C8237CEAE39E80 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA51C5F8034D8DD473D82DDA /* Theme.swift */; };
 		1314924D69DA0AB8DF9997EA /* InvokeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2F56A8ABC5E364C3C1FAD3 /* InvokeFlow.swift */; };
+		16034303700B05C5FEDA8EF4 /* RecoveryPhraseViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA80043AF5C28B5FFDE7704 /* RecoveryPhraseViews.swift */; };
 		171AB24E5694426439FC099D /* ActivityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BDD584B1202C111C8EAB6BE /* ActivityDetailView.swift */; };
 		1AAEC4EF6FD6A8A6E6D36F91 /* JetBrainsMono-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CC2ABE502E7CB89EA50A54D2 /* JetBrainsMono-Variable.ttf */; };
 		1C75CACD26964761ED640CB3 /* RandWalletCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8056ED7691CADE34213DA76 /* RandWalletCore.xcframework */; };
@@ -44,6 +45,7 @@
 		66ACB9955A4ACD4DB0CBD929 /* DepositWalkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D73D5A77FFC38FC54259D79 /* DepositWalkTests.swift */; };
 		686393B1820A71E557A7A91C /* SwapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF55C3B3E2EBB1C8325F5E1E /* SwapView.swift */; };
 		69324B64FAC3E19759982AA7 /* Msauth.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8C1D597A763D74857FBC37D /* Msauth.swift */; };
+		6A78C811EF2CC4C6DFBA7038 /* RecoveryPhraseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C41A4680BEC4C2853F4A9C /* RecoveryPhraseTests.swift */; };
 		6A9228C8C3FE7ACEDFA3E9E8 /* proposal-wrong-expected.json in Resources */ = {isa = PBXBuildFile; fileRef = 3F77320D83C8A3E752FA1FFD /* proposal-wrong-expected.json */; };
 		6E48B8F2B23461EE61521E90 /* MsauthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79984AD66809D63D1FFF9B5E /* MsauthTests.swift */; };
 		71628504EFADE7B1A8B2E0A7 /* LinkHandoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39BB6F1188AB35E970520CF /* LinkHandoffTests.swift */; };
@@ -62,6 +64,7 @@
 		923296960E607F866AEE2A14 /* RpcClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600C46C8B2B89650FE98BDFC /* RpcClient.swift */; };
 		95D365B9F01F58B20A5A37CE /* FakeSignerSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54A4FC4B625FCA03BD1809F /* FakeSignerSecrets.swift */; };
 		9B3828D22658A63EA00256BD /* SendLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C7A5E73D13000AE0776FF /* SendLink.swift */; };
+		A8AE3112E0DD5AEA4ED74E6C /* RecoveryPhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9408DE88095583AE84181C97 /* RecoveryPhrase.swift */; };
 		A94A110DBAFF180E10CC2EF0 /* SOURCES.txt in Resources */ = {isa = PBXBuildFile; fileRef = 142083F0DE48DA5CC65AB1AA /* SOURCES.txt */; };
 		ACF8927BE6ED236F1EB1BD0A /* InvokeFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C8AADDBA61C258B1C39CD8 /* InvokeFlowTests.swift */; };
 		B1687316C1DC29FF183854FD /* CoreErrors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C582C0C2D633061866B4C6D /* CoreErrors.swift */; };
@@ -147,6 +150,7 @@
 		8EF27F56115E51C8E102D8AB /* AmmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmmTests.swift; sourceTree = "<group>"; };
 		90BC68404249FF81F6A77075 /* ContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsView.swift; sourceTree = "<group>"; };
 		9330A3D39298C1863E79BA85 /* Amm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Amm.swift; sourceTree = "<group>"; };
+		9408DE88095583AE84181C97 /* RecoveryPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryPhrase.swift; sourceTree = "<group>"; };
 		9480BB9E9D8F9C3D2AD31509 /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
 		96401A24D2E186DDE3D3FE48 /* DepartureMono-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "DepartureMono-Regular.otf"; sourceTree = "<group>"; };
 		976224CCD1E531D92268C700 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
@@ -168,7 +172,9 @@
 		D09C7A5E73D13000AE0776FF /* SendLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendLink.swift; sourceTree = "<group>"; };
 		D0AE0D1769FB5401CAE879A9 /* expected.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = expected.json; sourceTree = "<group>"; };
 		D383A140E56010E9A65AA0C2 /* RandWallet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RandWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3C41A4680BEC4C2853F4A9C /* RecoveryPhraseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryPhraseTests.swift; sourceTree = "<group>"; };
 		D8C1D597A763D74857FBC37D /* Msauth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Msauth.swift; sourceTree = "<group>"; };
+		DDA80043AF5C28B5FFDE7704 /* RecoveryPhraseViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryPhraseViews.swift; sourceTree = "<group>"; };
 		DE7B6AB7687B725C159B84EF /* Amount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Amount.swift; sourceTree = "<group>"; };
 		E39BB6F1188AB35E970520CF /* LinkHandoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkHandoffTests.swift; sourceTree = "<group>"; };
 		E6F22E28C2D23B70ABE9070D /* SignScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignScreenTests.swift; sourceTree = "<group>"; };
@@ -234,6 +240,7 @@
 				BA40E259F05440DD2DAE0A55 /* Models.swift */,
 				D8C1D597A763D74857FBC37D /* Msauth.swift */,
 				39129BEB2E8214E3A8C0E574 /* RandCore.swift */,
+				9408DE88095583AE84181C97 /* RecoveryPhrase.swift */,
 				D09C7A5E73D13000AE0776FF /* SendLink.swift */,
 			);
 			path = Core;
@@ -336,6 +343,7 @@
 				79984AD66809D63D1FFF9B5E /* MsauthTests.swift */,
 				F435046A1ED71DE0910C5DE8 /* NoteStoreTests.swift */,
 				2EFF95F847F91E6F0EED5358 /* ProverTests.swift */,
+				D3C41A4680BEC4C2853F4A9C /* RecoveryPhraseTests.swift */,
 				228AE584E190F486DBFBDEA4 /* SendLinkTests.swift */,
 				BBF4772C089EB50D9A35F795 /* SettingsMigrationTests.swift */,
 				E6F22E28C2D23B70ABE9070D /* SignScreenTests.swift */,
@@ -375,6 +383,7 @@
 				F609740750127F3652929BF8 /* Mark.swift */,
 				422B13542A6961C4E86C6C77 /* QRScannerView.swift */,
 				579B488EB09271EADE817752 /* ReceiveView.swift */,
+				DDA80043AF5C28B5FFDE7704 /* RecoveryPhraseViews.swift */,
 				676FE17810EFAC969314E1CB /* RootView.swift */,
 				356ED987BBE644E0AA7E6C60 /* SendView.swift */,
 				6F81980ED99AC808A372C7D3 /* SettingsView.swift */,
@@ -592,6 +601,8 @@
 				D0CAA1A790008E7424245371 /* RandCore.swift in Sources */,
 				31CF8C9FD95F271ED9BB6AEE /* RandWalletApp.swift in Sources */,
 				3DA25B42D56E3D8712FA4EDF /* ReceiveView.swift in Sources */,
+				A8AE3112E0DD5AEA4ED74E6C /* RecoveryPhrase.swift in Sources */,
+				16034303700B05C5FEDA8EF4 /* RecoveryPhraseViews.swift in Sources */,
 				F0220DB33F7840E59DB47343 /* RootView.swift in Sources */,
 				923296960E607F866AEE2A14 /* RpcClient.swift in Sources */,
 				9B3828D22658A63EA00256BD /* SendLink.swift in Sources */,
@@ -625,6 +636,7 @@
 				6E48B8F2B23461EE61521E90 /* MsauthTests.swift in Sources */,
 				032203A43C3EB86266C74714 /* NoteStoreTests.swift in Sources */,
 				416476360AE7F708578387D0 /* ProverTests.swift in Sources */,
+				6A78C811EF2CC4C6DFBA7038 /* RecoveryPhraseTests.swift in Sources */,
 				90AE055BC64ACE91BCA68904 /* SendLinkTests.swift in Sources */,
 				71D3604178EBA21C8037BF5D /* SettingsMigrationTests.swift in Sources */,
 				F74310C7272C05AF1338805A /* SignScreenTests.swift in Sources */,
@@ -779,7 +791,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = YES;
-				MARKETING_VERSION = 0.8.10;
+				MARKETING_VERSION = 0.8.11;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -850,7 +862,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = YES;
-				MARKETING_VERSION = 0.8.10;
+				MARKETING_VERSION = 0.8.11;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
