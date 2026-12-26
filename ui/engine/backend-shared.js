@@ -1175,6 +1175,12 @@ export function makeSharedBackend({
       return u.spend_key;
     },
 
+    /** The spend key as its 24 words: the same secret, in the form people write down. */
+    async recoveryPhrase() {
+      const u = await requireUnlocked();
+      return (await c.recoveryPhrase(u.spend_key)).phrase;
+    },
+
     async wipe() {
       // `forgetSession` and not just `clearAutoLock`: a lock that was deferred behind a hold must
       // be forgotten too, or releasing that hold after the wipe fires `onLocked({reason:'idle'})`

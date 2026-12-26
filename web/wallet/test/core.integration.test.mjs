@@ -165,6 +165,39 @@ test('verifyPassword answers true and false without touching the session', { ski
   assert.equal(await backend.wallet.isUnlocked(), true, 're-authentication is not unlocking');
 });
 
+test('the 24 words bring the same wallet back on another device', { skip }, async () => {
+  const first = await build();
+  const created = await first.backend.wallet.create(PASSWORD);
+  const phrase = await first.backend.wallet.recoveryPhrase();
+  assert.equal(phrase.split(' ').length, 24);
+  assert.equal(JSON.stringify([...first.storage.local.entries()]).includes(phrase.split(' ').slice(0, 3).join(' ')), false, 'the words are not stored');
+
+  // Another device: nothing shared but the paper, copied out numbered and in capitals.
+  const second = await build();
+  const paper = phrase.split(' ').map((w, i) => `${i + 1}. ${w.toUpperCase()}`).join('\n');
+  const restored = await second.backend.wallet.import(paper, `${PASSWORD} two`);
+  assert.equal(restored.address, created.address);
+  assert.equal(await second.backend.wallet.exportSpendKey(), await first.backend.wallet.exportSpendKey());
+
+  const third = await build();
+  await assert.rejects(() => third.backend.wallet.import(phrase.split(' ').slice(1).join(' '), PASSWORD), /24 words; this has 23/);
+  assert.equal(await third.backend.wallet.exists(), false, 'a refused phrase makes no wallet');
+});
+
+test('a signer key file becomes 24 words and the identical file again', { skip }, async () => {
+  const { backend, storage } = await build();
+  await backend.wallet.create(PASSWORD);
+  const before = JSON.stringify([...storage.local.entries()]);
+  const made = await backend.signers.recovery({ input: '07'.repeat(32), scheme: 'ml-dsa-65' });
+  assert.equal(made.public_key.length > 2 * 1952 - 1, true);
+  const fromFile = await backend.signers.recovery({ input: made.key_file });
+  const fromWords = await backend.signers.recovery({ input: fromFile.phrase, scheme: 'ml-dsa-65' });
+  assert.equal(fromWords.key_file, made.key_file);
+  const wrongScheme = await backend.signers.recovery({ input: fromFile.phrase, scheme: 'ml-dsa-87' });
+  assert.notEqual(wrongScheme.address, made.address, 'the scheme matters: the address shows it');
+  assert.equal(JSON.stringify([...storage.local.entries()]), before, 'nothing is stored');
+});
+
 test('import brings a key back, in both forms the core accepts', { skip }, async () => {
   const { backend } = await build();
   const created = await backend.wallet.create(PASSWORD);

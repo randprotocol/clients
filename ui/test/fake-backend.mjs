@@ -36,6 +36,9 @@ export const NO_SPENDABLE_RAND_TEXT = 'a transfer pays its fee in RAND, and this
  * address, in the real grouped shape (four groups of four Crockford digits). NOT the real
  * derivation — the fake has no core — so tests compare against this function, never a literal.
  */
+/** A real 24-word phrase (BIP-39's 0x80… vector), for the screens that show one. */
+export const FAKE_PHRASE = 'letter advice cage absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic bless';
+
 export function fakeFingerprint(address) {
   const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   let h = 2166136261;
@@ -195,6 +198,7 @@ function createBackend(initial = {}, overrides = {}) {
       return { address, scheme, prefix, fingerprint: fakeFingerprint(address) };
     },
     viewingKey: () => `vk-${state.wallet ? state.wallet.pk : ''}`,
+    recoveryPhrase: () => FAKE_PHRASE,
     exportSpendKey: () => `sk-${state.wallet ? state.wallet.pk : ''}`,
     wipe: () => {
       state.wallet = null;
@@ -473,6 +477,7 @@ function createBackend(initial = {}, overrides = {}) {
       state.signers.push({ id: `s${state.signers.length + 1}`, label, index: 1 });
       return signersDefs.list();
     },
+    recovery: ({ scheme }) => ({ phrase: FAKE_PHRASE, scheme: scheme || 'ml-dsa-65', address: 'SignerAddr1', public_key: 'cc'.repeat(16), key_file: `{"seed":"${'5e'.repeat(32)}"}\n` }),
     remove: (id) => { state.signers = state.signers.filter((s) => s.id !== id); return signersDefs.list(); },
     check: () => state.signerCheck,
     sign: (id, proposal, expected, password) => {

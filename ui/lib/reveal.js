@@ -47,6 +47,8 @@ const DEFAULT_SELECTORS = {
  *                  has switched windows precisely to paste the thing somewhere.
  *  - `selectors`   overrides for the four `[data-role]` hooks, for screens whose markup predates
  *                  this helper.
+ *  - `paint`       `(mask, secret) => void` — draws the secret inside the mask as text nodes (the
+ *                  recovery phrase's numbered words) instead of as one string.
  *  - `labels`      `{reveal, hide}` for the timed button's accessible name.
  *
  * Returns `{ hide, isRevealed, destroy }`; `destroy()` is what a screen's cleanup calls.
@@ -62,6 +64,7 @@ export function wireSecretReveal(root, options = {}) {
     holdMs = HOLD_MS,
     showMs = SHOW_MS,
     copyDropMs = COPY_DROP_MS,
+    paint,
     labels = {},
   } = options;
   const sel = { ...DEFAULT_SELECTORS, ...(options.selectors || {}) };
@@ -93,7 +96,8 @@ export function wireSecretReveal(root, options = {}) {
     const secret = typeof getSecret === 'function' ? getSecret() : null;
     if (!secret || !mask || destroyed) return;
     revealed = true;
-    mask.textContent = secret; // the one and only place it is ever written
+    // The one and only place it is ever written. `paint` writes text nodes inside the mask.
+    if (typeof paint === 'function') paint(mask, secret); else mask.textContent = secret;
     mask.classList.remove('masked');
     if (holdBtn) holdBtn.classList.remove('holding');
     autoHideTimer = clearTimer(autoHideTimer);

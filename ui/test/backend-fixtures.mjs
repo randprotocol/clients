@@ -210,6 +210,7 @@ export function stubCore(overrides = {}) {
     keygen: () => ({ ...info }),
     wallet_info: () => ({ ...info }),
     import_key: () => ({ ...info }),
+    recovery_phrase: ({ spend_key }) => ({ phrase: `words of ${spend_key}` }),
     // Any kind (fullnode issue #217): the real core answers the prefix and the KEM scheme too.
     parse_address: ({ address }) => {
       const prefix = /^rand[123]/.exec(String(address));

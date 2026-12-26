@@ -1160,7 +1160,7 @@ test('lock: a damaged vault is not reported as a wrong password', async (t) => {
   assert.ok(banner, 'no explanation was shown');
   assert.match(banner.textContent, /cannot be opened/);
   assert.match(banner.textContent, /wallet data is damaged/, "the backend's own words are shown");
-  assert.match(banner.textContent, /recovery key/, 'the way out is not offered');
+  assert.match(banner.textContent, /recovery phrase/, 'the way out is not offered');
   assert.equal(root.querySelector('input[name=password]').getAttribute('aria-invalid'), null,
     'the password field was blamed for something that is not its fault');
   assert.match(root.querySelector('[data-action="wipe"]').textContent, /Wipe and restore/);

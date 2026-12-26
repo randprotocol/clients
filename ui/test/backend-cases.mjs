@@ -245,6 +245,7 @@ const scoped = (name, fn) => test(`${label}: ${name}`, fn);
     assert.equal(await storage.session.get('unlocked'), undefined);
     assert.equal(await backend.wallet.exists(), true);
     await assert.rejects(() => backend.wallet.exportSpendKey(), /locked/);
+    await assert.rejects(() => backend.wallet.recoveryPhrase(), /locked/);
     await assert.rejects(() => backend.wallet.viewingKey(), /locked/);
   });
 

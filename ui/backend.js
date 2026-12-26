@@ -462,7 +462,7 @@
  *    Unsubscribed on `destroy()`.
  */
 export const BACKEND_SHAPE = {
-  wallet: ['exists', 'create', 'import', 'unlock', 'verifyPassword', 'lock', 'isUnlocked', 'info', 'parseAddress', 'viewingKey', 'exportSpendKey', 'wipe'],
+  wallet: ['exists', 'create', 'import', 'unlock', 'verifyPassword', 'lock', 'isUnlocked', 'info', 'parseAddress', 'viewingKey', 'exportSpendKey', 'recoveryPhrase', 'wipe'],
   sync: ['scan', 'cached'],
   assets: ['list'],
   send: ['canProve', 'estimate', 'send'],
