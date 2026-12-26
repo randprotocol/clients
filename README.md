@@ -44,7 +44,7 @@ Design: `docs/superpowers/specs/2026-09-13-rand-wallet-clients-design.md`.
 
 Every release is on [GitHub Releases](https://github.com/randprotocol/clients/releases/latest),
 and https://randprotocol.org/clients links the same files with their checksums. `<v>` below is
-the version, `0.8.10` today.
+the version, `0.8.11` today.
 
 | you have | download | then |
 |---|---|---|
@@ -77,7 +77,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing     # macOS
 sha256sum -c SHA256SUMS --ignore-missing         # Linux
 ```
 ```powershell
-Get-FileHash .\rand-wallet-0.8.10-windows-x64.msi -Algorithm SHA256   # Windows: compare with the line in SHA256SUMS
+Get-FileHash .\rand-wallet-0.8.11-windows-x64.msi -Algorithm SHA256   # Windows: compare with the line in SHA256SUMS
 ```
 
 A matching sum says the file is the one that was published. It does not say the file was built
@@ -99,7 +99,7 @@ words. None of these messages is about the file being damaged; check the sum, th
   `75:22:2E:BF:22:D3:95:80:A5:11:2A:AC:B7:EC:2E:03:93:91:07:77:96:E0:45:1D:7B:CF:E3:7E:FA:06:53:52`);
   the phone asks you to allow installs from the app you opened it with. A later install from
   Google Play is signed by Play's own key, so Android will ask you to remove this one first —
-  export your key file from Settings before you do.
+  write down your 24-word recovery phrase (Settings → Show recovery phrase, [docs/recovery.md](docs/recovery.md)) before you do.
 - **Firefox** — a temporary add-on is removed when Firefox restarts; release Firefox installs
   permanently only what addons.mozilla.org has signed.
 
@@ -199,10 +199,10 @@ The first build of any client compiles the prover and takes several minutes.
 ```bash
 git clone --recurse-submodules https://github.com/randprotocol/clients.git
 cd clients
-git checkout v0.8.10 && git submodule update --init   # the newest clients release, rather than main
+git checkout v0.8.11 && git submodule update --init   # the newest clients release, rather than main
 ```
 
-`v0.8.10` is the newest clients release tag: wallet 0.8.10 on fullnode `v0.8.10` (constraint set 11, chain 22; wallet 0.8.8 on fullnode `v0.8.8` before it, and no wallet 0.8.9). `v0.8.4`, `v0.8.5` and `v0.8.9` are fullnode tags, not clients tags; wallet 0.8.3 (`v0.8.3`) is the last release for chain 21.
+`v0.8.11` is the newest clients release tag: wallet 0.8.11 on fullnode `v0.8.10` (constraint set 11, chain 22; wallet 0.8.8 on fullnode `v0.8.8` before it, and no wallet 0.8.9 or 0.8.10 release). `v0.8.4`, `v0.8.5` and `v0.8.9` are fullnode tags, not clients tags; wallet 0.8.3 (`v0.8.3`) is the last release for chain 21.
 
 **A `v0.8.x` tag on this repository is not always a wallet release.** At a node release every
 repository of the project is tagged with the node's version, as a snapshot of the whole at that
@@ -211,7 +211,7 @@ released, on a commit whose manifests say wallet 0.8.3 and whose vendored node i
 no wallet version, nothing was built from it, and it is not what to check out to build a wallet.
 The wallet releases are the tags that have a
 [GitHub release](https://github.com/randprotocol/clients/releases) with its installers and
-`SHA256SUMS` — the newest is `v0.8.10` — and a tag matching no wallet version in the manifests is a
+`SHA256SUMS` — the newest is `v0.8.11` — and a tag matching no wallet version in the manifests is a
 snapshot tag.
 
 or unpack `rand-wallet-<v>-source.tar.gz` from a release, which has the submodule in it already.
