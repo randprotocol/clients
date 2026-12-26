@@ -3,6 +3,10 @@ package org.randprotocol.wallet.ui;
 import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
+import org.randprotocol.wallet.R;
+import org.randprotocol.wallet.util.L10n;
+
+import java.util.Arrays;
 
 /** In English (no resources on the JVM) a core message comes back byte for byte, mapped or not. */
 public class CoreErrorsTest {
@@ -20,6 +24,37 @@ public class CoreErrorsTest {
         same("something the table does not know");
         assertEquals(null, CoreErrors.translate(null));
         assertEquals("", CoreErrors.translate(""));
+    }
+
+    /** A recovery phrase's three refusals (core/crates/wallet-core/src/recovery.rs); two carry a number, passed to the resource. */
+    @Test
+    public void theRecoveryPhraseSentencesAreMappedWithTheirNumbers() {
+        String[] english = {
+            "a recovery phrase is 24 words; this has 23",
+            "word 7 is not a recovery phrase word",
+            "these 24 words do not belong together: check each word and their order",
+        };
+        for (String m : english) {
+            assertEquals(m, true, CoreErrors.knows(m));
+            same(m);
+        }
+        assertEquals(false, CoreErrors.knows("word seven is not a recovery phrase word"));
+        L10n.install(new L10n.Source() {
+            @Override public String string(int id, Object... args) {
+                return id + Arrays.toString(args);
+            }
+
+            @Override public String plural(int id, int count, Object... args) {
+                throw new AssertionError("no plural here");
+            }
+        });
+        try {
+            assertEquals(R.string.core_err_phrase_count + "[23]", CoreErrors.translate(english[0]));
+            assertEquals(R.string.core_err_phrase_word + "[7]", CoreErrors.translate(english[1]));
+            assertEquals(R.string.core_err_phrase_checksum + "[]", CoreErrors.translate(english[2]));
+        } finally {
+            L10n.install(null);
+        }
     }
 
     /** The private-multisig refusals (Task 5's table, ui/engine/core-errors.js), mapped and unchanged in English. */

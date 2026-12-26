@@ -8,15 +8,21 @@
     <string name="welcome_create">புதிய வாலட்டை உருவாக்கு</string>
     <string name="welcome_import">என்னிடம் ஏற்கெனவே வாலட் உள்ளது</string>
 
-    <string name="create_title">உங்கள் செலவு விசை</string>
-    <string name="create_body">இந்த 64-எழுத்து விசையே வாலட். இரண்டாவது நகல் இல்லை: இதை வைத்திருக்கும் எவரும் செலவு செய்யலாம், நீங்கள் இதை இழந்தால் உங்கள் நோட்டுகளை எதுவும் மீட்க முடியாது. தொடர்வதற்கு முன் இதை எழுதி வையுங்கள் அல்லது கடவுச்சொல் நிர்வாகியில் சேமியுங்கள்.</string>
+    <string name="create_title">உங்கள் மீட்புச் சொற்றொடர்</string>
+    <string name="create_body">இந்த 24 சொற்களே வாலட். இரண்டாவது நகல் இல்லை: இவற்றை வைத்திருக்கும் எவரும் செலவு செய்யலாம், நீங்கள் இவற்றை இழந்தால் உங்கள் நோட்டுகளை எதுவும் மீட்க முடியாது. தொடர்வதற்கு முன் இவற்றை வரிசையாக எழுதி, பாதுகாப்பான இடத்தில் வையுங்கள்.</string>
     <string name="create_copy">செலவு விசையை நகலெடு</string>
-    <string name="create_saved">என் செலவு விசையைப் பாதுகாப்பான இடத்தில் சேமித்துவிட்டேன்</string>
+    <string name="create_saved">என் மீட்புச் சொற்றொடரைப் பாதுகாப்பான இடத்தில் சேமித்துவிட்டேன்</string>
     <string name="create_continue">தொடர்</string>
+    <string name="create_words_english">சொற்கள் எப்போதும் ஆங்கிலத்தில் இருக்கும்.</string>
+    <string name="create_check_title">உங்கள் மீட்புச் சொற்றொடரைச் சரிபார்க்கவும்</string>
+    <string name="create_check_body">நீங்கள் எழுதி வைத்த நகலிலிருந்து இந்தச் சொற்களை உள்ளிடவும்.</string>
+    <string name="create_check_word">சொல் %1$s</string>
+    <string name="create_check_mismatch">பொருந்தவில்லை. நீங்கள் எழுதி வைத்த நகலைச் சரிபார்க்கவும்.</string>
+    <string name="create_check_back">சொற்களை மீண்டும் காட்டு</string>
 
     <string name="import_title">வாலட்டை இறக்குமதி செய்</string>
-    <string name="import_body">ஒரு செலவு விசையை (64 hex எழுத்துகள்) அல்லது rand கட்டளை-வரி வாலட்டின் wallet.key.json உள்ளடக்கத்தை ஒட்டவும்.</string>
-    <string name="import_hint">செலவு விசை அல்லது wallet.key.json</string>
+    <string name="import_body">உங்கள் 24 சொற்கள் கொண்ட மீட்புச் சொற்றொடரை உள்ளிடவும், அல்லது ஒரு செலவு விசையை (64 hex எழுத்துகள்) அல்லது rand கட்டளை-வரி வாலட்டின் wallet.key.json உள்ளடக்கத்தை ஒட்டவும்.</string>
+    <string name="import_hint">மீட்புச் சொற்றொடர் அல்லது விசை</string>
     <string name="import_action">இறக்குமதி செய்</string>
 
     <string name="lock_title">பூட்டப்பட்டது</string>
@@ -147,6 +153,7 @@
     <string name="settings_viewing_body">RandScan-இல் உங்கள் முழு வரலாற்றையும் திறக்கும் — பெற்ற, அனுப்பிய ஒவ்வொரு நோட்டும் — ஆனால் செலவு செய்ய முடியாது. எக்ஸ்ப்ளோரரின் என் வரலாறு பக்கத்தில் இதை ஒட்டவும்.</string>
     <string name="settings_copy_viewing">பார்வை விசையை நகலெடு</string>
     <string name="settings_open_history">RandScan-இல் என் வரலாற்றைத் திற</string>
+    <string name="settings_export_phrase">மீட்புச் சொற்றொடரைக் காட்டு</string>
     <string name="settings_export_file">விசைக் கோப்பை ஏற்றுமதி செய் (wallet.key.json)</string>
     <string name="settings_export_spend">செலவு விசையைக் காட்டு</string>
     <string name="settings_export_warning">செலவு விசை உங்கள் நிதியை நகர்த்தும். இதைப் பார்க்கும் எவரும் இந்த வாலட்டில் உள்ள அனைத்தையும் செலவு செய்யலாம். தொடரவா?</string>
@@ -318,6 +325,9 @@
     <string name="core_err_rand_notes_fee">RAND நோட்டுகளில் %1$s உள்ளது, ஆனால் கட்டணம் %2$s</string>
     <string name="core_err_recipient">பெறுநர்: %1$s</string>
     <string name="core_err_spend_key_format">செலவு விசை என்பது 64 hex எழுத்துகள், அல்லது ஒரு wallet.key.json</string>
+    <string name="core_err_phrase_count">மீட்புச் சொற்றொடர் என்பது 24 சொற்கள்; இதில் உள்ள சொற்கள்: %1$s</string>
+    <string name="core_err_phrase_word">சொல் %1$s மீட்புச் சொற்றொடருக்கான சொல் அல்ல</string>
+    <string name="core_err_phrase_checksum">இந்த 24 சொற்கள் ஒன்றாகப் பொருந்தவில்லை: ஒவ்வொரு சொல்லையும் அவற்றின் வரிசையையும் சரிபார்க்கவும்</string>
     <string name="core_err_spend_key_hex">spend_key 64 hex எழுத்துகளாக இருக்க வேண்டும்</string>
     <string name="core_err_spend_key_own_only">இந்தச் செயினின் bundle witness செலவு விசையைக் கொண்டுள்ளது; உங்கள் சொந்தமாக இணைக்கப்பட்ட நிரூபிப்பான் மட்டுமே (`rand-prover pair --own` மூலம் உருவாக்கப்பட்ட இணைப்பு) அதைப் பெறலாம்</string>
     <string name="core_err_token_hex">token 64 hex இலக்கங்கள் அல்ல: %1$s</string>

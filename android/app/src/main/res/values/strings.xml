@@ -10,15 +10,21 @@
     <string name="welcome_create">Create a new wallet</string>
     <string name="welcome_import">I already have a wallet</string>
 
-    <string name="create_title">Your spend key</string>
-    <string name="create_body">This 64-character key is the wallet. There is no second copy: anyone who has it can spend, and if you lose it, nothing can recover your notes. Write it down or store it in a password manager before continuing.</string>
+    <string name="create_title">Your recovery phrase</string>
+    <string name="create_body">These 24 words are the wallet. There is no second copy: anyone who has them can spend, and if you lose them, nothing can recover your notes. Write them down, in order, and keep them somewhere safe before continuing.</string>
     <string name="create_copy">Copy spend key</string>
-    <string name="create_saved">I have saved my spend key somewhere safe</string>
+    <string name="create_saved">I have saved my recovery phrase somewhere safe</string>
     <string name="create_continue">Continue</string>
+    <string name="create_words_english">The words are always in English.</string>
+    <string name="create_check_title">Check your recovery phrase</string>
+    <string name="create_check_body">Enter these words from your written copy.</string>
+    <string name="create_check_word">Word %1$s</string>
+    <string name="create_check_mismatch">That does not match. Check your written copy.</string>
+    <string name="create_check_back">Show the words again</string>
 
     <string name="import_title">Import a wallet</string>
-    <string name="import_body">Paste a spend key (64 hex characters) or the contents of a wallet.key.json from the rand command-line wallet.</string>
-    <string name="import_hint">Spend key or wallet.key.json</string>
+    <string name="import_body">Enter your 24-word recovery phrase, or paste a spend key (64 hex characters) or the contents of a wallet.key.json from the rand command-line wallet.</string>
+    <string name="import_hint">Recovery phrase or key</string>
     <string name="import_action">Import</string>
 
     <string name="lock_title">Locked</string>
@@ -149,6 +155,7 @@
     <string name="settings_viewing_body">Opens your whole history on RandScan — every note received and sent — but cannot spend. Paste it on the explorer\'s My history page.</string>
     <string name="settings_copy_viewing">Copy viewing key</string>
     <string name="settings_open_history">Open My history on RandScan</string>
+    <string name="settings_export_phrase">Show recovery phrase</string>
     <string name="settings_export_file">Export key file (wallet.key.json)</string>
     <string name="settings_export_spend">Show spend key</string>
     <string name="settings_export_warning">The spend key moves your funds. Anyone who sees it can spend everything in this wallet. Continue?</string>
@@ -327,6 +334,9 @@
     <string name="core_err_rand_notes_fee">the RAND notes hold %1$s, but the fee is %2$s</string>
     <string name="core_err_recipient">recipient: %1$s</string>
     <string name="core_err_spend_key_format">a spend key is 64 hex characters, or a wallet.key.json</string>
+    <string name="core_err_phrase_count">a recovery phrase is 24 words; this has %1$s</string>
+    <string name="core_err_phrase_word">word %1$s is not a recovery phrase word</string>
+    <string name="core_err_phrase_checksum">these 24 words do not belong together: check each word and their order</string>
     <string name="core_err_spend_key_hex">spend_key must be 64 hex characters</string>
     <string name="core_err_spend_key_own_only">this chain\'s bundle witness carries the spend key; only a prover paired as your own (a link made with `rand-prover pair --own`) may receive it</string>
     <string name="core_err_token_hex">token is not 64 hex digits: %1$s</string>
