@@ -311,8 +311,8 @@ test('creating a wallet starts the new session before #backup renders', async (t
   assert.match(location.hash, /^#backup/);
   assert.ok(app.session.id > before, 'a new wallet is a new session');
   assert.equal(app.session.signal.aborted, false, 'and #backup runs inside it');
-  // #backup must still be able to read the key it was sent there to show.
-  assert.equal(b.calls.filter((c) => c[0] === 'wallet.exportSpendKey').length, 1);
+  // #backup must still be able to read the words it was sent there to show.
+  assert.equal(b.calls.filter((c) => c[0] === 'wallet.recoveryPhrase').length, 1);
   assert.ok(root.querySelector('[data-role="key"]'));
 });
 
@@ -388,7 +388,7 @@ test('backup: a spend key arriving after the user navigated away is never writte
   let release;
   const gate = new Promise((r) => { release = r; });
   const b = fakeBackend();
-  b.wallet.exportSpendKey = async () => { await gate; return `sk-${'ab'.repeat(32)}`; };
+  b.wallet.recoveryPhrase = async () => { await gate; return Array(24).fill('sk-secret').join(' '); };
   const { app, root } = await mountApp(t, b);
   await app.go('#create');
   root.querySelector('input[name=password]').value = 'correct horse battery';
@@ -450,6 +450,8 @@ function racyWalletBackend() {
       import: (secret) => { made += 1; return provision(`${secret}-${made}`); },
       info: () => ({ address: vault.address, pk: vault.key }),
       exportSpendKey: () => session,
+      // One word per position, each naming the key it came from.
+      recoveryPhrase: () => Array.from({ length: 24 }, (_, i) => `${session}-w${i}`).join(' '),
     },
   });
   return { b, vault };
@@ -484,10 +486,12 @@ test('CLI-1002: a double submit on Create wallet makes one backend call, and the
   assert.equal(b.calls.filter((c) => c[0] === 'wallet.create').length, 1, 'one create reached the backend');
   assert.match(location.hash, /^#backup/);
   const revealed = await revealBackupKey(root);
-  assert.ok(revealed && revealed === vault.key, `the key revealed (${revealed}) is the key in the vault (${vault.key})`);
+  assert.ok(vault.key && revealed.includes(`${vault.key}-w23`), `the words revealed (${revealed}) are of the key in the vault (${vault.key})`);
   // …and the confirmation the screen accepts is of that same key.
-  root.querySelector('input[name=check]').value = vault.key.slice(0, 4);
-  root.querySelector('[data-role="check-form"]').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  root.querySelector('[data-role="written"]').click();
+  assert.ok(!root.innerHTML.includes(`${vault.key}-w`), 'the words are off the screen before any is asked for');
+  for (const input of root.querySelectorAll('input[name=word]')) input.value = `${vault.key}-w${input.dataset.position}`;
+  root.querySelector('[data-role="words-form"]').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   await app.idle();
   assert.match(location.hash, /^#home/);
 });

@@ -699,6 +699,8 @@ export function checkBridgeState(reply) {
   const f = state.fees;
   if (f !== undefined && f !== null) {
     if (typeof f !== 'object' || Array.isArray(f)) fail(m, t('{field} is not an object', { field: 'fees' }), f);
+    // rand1 only, on purpose: the bridge fee recipient is ML-KEM-768 at every height
+    // (fullnode `genesis::check_bridge`, issue #217), unlike a payee, which may be rand2/rand3.
     if (typeof f.recipient !== 'string' || f.recipient.length > 8192 || !/^rand1[0-9A-Za-z]+$/.test(f.recipient)) fail(m, t('{field} is not an address', { field: 'fees.recipient' }), f.recipient);
     fees = {
       mintBps: intField(m, 'fees.mint_bps', f.mint_bps, { max: 10000 }),

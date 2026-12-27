@@ -19,6 +19,7 @@ import { icons } from '../lib/icons.js';
 import { registerScreen } from '../app.js';
 import { markInvalid, markValid } from '../lib/forms.js';
 import { wireSecretReveal } from '../lib/reveal.js';
+import { paintPhrase, PHRASE_SHOW_MS } from '../lib/phrase.js';
 import { urlRule } from '../lib/url-rule.js';
 import { encodeBytes, drawQr } from '../lib/qr.js';
 
@@ -40,6 +41,8 @@ const WIPE_WORD = 'WIPE';
 // Functions, not constants: built at each paint so the label follows the language.
 const viewingKeyButton = () => '<button class="btn block" type="button" data-role="show-viewing-key">'
   + h`${raw(icons.eye())}${t('Show viewing key')}</button>`;
+const phraseButton = () => '<button class="btn block" type="button" data-role="export-phrase">'
+  + h`${raw(icons.shield())}${t('Show recovery phrase')}</button>`;
 const spendKeyButton = () => '<button class="btn block" type="button" data-role="export-spend-key">'
   + h`${raw(icons.shield())}${t('Export spend key')}</button>`;
 const spendKeyWarning = () => t('Anyone with this key can spend everything this wallet holds, now and in '
@@ -327,6 +330,11 @@ function securityMarkup(settings) {
       <div data-role="viewing-key-slot">${raw(viewingKeyButton())}</div>
     </div>
     <div class="card stack">
+      <div class="card-head"><h3>${t('Recovery phrase')}</h3></div>
+      <p class="caption">${t('24 words that restore this wallet on any device. Write them down in order and keep them offline.')}</p>
+      <div data-role="phrase-slot">${raw(phraseButton())}</div>
+    </div>
+    <div class="card stack">
       <div class="card-head"><h3>${t('Spend key')}</h3></div>
       <p class="caption">${t('The spend key is the wallet. Export it to move to another device, or to send from the desktop app, which can prove a transfer natively.')}</p>
       <div data-role="spend-key-slot">${raw(spendKeyButton())}</div>
@@ -335,7 +343,7 @@ function securityMarkup(settings) {
       <div class="card-head"><h3>${t('Wipe this wallet')}</h3></div>
       <div class="banner negative">
         <span class="ic">${raw(icons.warning())}</span>
-        <span><span class="banner-title">${t('This cannot be undone here')}</span>${t('The notes stay on chain, but without your recovery key they are gone for good.')}</span>
+        <span><span class="banner-title">${t('This cannot be undone here')}</span>${t('The notes stay on chain, but without your recovery phrase they are gone for good.')}</span>
       </div>
       <div class="field">
         <label class="label" for="settings-wipe">${t('Type {word} to confirm', { word: WIPE_WORD })}</label>
@@ -421,6 +429,7 @@ registerScreen('settings', {
     // seeing one again costs the password again.
     let viewingKey = null;
     let spendKey = null;
+    let phrase = null;
 
     function setRpcError(message) {
       if (message) {
@@ -1133,6 +1142,7 @@ registerScreen('settings', {
       openPanel = null;
       viewingKey = null;
       spendKey = null;
+      phrase = null;
       if (panel) {
         panel.reveal.destroy();
         if (collapse && panel.slot.isConnected !== false) panel.slot.innerHTML = panel.collapsed;
@@ -1153,7 +1163,7 @@ registerScreen('settings', {
               <span class="fill"></span>${raw(icons.eye())}${t('Hold to reveal')}
             </button>
             <button class="btn block" type="button" data-role="timed"${raw(disabled ? ' disabled' : '')}></button>
-            <button class="btn block" type="button" data-role="copy"${raw(disabled ? ' disabled' : '')}>${raw(icons.copy())}${copyLabel}</button>
+            ${raw(copyLabel ? h`<button class="btn block" type="button" data-role="copy"${raw(disabled ? ' disabled' : '')}>${raw(icons.copy())}${copyLabel}</button>` : '')}
             <button class="btn btn-ghost block" type="button" data-role="done">${t('Done — hide this key')}</button>
           </div>
         </div>`;
@@ -1162,7 +1172,7 @@ registerScreen('settings', {
     /** Paints a revealed-key panel into `slot` and wires it; `collapsed` is the markup to put back
      *  when it is closed (the button that asks for the password again). `labels` are the three
      *  button texts (copy, reveal, hide), each a whole sentence naming the key. */
-    function openKeyPanel(slot, { labels, extra, disabled, getSecret, collapsed }) {
+    function openKeyPanel(slot, { labels, extra, disabled, getSecret, collapsed, paint, showMs }) {
       closePanel();
       slot.innerHTML = keyPanelMarkup({ copyLabel: labels.copy, extra, disabled });
       const reveal = wireSecretReveal(slot, {
@@ -1174,6 +1184,8 @@ registerScreen('settings', {
         // gate rather than three buttons that would quietly do nothing.
         onDrop: () => closePanel({ notify: true }),
         labels: { reveal: labels.reveal, hide: labels.hide },
+        ...(paint ? { paint } : {}),
+        ...(showMs ? { showMs } : {}),
       });
       openPanel = { slot, reveal, collapsed };
     }
@@ -1197,6 +1209,40 @@ registerScreen('settings', {
           collapsed: viewingKeyButton(),
         });
         viewingKey = key;
+      });
+    });
+
+    // No copy button: the phrase is for paper, and the spend key below is there for a paste.
+    const offPhrase = on(body, '[data-role="export-phrase"]', 'click', (evt) => {
+      evt.preventDefault();
+      askPassword(t('The recovery phrase is behind your password.'), async () => {
+        let words;
+        try {
+          words = await ctx.backend.wallet.recoveryPhrase();
+        } catch (err) {
+          if (live()) ctx.toast((err && err.message) || t('Could not load your recovery phrase.'), { kind: 'negative' });
+          return;
+        }
+        if (!live()) { words = null; return; }
+        openKeyPanel(body.querySelector('[data-role="phrase-slot"]'), {
+          labels: { reveal: t('Show recovery phrase for 2 minutes'), hide: t('Hide recovery phrase') },
+          getSecret: () => phrase,
+          collapsed: phraseButton(),
+          paint: paintPhrase,
+          showMs: PHRASE_SHOW_MS,
+          disabled: true,
+          extra: h`
+            <div class="banner negative">
+              <span class="ic">${raw(icons.warning())}</span>
+              <span><span class="banner-title">${t('These words can spend your funds')}</span>${t('Anyone who has them can spend everything this wallet holds, now and in the future. Never type them into a website or send them to anyone.')}</span>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="understand">
+              <span>${t('I understand anyone with these words can spend my funds')}</span>
+            </label>
+            <p class="caption">${t('The words are always in English.')}</p>`,
+        });
+        phrase = words;
       });
     });
 
@@ -1234,7 +1280,7 @@ registerScreen('settings', {
     // The consent box gates *every* way the key can leave the screen — revealing it and copying
     // it are the same disclosure, and only one of them used to be behind the sentence.
     const offUnderstand = on(body, 'input[name=understand]', 'change', (evt, box) => {
-      const slot = body.querySelector('[data-role="spend-key-slot"]');
+      const slot = openPanel && openPanel.slot;
       if (!slot) return;
       for (const sel of ['[data-role="hold"]', '[data-role="timed"]', '[data-role="copy"]']) {
         const btn = slot.querySelector(sel);
@@ -1272,7 +1318,7 @@ registerScreen('settings', {
       for (const mask of body.querySelectorAll('[data-role="mask"]')) mask.textContent = '';
       if (proverLinkInput) proverLinkInput.value = '';
       if (proverPasswordInput) proverPasswordInput.value = '';
-      offSaveNetwork(); offTest(); offRescan(); offTheme(); offLocale(); offAutoLock(); offPasskey();
+      offPhrase(); offSaveNetwork(); offTest(); offRescan(); offTheme(); offLocale(); offAutoLock(); offPasskey();
       offSaveProver(); offScanProver(); offForgetProver(); offUseNone(); offUseTrusted();
       if (hostLinkText) hostLinkText.textContent = ''; // the pairing token leaves with the screen
       hostLink = '';

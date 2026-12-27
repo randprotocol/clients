@@ -5950,130 +5950,6 @@
         }
       }
     },
-    "Back up your spend key in Settings." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back up your spend key in Settings."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انسخ مفتاح الإنفاق احتياطيًا في الإعدادات."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sichere deinen Ausgabeschlüssel in den Einstellungen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Respalda tu clave de gasto en Ajustes."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "در تنظیمات از کلید خرج خود پشتیبان بگیرید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sauvegardez votre clé de dépense dans les Paramètres."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cadangkan kunci belanja Anda di Pengaturan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fai il backup della tua chiave di spesa nelle Impostazioni."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定で支出キーをバックアップしてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "설정에서 지출 키를 백업하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sandarkan kunci perbelanjaan anda dalam Tetapan."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zrób kopię zapasową klucza wydawania w Ustawieniach."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faça backup da sua chave de gasto em Configurações."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохраните резервную копию ключа расходования в настройках."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在设置中备份你的花费密钥。"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在設定中備份你的花費私鑰。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सेटिंग्स में अपनी स्पेंड की का बैकअप लें।"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "په امستنو کې د خپلې د لګښت کیلي بیک اپ واخلئ."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "அமைப்புகளில் உங்கள் செலவு விசையைக் காப்புப்பிரதி எடுக்கவும்."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ترتیبات میں اپنی اسپینڈ کی کا بیک اپ لیں۔"
-          }
-        }
-      }
-    },
     "Backup" : {
       "localizations" : {
         "en" : {
@@ -9046,130 +8922,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لنک کاپی کریں"
-          }
-        }
-      }
-    },
-    "Copy spend key" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy spend key"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نسخ مفتاح الإنفاق"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ausgabeschlüssel kopieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar clave de gasto"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کپی کلید خرج"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copier la clé de dépense"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin kunci belanja"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copia la chiave di spesa"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支出キーをコピー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지출 키 복사"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salin kunci perbelanjaan"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiuj klucz wydawania"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar chave de gasto"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Копировать ключ расходования"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "复制花费密钥"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複製花費私鑰"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "स्पेंड की कॉपी करें"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "د لګښت کیلي کاپي کړئ"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "செலவு விசையை நகலெடு"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسپینڈ کی کاپی کریں"
           }
         }
       }
@@ -12150,130 +11902,6 @@
         }
       }
     },
-    "Forget this wallet on this phone? Without your spend key backup the funds are gone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forget this wallet on this phone? Without your spend key backup the funds are gone."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هل تنسى هذه المحفظة على هذا الهاتف؟ بدون نسخة احتياطية من مفتاح الإنفاق تضيع الأموال."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese Wallet auf diesem Telefon vergessen? Ohne Sicherung deines Ausgabeschlüssels ist das Guthaben verloren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Olvidar esta billetera en este teléfono? Sin el respaldo de tu clave de gasto, los fondos se pierden."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "این کیف پول روی این گوشی فراموش شود؟ بدون پشتیبان کلید خرج، دارایی‌ها از دست می‌روند."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oublier ce portefeuille sur ce téléphone ? Sans sauvegarde de votre clé de dépense, les fonds sont perdus."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lupakan dompet ini di ponsel ini? Tanpa cadangan kunci belanja, dana Anda akan hilang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimenticare questo portafoglio su questo telefono? Senza il backup della chiave di spesa i fondi sono persi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このスマートフォンからこのウォレットを削除しますか？支出キーのバックアップがなければ、資金は失われます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 휴대폰에서 이 지갑을 삭제할까요? 지출 키 백업이 없으면 자금은 사라집니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lupakan dompet ini pada telefon ini? Tanpa sandaran kunci perbelanjaan anda, dana akan hilang."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapomnieć ten portfel na tym telefonie? Bez kopii zapasowej klucza wydawania środki przepadną."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esquecer esta carteira neste celular? Sem o backup da sua chave de gasto, os fundos se perdem."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Забыть этот кошелёк на этом телефоне? Без резервной копии ключа расходования средства будут потеряны."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要在这部手机上忘记此钱包吗？如果没有花费密钥的备份，资金将无法找回。"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要在這部手機上忘記此錢包嗎？如果沒有花費私鑰的備份，資金將無法取回。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस फ़ोन पर इस वॉलेट को भूल जाएँ? आपकी स्पेंड की के बैकअप के बिना धनराशि चली जाएगी।"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "دا والټ په دې تلیفون کې هېر کړئ؟ د خپلې د لګښت کیلي له بیک اپ پرته پیسې له منځه ځي."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "இந்தத் தொலைபேசியில் இந்த வாலட்டை மறக்கவா? உங்கள் செலவு விசையின் காப்புப்பிரதி இல்லாமல் நிதி இழக்கப்படும்."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اس فون پر اس والیٹ کو بھول جائیں؟ اسپینڈ کی کے بیک اپ کے بغیر فنڈز ہمیشہ کے لیے چلے جائیں گے۔"
-          }
-        }
-      }
-    },
     "Forget wallet" : {
       "localizations" : {
         "en" : {
@@ -13138,130 +12766,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "میرے پاس پہلے سے والیٹ ہے"
-          }
-        }
-      }
-    },
-    "I have saved my spend key somewhere safe" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I have saved my spend key somewhere safe"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حفظتُ مفتاح الإنفاق في مكان آمن"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ich habe meinen Ausgabeschlüssel sicher aufbewahrt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardé mi clave de gasto en un lugar seguro"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کلید خرج خود را در جای امنی ذخیره کرده‌ام"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "J'ai conservé ma clé de dépense en lieu sûr"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saya sudah menyimpan kunci belanja di tempat yang aman"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ho salvato la mia chiave di spesa in un luogo sicuro"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支出キーを安全な場所に保存しました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지출 키를 안전한 곳에 저장했습니다"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saya telah menyimpan kunci perbelanjaan saya di tempat yang selamat"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mój klucz wydawania jest zapisany w bezpiecznym miejscu"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardei minha chave de gasto em um lugar seguro"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Я сохранил ключ расходования в надёжном месте"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我已将花费密钥保存在安全的地方"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我已把花費私鑰保存在安全的地方"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मैंने अपनी स्पेंड की किसी सुरक्षित जगह सहेज ली है"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ما خپله د لګښت کیلي په یو خوندي ځای کې ساتلې ده"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "என் செலவு விசையைப் பாதுகாப்பான இடத்தில் சேமித்துவிட்டேன்"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "میں نے اپنی اسپینڈ کی کسی محفوظ جگہ رکھ لی ہے"
           }
         }
       }
@@ -20302,130 +19806,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اپنے براؤزر میں اپنا ہر وصول یا بھیجا گیا نوٹ دیکھنے کے لیے ویوئنگ کی randscan.org/viewing پر پیسٹ کریں۔ یہ خرچ نہیں کر سکتی۔ جسے بھی آپ یہ دیں وہ آپ کی پوری تاریخ دیکھ لیتا ہے۔"
-          }
-        }
-      }
-    },
-    "Paste your 64-character spend key, or the contents of a wallet.key.json from the rand command-line wallet." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste your 64-character spend key, or the contents of a wallet.key.json from the rand command-line wallet."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الصق مفتاح الإنفاق المكوّن من 64 حرفًا، أو محتوى ملف wallet.key.json من محفظة سطر الأوامر rand."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Füge deinen 64-stelligen Ausgabeschlüssel oder den Inhalt einer wallet.key.json aus der rand-Kommandozeilen-Wallet ein."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega tu clave de gasto de 64 caracteres o el contenido de un wallet.key.json de la billetera de línea de comandos rand."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کلید خرج 64 نویسه‌ای خود، یا محتوای یک wallet.key.json از کیف پول خط فرمان rand را جای‌گذاری کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collez votre clé de dépense de 64 caractères, ou le contenu d'un wallet.key.json du portefeuille en ligne de commande rand."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempel kunci belanja 64 karakter Anda, atau isi wallet.key.json dari dompet baris perintah rand."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Incolla la tua chiave di spesa di 64 caratteri, oppure il contenuto di un wallet.key.json del portafoglio a riga di comando rand."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64文字の支出キー、または rand コマンドラインウォレットの wallet.key.json の内容を貼り付けてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64자 지출 키 또는 rand 명령줄 지갑의 wallet.key.json 내용을 붙여 넣으세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tampal kunci perbelanjaan 64 aksara anda, atau kandungan wallet.key.json daripada dompet baris perintah rand."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wklej swój 64-znakowy klucz wydawania lub zawartość pliku wallet.key.json z portfela wiersza poleceń rand."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cole sua chave de gasto de 64 caracteres ou o conteúdo de um wallet.key.json da carteira de linha de comando rand."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставьте свой 64-символьный ключ расходования или содержимое файла wallet.key.json из консольного кошелька rand."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "粘贴你的 64 字符花费密钥，或 rand 命令行钱包的 wallet.key.json 文件内容。"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "貼上你的 64 個字元花費私鑰，或 rand 命令列錢包的 wallet.key.json 檔案內容。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपनी 64 अक्षरों की स्पेंड की, या rand कमांड-लाइन वॉलेट की wallet.key.json की सामग्री पेस्ट करें।"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خپله 64 توري د لګښت کیلي، یا د rand د کمانډ لاین والټ څخه د wallet.key.json منځپانګه پېسټ کړئ."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உங்கள் 64-எழுத்து செலவு விசையை, அல்லது rand கட்டளை-வரி வாலட்டின் wallet.key.json உள்ளடக்கத்தை ஒட்டவும்."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اپنی 64 حروف کی اسپینڈ کی، یا rand کمانڈ لائن والیٹ کی wallet.key.json کا مواد پیسٹ کریں۔"
           }
         }
       }
@@ -32547,130 +31927,6 @@
         }
       }
     },
-    "The spend key is the wallet. Anyone who sees it can spend your RAND. The key file is what the rand command-line wallet reads." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The spend key is the wallet. Anyone who sees it can spend your RAND. The key file is what the rand command-line wallet reads."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مفتاح الإنفاق هو المحفظة. أي شخص يراه يستطيع إنفاق RAND الخاص بك. ملف المفتاح هو ما تقرؤه محفظة سطر الأوامر rand."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Ausgabeschlüssel ist die Wallet. Wer ihn sieht, kann deine RAND ausgeben. Die Schlüsseldatei ist das, was die rand-Kommandozeilen-Wallet liest."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clave de gasto es la billetera. Cualquiera que la vea puede gastar tus RAND. El archivo de clave es lo que lee la billetera de línea de comandos rand."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کلید خرج خودِ کیف پول است. هر کس آن را ببیند می‌تواند RAND شما را خرج کند. فایل کلید همان چیزی است که کیف پول خط فرمان rand می‌خواند."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clé de dépense est le portefeuille. Quiconque la voit peut dépenser vos RAND. Le fichier de clé est ce que lit le portefeuille en ligne de commande rand."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci belanja adalah dompet itu sendiri. Siapa pun yang melihatnya dapat membelanjakan RAND Anda. File kunci adalah yang dibaca oleh dompet baris perintah rand."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave di spesa è il portafoglio. Chiunque la veda può spendere i tuoi RAND. Il file della chiave è ciò che legge il portafoglio a riga di comando rand."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支出キーがウォレットそのものです。これを見た人は誰でもあなたの RAND を支出できます。キーファイルは rand コマンドラインウォレットが読み込むファイルです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지출 키가 곧 지갑입니다. 이 키를 본 사람은 누구나 RAND를 지출할 수 있습니다. 키 파일은 rand 명령줄 지갑이 읽는 파일입니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci perbelanjaan ialah dompet itu sendiri. Sesiapa yang melihatnya boleh membelanjakan RAND anda. Fail kunci ialah apa yang dibaca oleh dompet baris perintah rand."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klucz wydawania to portfel. Każdy, kto go zobaczy, może wydać twoje RAND. Plik klucza to to, co odczytuje portfel wiersza poleceń rand."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A chave de gasto é a carteira. Qualquer pessoa que a veja pode gastar seus RAND. O arquivo de chave é o que a carteira de linha de comando rand lê."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ расходования и есть кошелёк. Любой, кто его увидит, сможет потратить ваши RAND. Файл ключа читает консольный кошелёк rand."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "花费密钥就是钱包本身。任何看到它的人都能花费你的 RAND。密钥文件是 rand 命令行钱包读取的文件。"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "花費私鑰就是錢包本身。任何人看到它都可以花費你的 RAND。密鑰檔案是 rand 命令列錢包讀取的檔案。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "स्पेंड की ही वॉलेट है। जो भी इसे देखता है वह आपके RAND खर्च कर सकता है। की फ़ाइल वह है जिसे rand कमांड-लाइन वॉलेट पढ़ता है।"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "د لګښت کیلي پخپله والټ دی. هر څوک چې یې وویني، ستاسو RAND لګولی شي. د کیلي فایل هغه څه دي چې د rand کمانډ لاین والټ یې لولي."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "செலவு விசையே வாலட். இதைப் பார்க்கும் எவரும் உங்கள் RAND-ஐச் செலவு செய்யலாம். விசைக் கோப்பு என்பது rand கட்டளை-வரி வாலட் படிப்பது."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسپینڈ کی ہی والیٹ ہے۔ جو بھی اسے دیکھ لے وہ آپ کے RAND خرچ کر سکتا ہے۔ کی فائل وہ ہے جسے rand کمانڈ لائن والیٹ پڑھتا ہے۔"
-          }
-        }
-      }
-    },
     "The swap could not be checked." : {
       "localizations" : {
         "en" : {
@@ -33411,130 +32667,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اس چین پر کوئی پروگرام %@… نہیں ہے۔ کچھ نہیں بھیجا گیا۔"
-          }
-        }
-      }
-    },
-    "This 64-character spend key is the only copy of your wallet. Anyone who has it can spend your RAND; anyone who loses it loses the wallet. Write it down and keep it offline." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This 64-character spend key is the only copy of your wallet. Anyone who has it can spend your RAND; anyone who loses it loses the wallet. Write it down and keep it offline."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مفتاح الإنفاق هذا المكوّن من 64 حرفًا هو النسخة الوحيدة من محفظتك. أي شخص يملكه يستطيع إنفاق RAND الخاص بك، ومن يفقده يفقد المحفظة. اكتبه واحفظه دون اتصال بالإنترنت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser 64-stellige Ausgabeschlüssel ist die einzige Kopie deiner Wallet. Wer ihn hat, kann deine RAND ausgeben; wer ihn verliert, verliert die Wallet. Schreib ihn auf und bewahre ihn offline auf."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta clave de gasto de 64 caracteres es la única copia de tu billetera. Cualquiera que la tenga puede gastar tus RAND; quien la pierde, pierde la billetera. Anótala y guárdala sin conexión."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "این کلید خرج 64 نویسه‌ای تنها نسخه‌ی کیف پول شماست. هر کس آن را داشته باشد می‌تواند RAND شما را خرج کند؛ هر کس آن را گم کند کیف پول را از دست می‌دهد. آن را یادداشت کنید و به‌صورت آفلاین نگه دارید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette clé de dépense de 64 caractères est la seule copie de votre portefeuille. Quiconque la détient peut dépenser vos RAND ; quiconque la perd perd le portefeuille. Notez-la et conservez-la hors ligne."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci belanja 64 karakter ini adalah satu-satunya salinan dompet Anda. Siapa pun yang memilikinya dapat membelanjakan RAND Anda; siapa pun yang kehilangannya kehilangan dompetnya. Tulis dan simpan secara offline."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questa chiave di spesa di 64 caratteri è l'unica copia del tuo portafoglio. Chiunque la possieda può spendere i tuoi RAND; chi la perde perde il portafoglio. Annotala e conservala offline."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この64文字の支出キーが、ウォレットの唯一の控えです。これを持つ人は誰でもあなたの RAND を支出でき、失くせばウォレットも失います。書き留めてオフラインで保管してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 64자 지출 키가 지갑의 유일한 사본입니다. 이 키를 가진 사람은 누구나 RAND를 지출할 수 있고, 잃어버리면 지갑도 잃습니다. 적어서 오프라인에 보관하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci perbelanjaan 64 aksara ini ialah satu-satunya salinan dompet anda. Sesiapa yang memilikinya boleh membelanjakan RAND anda; sesiapa yang kehilangannya kehilangan dompet itu. Tuliskannya dan simpan di luar talian."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten 64-znakowy klucz wydawania to jedyna kopia twojego portfela. Każdy, kto go ma, może wydać twoje RAND; kto go zgubi, traci portfel. Zapisz go i przechowuj offline."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta chave de gasto de 64 caracteres é a única cópia da sua carteira. Quem a tiver pode gastar seus RAND; quem a perder perde a carteira. Anote-a e guarde-a offline."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот 64-символьный ключ расходования — единственная копия вашего кошелька. Любой, у кого он есть, может потратить ваши RAND; кто его потеряет, потеряет кошелёк. Запишите его и храните офлайн."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这个 64 字符的花费密钥是你钱包的唯一副本。任何拥有它的人都能花费你的 RAND；丢失它就等于丢失钱包。请抄写下来并离线保存。"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這條 64 個字元的花費私鑰是你錢包的唯一副本。任何人取得它都可以花費你的 RAND；遺失它便等於遺失錢包。請把它抄下並離線保存。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "64 अक्षरों की यह स्पेंड की आपके वॉलेट की एकमात्र प्रति है। जिसके पास यह है वह आपके RAND खर्च कर सकता है; जो इसे खो देता है वह वॉलेट खो देता है। इसे लिख लें और ऑफ़लाइन रखें।"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "دا 64 توري د لګښت کیلي ستاسو د والټ یوازینۍ کاپي ده. هر څوک چې دا ولري، ستاسو RAND لګولی شي؛ هر څوک چې یې ورکه کړي، والټ له لاسه ورکوي. دا ولیکئ او له انټرنېټ پرته یې وساتئ."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "இந்த 64-எழுத்து செலவு விசை உங்கள் வாலட்டின் ஒரே நகல். இதை வைத்திருக்கும் எவரும் உங்கள் RAND-ஐச் செலவு செய்யலாம்; இதை இழப்பவர் வாலட்டை இழப்பார். இதை எழுதி வைத்து ஆஃப்லைனில் பாதுகாத்திடுங்கள்."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "یہ 64 حروف کی اسپینڈ کی آپ کے والیٹ کی واحد کاپی ہے۔ جس کے پاس یہ ہو وہ آپ کے RAND خرچ کر سکتا ہے؛ جو اسے کھو دے وہ والیٹ کھو دیتا ہے۔ اسے لکھ لیں اور آف لائن رکھیں۔"
           }
         }
       }
@@ -41116,250 +40248,126 @@
         }
       }
     },
-    "Your secret key" : {
+    "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your secret key"
+            "value" : "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مفتاحك السري"
+            "value" : "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو rand2 أو rand3 أو randpay:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein geheimer Schlüssel"
+            "value" : "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1, rand2, rand3 oder randpay: beginnen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu clave secreta"
+            "value" : "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1, rand2, rand3 ni randpay:"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "کلید مخفی شما"
+            "value" : "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1، rand2، rand3 یا randpay: شروع شود"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre clé secrète"
+            "value" : "un nom de contact compte de 1 à 64 caractères et ne peut pas commencer par rand1, rand2, rand3 ni randpay:"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunci rahasia Anda"
+            "value" : "nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1, rand2, rand3 atau randpay:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua chiave segreta"
+            "value" : "il nome di un contatto è di 1-64 caratteri e non può iniziare con rand1, rand2, rand3 o randpay:"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "秘密鍵"
+            "value" : "連絡先の名前は1〜64文字で、rand1、rand2、rand3 や randpay: で始めることはできません"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "비밀 키"
+            "value" : "연락처 이름은 1~64자이며 rand1, rand2, rand3 또는 randpay:로 시작할 수 없습니다"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kunci rahsia anda"
+            "value" : "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1, rand2, rand3 atau randpay:"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twój tajny klucz"
+            "value" : "nazwa kontaktu ma 1–64 znaki i nie może zaczynać się od rand1, rand2, rand3 ani randpay:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua chave secreta"
+            "value" : "o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1, rand2, rand3 nem randpay:"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваш секретный ключ"
+            "value" : "имя контакта — от 1 до 64 символов и не может начинаться с rand1, rand2, rand3 или randpay:"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的私密密钥"
+            "value" : "联系人名称为 1-64 个字符，且不能以 rand1、rand2、rand3 或 randpay: 开头"
           }
         },
         "zh-Hant-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的秘密私鑰"
+            "value" : "聯絡人名稱為 1 至 64 個字元，且不能以 rand1、rand2、rand3 或 randpay: 開頭"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी गुप्त की"
+            "value" : "संपर्क का नाम 1-64 अक्षरों का होता है और rand1, rand2, rand3 या randpay: से शुरू नहीं हो सकता"
           }
         },
         "ps" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ستاسو پټه کیلي"
+            "value" : "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1، rand2، rand3 یا randpay: پیل شي"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "உங்கள் ரகசிய விசை"
+            "value" : "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1, rand2, rand3 அல்லது randpay: எனத் தொடங்கக் கூடாது"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آپ کی خفیہ کی"
-          }
-        }
-      }
-    },
-    "a contact name is 1-64 characters and cannot start with rand1 or randpay:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "a contact name is 1-64 characters and cannot start with rand1 or randpay:"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسم جهة الاتصال من 1 إلى 64 حرفًا ولا يمكن أن يبدأ بـ rand1 أو randpay:"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ein Kontaktname hat 1–64 Zeichen und darf nicht mit rand1 oder randpay: beginnen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "el nombre de un contacto tiene de 1 a 64 caracteres y no puede empezar con rand1 ni randpay:"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نام مخاطب 1 تا 64 نویسه است و نمی‌تواند با rand1 یا randpay: شروع شود"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "un nom de contact compte de 1 à 64 caractères et ne peut pas commencer par rand1 ni randpay:"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nama kontak terdiri dari 1-64 karakter dan tidak boleh diawali rand1 atau randpay:"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "il nome di un contatto è di 1-64 caratteri e non può iniziare con rand1 o randpay:"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連絡先の名前は1〜64文字で、rand1 や randpay: で始めることはできません"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연락처 이름은 1~64자이며 rand1 또는 randpay:로 시작할 수 없습니다"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nama kenalan ialah 1-64 aksara dan tidak boleh bermula dengan rand1 atau randpay:"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nazwa kontaktu ma 1–64 znaki i nie może zaczynać się od rand1 ani randpay:"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "o nome de um contato tem de 1 a 64 caracteres e não pode começar com rand1 nem randpay:"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "имя контакта — от 1 до 64 символов и не может начинаться с rand1 или randpay:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "联系人名称为 1-64 个字符，且不能以 rand1 或 randpay: 开头"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "聯絡人名稱為 1 至 64 個字元，且不能以 rand1 或 randpay: 開頭"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "संपर्क का नाम 1-64 अक्षरों का होता है और rand1 या randpay: से शुरू नहीं हो सकता"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "د اړیکې نوم 1-64 توري دی او نشي کولی په rand1 یا randpay: پیل شي"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "தொடர்புப் பெயர் 1-64 எழுத்துகள், அது rand1 அல்லது randpay: எனத் தொடங்கக் கூடாது"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "رابطے کا نام 1 سے 64 حروف کا ہوتا ہے اور rand1 یا randpay: سے شروع نہیں ہو سکتا"
+            "value" : "رابطے کا نام 1 سے 64 حروف کا ہوتا ہے اور rand1، rand2، rand3 یا randpay: سے شروع نہیں ہو سکتا"
           }
         }
       }
@@ -63697,130 +62705,6 @@
         }
       }
     },
-    "Signer key file, or its 64-hex seed" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signer key file, or its 64-hex seed"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملف مفتاح الموقّع، أو بذرته من 64 حرفًا سداسيًا عشريًا"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unterzeichner-Schlüsseldatei oder ihr Seed aus 64 Hex-Zeichen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archivo de clave de firmante, o su semilla de 64 hex"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فایل کلید امضاکننده، یا seed ۶۴ نویسه‌ای هگز آن"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fichier de clé de signataire, ou sa graine de 64 hex"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हस्ताक्षरकर्ता की फ़ाइल, या उसका 64-हेक्स सीड"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Berkas kunci penanda tangan, atau seed 64 hex-nya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File della chiave del firmatario, o il suo seed di 64 hex"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "署名者キーファイル、または 64 桁16進のシード"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "서명자 키 파일 또는 64자리 16진수 시드"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fail kunci penandatangan, atau seed 64-hex-nya"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plik klucza sygnatariusza lub jego seed w 64 znakach hex"
-          }
-        },
-        "ps" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "د لاسلیک کوونکي د کیلي فایل، یا د هغه ۶۴ هېکس seed"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arquivo de chave do signatário, ou sua seed de 64 hex"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Файл ключа подписанта или его seed из 64 hex-символов"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "கையொப்பமிடுபவர் விசைக் கோப்பு, அல்லது அதன் 64-ஹெக்ஸ் சீட்"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "دستخط کنندہ کی فائل، یا اس کا 64-ہیکس سیڈ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "签名人密钥文件，或其 64 位十六进制种子"
-          }
-        },
-        "zh-Hant-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "簽署人金鑰檔案，或其 64 位十六進制種子"
-          }
-        }
-      }
-    },
     "Account fingerprint — compare it with every other signer before you save" : {
       "localizations" : {
         "en" : {
@@ -66423,6 +65307,2488 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@此裝置似乎已離線：無法連接任何 %2$@ 證明器（%3$@）。請檢查其互聯網連線，然後再試。"
+          }
+        }
+      }
+    },
+    "Your recovery phrase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your recovery phrase"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارة الاستعادة الخاصة بك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Wiederherstellungsphrase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu frase de recuperación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی شما"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre phrase de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका रिकवरी फ़्रेज़"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua frase di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan anda"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja fraza odzyskiwania"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستاسو د بیا رغونې عبارت"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua frase de recuperação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша фраза восстановления"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் மீட்புச் சொற்றொடர்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آپ کا ریکوری فریز"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的恢复短语"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的恢復短語"
+          }
+        }
+      }
+    },
+    "These 24 words are the only copy of your wallet. Anyone who has them can spend your RAND; anyone who loses them loses the wallet. Write them down in order and keep them offline." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These 24 words are the only copy of your wallet. Anyone who has them can spend your RAND; anyone who loses them loses the wallet. Write them down in order and keep them offline."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الكلمات الـ24 هي النسخة الوحيدة من محفظتك. أي شخص يملكها يستطيع إنفاق RAND الخاص بك، ومن يفقدها يفقد المحفظة. اكتبها بالترتيب واحفظها دون اتصال بالإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese 24 Wörter sind die einzige Kopie deiner Wallet. Wer sie hat, kann deine RAND ausgeben; wer sie verliert, verliert die Wallet. Schreib sie in der richtigen Reihenfolge auf und bewahre sie offline auf."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas 24 palabras son la única copia de tu billetera. Cualquiera que las tenga puede gastar tus RAND; quien las pierde, pierde la billetera. Anótalas en orden y guárdalas sin conexión."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این 24 کلمه تنها نسخه‌ی کیف پول شماست. هر کس آن‌ها را داشته باشد می‌تواند RAND شما را خرج کند؛ هر کس آن‌ها را گم کند کیف پول را از دست می‌دهد. آن‌ها را به ترتیب یادداشت کنید و به‌صورت آفلاین نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces 24 mots sont la seule copie de votre portefeuille. Quiconque les détient peut dépenser vos RAND ; quiconque les perd perd le portefeuille. Notez-les dans l'ordre et conservez-les hors ligne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये 24 शब्द आपके वॉलेट की एकमात्र प्रति हैं। जिसके पास ये हैं वह आपके RAND खर्च कर सकता है; जो इन्हें खो देता है वह वॉलेट खो देता है। इन्हें क्रम से लिख लें और ऑफ़लाइन रखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 kata ini adalah satu-satunya salinan dompet Anda. Siapa pun yang memilikinya dapat membelanjakan RAND Anda; siapa pun yang kehilangannya kehilangan dompetnya. Tulis secara berurutan dan simpan secara offline."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queste 24 parole sono l'unica copia del tuo portafoglio. Chiunque le possieda può spendere i tuoi RAND; chi le perde perde il portafoglio. Annotale in ordine e conservale offline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この24個の単語が、ウォレットの唯一の控えです。これを持つ人は誰でもあなたの RAND を支出でき、失くせばウォレットも失います。順番どおりに書き留めてオフラインで保管してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 24개 단어가 지갑의 유일한 사본입니다. 이 단어를 가진 사람은 누구나 RAND를 지출할 수 있고, 잃어버리면 지갑도 잃습니다. 순서대로 적어서 오프라인에 보관하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 perkataan ini ialah satu-satunya salinan dompet anda. Sesiapa yang memilikinya boleh membelanjakan RAND anda; sesiapa yang kehilangannya kehilangan dompet itu. Tuliskannya mengikut urutan dan simpan di luar talian."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te 24 słowa to jedyna kopia twojego portfela. Każdy, kto je ma, może wydać twoje RAND; kto je zgubi, traci portfel. Zapisz je po kolei i przechowuj offline."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دا 24 کلمې ستاسو د والټ یوازینۍ کاپي ده. هر څوک چې دا ولري، ستاسو RAND لګولی شي؛ هر څوک چې یې ورکې کړي، والټ له لاسه ورکوي. دا په ترتیب سره ولیکئ او له انټرنېټ پرته یې وساتئ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas 24 palavras são a única cópia da sua carteira. Quem as tiver pode gastar seus RAND; quem as perder perde a carteira. Anote-as em ordem e guarde-as offline."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эти 24 слова — единственная копия вашего кошелька. Любой, у кого они есть, может потратить ваши RAND; кто их потеряет, потеряет кошелёк. Запишите их по порядку и храните офлайн."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்த 24 சொற்கள் உங்கள் வாலட்டின் ஒரே நகல். இவற்றை வைத்திருக்கும் எவரும் உங்கள் RAND-ஐச் செலவு செய்யலாம்; இவற்றை இழப்பவர் வாலட்டை இழப்பார். இவற்றை வரிசையாக எழுதி வைத்து ஆஃப்லைனில் பாதுகாத்திடுங்கள்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ 24 الفاظ آپ کے والیٹ کی واحد کاپی ہیں۔ جس کے پاس یہ ہوں وہ آپ کے RAND خرچ کر سکتا ہے؛ جو انہیں کھو دے وہ والیٹ کھو دیتا ہے۔ انہیں ترتیب سے لکھ لیں اور آف لائن رکھیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这 24 个单词是你钱包的唯一副本。任何拥有它们的人都能花费你的 RAND；丢失它们就等于丢失钱包。请按顺序抄写下来并离线保存。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這 24 個單詞是你錢包的唯一副本。任何人取得它們都可以花費你的 RAND；遺失它們便等於遺失錢包。請按順序抄下並離線保存。"
+          }
+        }
+      }
+    },
+    "I have saved my recovery phrase somewhere safe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have saved my recovery phrase somewhere safe"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظتُ عبارة الاستعادة في مكان آمن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe meine Wiederherstellungsphrase sicher aufbewahrt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardé mi frase de recuperación en un lugar seguro"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی خود را در جای امنی ذخیره کرده‌ام"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J'ai conservé ma phrase de récupération en lieu sûr"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मैंने अपना रिकवरी फ़्रेज़ किसी सुरक्षित जगह सहेज लिया है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saya sudah menyimpan frasa pemulihan di tempat yang aman"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ho salvato la mia frase di recupero in un luogo sicuro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズを安全な場所に保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구를 안전한 곳에 저장했습니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saya telah menyimpan frasa pemulihan saya di tempat yang selamat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moja fraza odzyskiwania jest zapisana w bezpiecznym miejscu"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما خپل د بیا رغونې عبارت په یو خوندي ځای کې ساتلی دی"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardei minha frase de recuperação em um lugar seguro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Я сохранил фразу восстановления в надёжном месте"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "என் மீட்புச் சொற்றொடரைப் பாதுகாப்பான இடத்தில் சேமித்துவிட்டேன்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میں نے اپنا ریکوری فریز کسی محفوظ جگہ رکھ لیا ہے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我已将恢复短语保存在安全的地方"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我已把恢復短語保存在安全的地方"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जारी रखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teruskan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalej"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوام ورکړئ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தொடர்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاری رکھیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
+        }
+      }
+    },
+    "Check your recovery phrase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your recovery phrase"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من عبارة الاستعادة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe deine Wiederherstellungsphrase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba tu frase de recuperación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی خود را بررسی کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre phrase de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपना रिकवरी फ़्रेज़ जाँचें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa frasa pemulihan Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica la tua frase di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズの確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구 확인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak frasa pemulihan anda"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź swoją frazę odzyskiwania"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خپل د بیا رغونې عبارت وڅېړئ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique sua frase de recuperação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте фразу восстановления"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் மீட்புச் சொற்றொடரைச் சரிபார்க்கவும்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنا ریکوری فریز جانچیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "核对你的恢复短语"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "核對你的恢復短語"
+          }
+        }
+      }
+    },
+    "Enter these words from your written copy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter these words from your written copy."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل هذه الكلمات من نسختك المكتوبة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib diese Wörter von deiner Abschrift ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresa estas palabras de tu copia escrita."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این کلمات را از نسخه‌ی نوشته‌شده‌ی خود وارد کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez ces mots à partir de votre copie écrite."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी लिखी हुई प्रति से ये शब्द डालें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan kata-kata ini dari salinan tertulis Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci queste parole dalla tua copia scritta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き留めた控えを見て、次の単語を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "적어 둔 사본을 보고 다음 단어를 입력하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan perkataan ini daripada salinan bertulis anda."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz te słowa ze swojej zapisanej kopii."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دا کلمې له خپلې لیکل شوې کاپي څخه ولیکئ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite estas palavras a partir da sua cópia escrita."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите эти слова из своей записи."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் எழுதி வைத்த நகலிலிருந்து இந்தச் சொற்களை உள்ளிடவும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنی لکھی ہوئی کاپی سے یہ الفاظ درج کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请对照你抄写的副本输入这些单词。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請對照你抄下的副本輸入這些單詞。"
+          }
+        }
+      }
+    },
+    "Word %lld" : {
+      "comment" : "The heading of a field: which of the 24 recovery words to type.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Word %lld"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكلمة %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wort %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palabra %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمه‌ی %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्द %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語 %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어 %lld"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkataan %lld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Słowo %lld"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمه %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavra %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слово %lld"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சொல் %lld"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لفظ %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 个单词"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 個單詞"
+          }
+        }
+      }
+    },
+    "That does not match. Check your written copy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That does not match. Check your written copy."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مطابق. راجع نسختك المكتوبة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das stimmt nicht überein. Prüfe deine Abschrift."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No coincide. Revisa tu copia escrita."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مطابقت ندارد. نسخه‌ی نوشته‌شده‌ی خود را بررسی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela ne correspond pas. Vérifiez votre copie écrite."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह मेल नहीं खाता। अपनी लिखी हुई प्रति जाँचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak cocok. Periksa salinan tertulis Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non corrisponde. Controlla la tua copia scritta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致しません。書き留めた控えを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일치하지 않습니다. 적어 둔 사본을 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak sepadan. Semak salinan bertulis anda."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To się nie zgadza. Sprawdź swoją zapisaną kopię."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سمون نه خوري. خپله لیکل شوې کاپي وڅېړئ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não corresponde. Confira sua cópia escrita."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не совпадает. Проверьте свою запись."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பொருந்தவில்லை. நீங்கள் எழுதி வைத்த நகலைச் சரிபார்க்கவும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ مماثل نہیں ہے۔ اپنی لکھی ہوئی کاپی جانچیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不匹配。请检查你抄写的副本。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不相符。請檢查你抄下的副本。"
+          }
+        }
+      }
+    },
+    "Show the words again" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the words again"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار الكلمات مرة أخرى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter erneut anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar las palabras de nuevo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمایش دوباره‌ی کلمات"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher à nouveau les mots"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्द फिर से दिखाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan kata-katanya lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di nuovo le parole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語をもう一度表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어 다시 보기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjukkan perkataan itu sekali lagi"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż słowa ponownie"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمې بیا وښیئ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar as palavras novamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать слова снова"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சொற்களை மீண்டும் காட்டு"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفاظ دوبارہ دکھائیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次显示单词"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次顯示單詞"
+          }
+        }
+      }
+    },
+    "The words are always in English." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The words are always in English."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكلمات باللغة الإنجليزية دائمًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Wörter sind immer auf Englisch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las palabras siempre están en inglés."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمات همیشه به انگلیسی هستند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mots sont toujours en anglais."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्द हमेशा अंग्रेज़ी में होते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata-katanya selalu dalam bahasa Inggris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le parole sono sempre in inglese."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語は常に英語です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어는 항상 영어입니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkataan itu sentiasa dalam bahasa Inggeris."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Słowa są zawsze po angielsku."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمې تل په انګلیسي وي."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As palavras são sempre em inglês."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слова всегда на английском языке."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சொற்கள் எப்போதும் ஆங்கிலத்தில் இருக்கும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفاظ ہمیشہ انگریزی میں ہوتے ہیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单词始终为英文。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "單詞一律為英文。"
+          }
+        }
+      }
+    },
+    "Recovery phrase" : {
+      "comment" : "The 24 words that restore a wallet. The words themselves are always English.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery phrase"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارة الاستعادة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellungsphrase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frase de recuperación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phrase de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवरी फ़्रेज़"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frase di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraza odzyskiwania"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "د بیا رغونې عبارت"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frase de recuperação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фраза восстановления"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீட்புச் சொற்றொடர்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ریکوری فریز"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复短语"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復短語"
+          }
+        }
+      }
+    },
+    "Show recovery phrase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show recovery phrase"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار عبارة الاستعادة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellungsphrase anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar frase de recuperación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمایش عبارت بازیابی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la phrase de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवरी फ़्रेज़ दिखाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan frasa pemulihan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra la frase di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구 보기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjukkan frasa pemulihan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż frazę odzyskiwania"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "د بیا رغونې عبارت وښیئ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar frase de recuperação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать фразу восстановления"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீட்புச் சொற்றொடரைக் காட்டு"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ریکوری فریز دکھائیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示恢复短语"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示恢復短語"
+          }
+        }
+      }
+    },
+    "Enter your 24-word recovery phrase, your 64-character spend key, or the contents of a wallet.key.json from the rand command-line wallet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your 24-word recovery phrase, your 64-character spend key, or the contents of a wallet.key.json from the rand command-line wallet."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل عبارة الاستعادة المكوّنة من 24 كلمة، أو مفتاح الإنفاق المكوّن من 64 حرفًا، أو محتوى ملف wallet.key.json من محفظة سطر الأوامر rand."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib deine Wiederherstellungsphrase aus 24 Wörtern, deinen 64-stelligen Ausgabeschlüssel oder den Inhalt einer wallet.key.json aus der rand-Kommandozeilen-Wallet ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresa tu frase de recuperación de 24 palabras, tu clave de gasto de 64 caracteres o el contenido de un wallet.key.json de la billetera de línea de comandos rand."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی 24 کلمه‌ای، کلید خرج 64 نویسه‌ای خود، یا محتوای یک wallet.key.json از کیف پول خط فرمان rand را وارد کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez votre phrase de récupération de 24 mots, votre clé de dépense de 64 caractères, ou le contenu d'un wallet.key.json du portefeuille en ligne de commande rand."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपना 24 शब्दों का रिकवरी फ़्रेज़, 64 अक्षरों की स्पेंड की, या rand कमांड-लाइन वॉलेट की wallet.key.json की सामग्री डालें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan frasa pemulihan 24 kata, kunci belanja 64 karakter Anda, atau isi wallet.key.json dari dompet baris perintah rand."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci la tua frase di recupero di 24 parole, la tua chiave di spesa di 64 caratteri, oppure il contenuto di un wallet.key.json del portafoglio a riga di comando rand."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24個の単語のリカバリーフレーズ、64文字の支出キー、または rand コマンドラインウォレットの wallet.key.json の内容を入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24개 단어로 된 복구 문구, 64자 지출 키 또는 rand 명령줄 지갑의 wallet.key.json 내용을 입력하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masukkan frasa pemulihan 24 perkataan, kunci perbelanjaan 64 aksara anda, atau kandungan wallet.key.json daripada dompet baris perintah rand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz swoją frazę odzyskiwania z 24 słów, 64-znakowy klucz wydawania lub zawartość pliku wallet.key.json z portfela wiersza poleceń rand."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خپل 24 کلمې د بیا رغونې عبارت، 64 توري د لګښت کیلي، یا د rand د کمانډ لاین والټ څخه د wallet.key.json منځپانګه ولیکئ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite sua frase de recuperação de 24 palavras, sua chave de gasto de 64 caracteres ou o conteúdo de um wallet.key.json da carteira de linha de comando rand."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите фразу восстановления из 24 слов, 64-символьный ключ расходования или содержимое файла wallet.key.json из консольного кошелька rand."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் 24 சொற்கள் கொண்ட மீட்புச் சொற்றொடரை, 64-எழுத்து செலவு விசையை, அல்லது rand கட்டளை-வரி வாலட்டின் wallet.key.json உள்ளடக்கத்தை உள்ளிடவும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنا 24 الفاظ کا ریکوری فریز، 64 حروف کی اسپینڈ کی، یا rand کمانڈ لائن والیٹ کی wallet.key.json کا مواد درج کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入你的 24 个单词的恢复短语、64 字符花费密钥，或 rand 命令行钱包的 wallet.key.json 文件内容。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入你的 24 個單詞的恢復短語、64 個字元花費私鑰，或 rand 命令列錢包的 wallet.key.json 檔案內容。"
+          }
+        }
+      }
+    },
+    "Back up your recovery phrase in Settings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back up your recovery phrase in Settings."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انسخ عبارة الاستعادة احتياطيًا في الإعدادات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere deine Wiederherstellungsphrase in den Einstellungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respalda tu frase de recuperación en Ajustes."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در تنظیمات از عبارت بازیابی خود پشتیبان بگیرید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegardez votre phrase de récupération dans les Paramètres."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स में अपने रिकवरी फ़्रेज़ का बैकअप लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadangkan frasa pemulihan Anda di Pengaturan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai il backup della tua frase di recupero nelle Impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定でリカバリーフレーズをバックアップしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 복구 문구를 백업하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandarkan frasa pemulihan anda dalam Tetapan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób kopię zapasową frazy odzyskiwania w Ustawieniach."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "په امستنو کې د خپل د بیا رغونې عبارت بیک اپ واخلئ."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faça backup da sua frase de recuperação em Configurações."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраните резервную копию фразы восстановления в настройках."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அமைப்புகளில் உங்கள் மீட்புச் சொற்றொடரைக் காப்புப்பிரதி எடுக்கவும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترتیبات میں اپنے ریکوری فریز کا بیک اپ لیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在设置中备份你的恢复短语。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在設定中備份你的恢復短語。"
+          }
+        }
+      }
+    },
+    "The recovery phrase is your spend key written as 24 words. Anyone who sees either can spend your RAND. The key file is what the rand command-line wallet reads." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recovery phrase is your spend key written as 24 words. Anyone who sees either can spend your RAND. The key file is what the rand command-line wallet reads."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارة الاستعادة هي مفتاح الإنفاق مكتوبًا في 24 كلمة. أي شخص يرى أيًا منهما يستطيع إنفاق RAND الخاص بك. ملف المفتاح هو ما تقرؤه محفظة سطر الأوامر rand."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Wiederherstellungsphrase ist dein Ausgabeschlüssel, geschrieben als 24 Wörter. Wer eines von beiden sieht, kann deine RAND ausgeben. Die Schlüsseldatei ist das, was die rand-Kommandozeilen-Wallet liest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frase de recuperación es tu clave de gasto escrita en 24 palabras. Cualquiera que vea una de las dos puede gastar tus RAND. El archivo de clave es lo que lee la billetera de línea de comandos rand."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی همان کلید خرج شماست که به‌صورت 24 کلمه نوشته شده است. هر کس یکی از این دو را ببیند می‌تواند RAND شما را خرج کند. فایل کلید همان چیزی است که کیف پول خط فرمان rand می‌خواند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La phrase de récupération est votre clé de dépense écrite en 24 mots. Quiconque voit l'une ou l'autre peut dépenser vos RAND. Le fichier de clé est ce que lit le portefeuille en ligne de commande rand."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवरी फ़्रेज़ 24 शब्दों में लिखी आपकी स्पेंड की ही है। जो भी इनमें से किसी एक को देखता है वह आपके RAND खर्च कर सकता है। की फ़ाइल वह है जिसे rand कमांड-लाइन वॉलेट पढ़ता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan adalah kunci belanja Anda yang ditulis sebagai 24 kata. Siapa pun yang melihat salah satunya dapat membelanjakan RAND Anda. File kunci adalah yang dibaca oleh dompet baris perintah rand."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frase di recupero è la tua chiave di spesa scritta in 24 parole. Chiunque veda l'una o l'altra può spendere i tuoi RAND. Il file della chiave è ciò che legge il portafoglio a riga di comando rand."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズは、支出キーを24個の単語で表したものです。どちらかを見た人は誰でもあなたの RAND を支出できます。キーファイルは rand コマンドラインウォレットが読み込むファイルです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구는 지출 키를 24개 단어로 적은 것입니다. 둘 중 하나라도 본 사람은 누구나 RAND를 지출할 수 있습니다. 키 파일은 rand 명령줄 지갑이 읽는 파일입니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frasa pemulihan ialah kunci perbelanjaan anda yang ditulis sebagai 24 perkataan. Sesiapa yang melihat salah satunya boleh membelanjakan RAND anda. Fail kunci ialah apa yang dibaca oleh dompet baris perintah rand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fraza odzyskiwania to twój klucz wydawania zapisany jako 24 słowa. Każdy, kto zobaczy jedno z nich, może wydać twoje RAND. Plik klucza to to, co odczytuje portfel wiersza poleceń rand."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "د بیا رغونې عبارت ستاسو د لګښت کیلي ده چې په 24 کلمو لیکل شوې ده. هر څوک چې له دې دواړو یو وویني، ستاسو RAND لګولی شي. د کیلي فایل هغه څه دي چې د rand کمانډ لاین والټ یې لولي."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A frase de recuperação é a sua chave de gasto escrita em 24 palavras. Qualquer pessoa que veja uma das duas pode gastar seus RAND. O arquivo de chave é o que a carteira de linha de comando rand lê."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фраза восстановления — это ваш ключ расходования, записанный 24 словами. Любой, кто увидит фразу или ключ, сможет потратить ваши RAND. Файл ключа читает консольный кошелёк rand."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீட்புச் சொற்றொடர் என்பது 24 சொற்களாக எழுதப்பட்ட உங்கள் செலவு விசை. இரண்டில் ஒன்றைப் பார்க்கும் எவரும் உங்கள் RAND-ஐச் செலவு செய்யலாம். விசைக் கோப்பு என்பது rand கட்டளை-வரி வாலட் படிப்பது."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ریکوری فریز 24 الفاظ میں لکھی ہوئی آپ کی اسپینڈ کی ہی ہے۔ جو بھی ان میں سے کسی ایک کو دیکھ لے وہ آپ کے RAND خرچ کر سکتا ہے۔ کی فائل وہ ہے جسے rand کمانڈ لائن والیٹ پڑھتا ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复短语就是用 24 个单词写成的花费密钥。任何看到其中之一的人都能花费你的 RAND。密钥文件是 rand 命令行钱包读取的文件。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復短語就是以 24 個單詞寫成的花費私鑰。任何人看到其中之一都可以花費你的 RAND。密鑰檔案是 rand 命令列錢包讀取的檔案。"
+          }
+        }
+      }
+    },
+    "Forget this wallet on this phone? Without your recovery phrase or spend key the funds are gone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget this wallet on this phone? Without your recovery phrase or spend key the funds are gone."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تنسى هذه المحفظة على هذا الهاتف؟ بدون عبارة الاستعادة أو مفتاح الإنفاق تضيع الأموال."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Wallet auf diesem Telefon vergessen? Ohne deine Wiederherstellungsphrase oder deinen Ausgabeschlüssel ist das Guthaben verloren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvidar esta billetera en este teléfono? Sin tu frase de recuperación o tu clave de gasto, los fondos se pierden."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این کیف پول روی این گوشی فراموش شود؟ بدون عبارت بازیابی یا کلید خرج، دارایی‌ها از دست می‌روند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oublier ce portefeuille sur ce téléphone ? Sans votre phrase de récupération ou votre clé de dépense, les fonds sont perdus."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन पर इस वॉलेट को भूल जाएँ? आपके रिकवरी फ़्रेज़ या स्पेंड की के बिना धनराशि चली जाएगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupakan dompet ini di ponsel ini? Tanpa frasa pemulihan atau kunci belanja, dana Anda akan hilang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimenticare questo portafoglio su questo telefono? Senza la frase di recupero o la chiave di spesa i fondi sono persi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスマートフォンからこのウォレットを削除しますか？リカバリーフレーズまたは支出キーがなければ、資金は失われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰에서 이 지갑을 삭제할까요? 복구 문구나 지출 키가 없으면 자금은 사라집니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lupakan dompet ini pada telefon ini? Tanpa frasa pemulihan atau kunci perbelanjaan anda, dana akan hilang."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapomnieć ten portfel na tym telefonie? Bez frazy odzyskiwania lub klucza wydawania środki przepadną."
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دا والټ په دې تلیفون کې هېر کړئ؟ د بیا رغونې له عبارت یا د لګښت له کیلي پرته پیسې له منځه ځي."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquecer esta carteira neste celular? Sem a sua frase de recuperação ou chave de gasto, os fundos se perdem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Забыть этот кошелёк на этом телефоне? Без фразы восстановления или ключа расходования средства будут потеряны."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்தத் தொலைபேசியில் இந்த வாலட்டை மறக்கவா? உங்கள் மீட்புச் சொற்றொடர் அல்லது செலவு விசை இல்லாமல் நிதி இழக்கப்படும்."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس فون پر اس والیٹ کو بھول جائیں؟ ریکوری فریز یا اسپینڈ کی کے بغیر فنڈز ہمیشہ کے لیے چلے جائیں گے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在这部手机上忘记此钱包吗？如果没有恢复短语或花费密钥，资金将无法找回。"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在這部手機上忘記此錢包嗎？如果沒有恢復短語或花費私鑰，資金將無法取回。"
+          }
+        }
+      }
+    },
+    "Signer key file, its 64-hex seed or its 24 words" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signer key file, its 64-hex seed or its 24 words"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف مفتاح الموقّع، أو بذرته من 64 حرفًا سداسيًا عشريًا، أو كلماته الـ24"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterzeichner-Schlüsseldatei, ihr Seed aus 64 Hex-Zeichen oder ihre 24 Wörter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivo de clave de firmante, su semilla de 64 hex o sus 24 palabras"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل کلید امضاکننده، seed ۶۴ نویسه‌ای هگز آن، یا 24 کلمه‌ی آن"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier de clé de signataire, sa graine de 64 hex ou ses 24 mots"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हस्ताक्षरकर्ता की फ़ाइल, उसका 64-हेक्स सीड या उसके 24 शब्द"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berkas kunci penanda tangan, seed 64 hex-nya, atau 24 katanya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File della chiave del firmatario, il suo seed di 64 hex o le sue 24 parole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "署名者キーファイル、64 桁16進のシード、または24個の単語"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명자 키 파일, 64자리 16진수 시드 또는 24개 단어"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fail kunci penandatangan, seed 64-hex-nya atau 24 perkataannya"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik klucza sygnatariusza, jego seed w 64 znakach hex lub jego 24 słowa"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "د لاسلیک کوونکي د کیلي فایل، د هغه ۶۴ هېکس seed یا د هغه 24 کلمې"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivo de chave do signatário, sua seed de 64 hex ou suas 24 palavras"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл ключа подписанта, его seed из 64 hex-символов или его 24 слова"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கையொப்பமிடுபவர் விசைக் கோப்பு, அதன் 64-ஹெக்ஸ் சீட் அல்லது அதன் 24 சொற்கள்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دستخط کنندہ کی فائل، اس کا 64-ہیکس سیڈ یا اس کے 24 الفاظ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签名人密钥文件、其 64 位十六进制种子或其 24 个单词"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簽署人金鑰檔案、其 64 位十六進制種子或其 24 個單詞"
+          }
+        }
+      }
+    },
+    "a recovery phrase is 24 words; this has %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a recovery phrase is 24 words; this has %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارة الاستعادة 24 كلمة؛ عدد الكلمات هنا %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eine Wiederherstellungsphrase hat 24 Wörter; diese hat %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "una frase de recuperación tiene 24 palabras; esta tiene %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبارت بازیابی 24 کلمه است؛ این %@ کلمه دارد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "une phrase de récupération compte 24 mots ; celle-ci en a %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवरी फ़्रेज़ में 24 शब्द होते हैं; इसमें %@ हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "frasa pemulihan terdiri dari 24 kata; ini berisi %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "una frase di recupero è di 24 parole; questa ne ha %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リカバリーフレーズは24個の単語です。入力されたのは %@ 個です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구 문구는 24개 단어입니다. 입력된 단어는 %@개입니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "frasa pemulihan ialah 24 perkataan; ini mempunyai %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fraza odzyskiwania ma 24 słowa; liczba słów tutaj: %@"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "د بیا رغونې عبارت 24 کلمې دی؛ دا %@ لري"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uma frase de recuperação tem 24 palavras; esta tem %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "фраза восстановления состоит из 24 слов; здесь слов: %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மீட்புச் சொற்றொடர் என்பது 24 சொற்கள்; இதில் %@ உள்ளன"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ریکوری فریز 24 الفاظ کا ہوتا ہے؛ اس میں %@ ہیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复短语为 24 个单词；这里有 %@ 个"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復短語為 24 個單詞；這裏有 %@ 個"
+          }
+        }
+      }
+    },
+    "word %@ is not a recovery phrase word" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "word %@ is not a recovery phrase word"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكلمة %@ ليست من كلمات عبارة الاستعادة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wort %@ ist kein Wort einer Wiederherstellungsphrase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la palabra %@ no es una palabra de frase de recuperación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلمه‌ی %@ از کلمات عبارت بازیابی نیست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le mot %@ n'est pas un mot de phrase de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्द %@ रिकवरी फ़्रेज़ का शब्द नहीं है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kata %@ bukan kata frasa pemulihan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la parola %@ non è una parola di una frase di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語 %@ はリカバリーフレーズの単語ではありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어 %@은(는) 복구 문구 단어가 아닙니다"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "perkataan %@ bukan perkataan frasa pemulihan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "słowo %@ nie jest słowem frazy odzyskiwania"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ کلمه د بیا رغونې د عبارت کلمه نه ده"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a palavra %@ não é uma palavra de frase de recuperação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "слово %@ не входит в список слов фразы восстановления"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சொல் %@ மீட்புச் சொற்றொடரின் சொல் அல்ல"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لفظ %@ ریکوری فریز کا لفظ نہیں ہے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %@ 个单词不是恢复短语单词"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %@ 個單詞不是恢復短語單詞"
+          }
+        }
+      }
+    },
+    "these 24 words do not belong together: check each word and their order" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "these 24 words do not belong together: check each word and their order"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الكلمات الـ24 لا تتوافق معًا: راجع كل كلمة وترتيبها"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diese 24 Wörter gehören nicht zusammen: Prüfe jedes Wort und die Reihenfolge"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "estas 24 palabras no van juntas: revisa cada palabra y su orden"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "این 24 کلمه با هم جور نیستند: هر کلمه و ترتیب آن‌ها را بررسی کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ces 24 mots ne vont pas ensemble : vérifiez chaque mot et leur ordre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये 24 शब्द एक साथ मेल नहीं खाते: हर शब्द और उनका क्रम जाँचें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 kata ini tidak cocok satu sama lain: periksa setiap kata dan urutannya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "queste 24 parole non vanno insieme: controlla ogni parola e il loro ordine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この24個の単語は組み合わせが正しくありません。各単語と順番を確認してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 24개 단어는 서로 맞지 않습니다. 각 단어와 순서를 확인하세요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 perkataan ini tidak sepadan antara satu sama lain: semak setiap perkataan dan urutannya"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "te 24 słowa do siebie nie pasują: sprawdź każde słowo i ich kolejność"
+          }
+        },
+        "ps" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دا 24 کلمې یو له بل سره سمون نه خوري: هره کلمه او ترتیب یې وڅېړئ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "estas 24 palavras não combinam entre si: confira cada palavra e a ordem delas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "эти 24 слова не подходят друг к другу: проверьте каждое слово и их порядок"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்த 24 சொற்கள் ஒன்றுக்கொன்று பொருந்தவில்லை: ஒவ்வொரு சொல்லையும் அவற்றின் வரிசையையும் சரிபார்க்கவும்"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یہ 24 الفاظ آپس میں میل نہیں کھاتے: ہر لفظ اور ان کی ترتیب جانچیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这 24 个单词不能组成有效的恢复短语：请检查每个单词及其顺序"
+          }
+        },
+        "zh-Hant-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這 24 個單詞不能組成有效的恢復短語：請檢查每個單詞及其順序"
           }
         }
       }

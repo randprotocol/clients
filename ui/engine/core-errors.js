@@ -26,6 +26,8 @@ import { t } from '../i18n.js';
 const EXACT = new Map([
   // ---- importing a key (`import_key`) ----
   ['a spend key is 64 hex characters, or a wallet.key.json', () => t('a spend key is 64 hex characters, or a wallet.key.json')],
+  ['these 24 words do not belong together: check each word and their order', () => t('these 24 words do not belong together: check each word and their order')],
+  ['a signer key is a rand-node keygen file, 64 hex characters or a 24-word recovery phrase', () => t('a signer key is a rand-node keygen file, 64 hex characters or a 24-word recovery phrase')],
   ['key file must be version 2', () => t('key file must be version 2')],
   ['key file has no spend_key', () => t('key file has no spend_key')],
   ['spend_key must be 64 hex characters', () => t('spend_key must be 64 hex characters')],
@@ -208,6 +210,9 @@ const PATTERNED = [
   [/^the call proof is (\d+) bytes, over this chain's (\d+)-byte cap \(max_proof_bytes\); it would be refused, so nothing was built$/,
     (m) => t('the call proof is {n} bytes, over this chain\'s {cap}-byte cap (max_proof_bytes); it would be refused, so nothing was built', { n: m[1], cap: m[2] })],
   [/^a transition reads at most (\d+) cells and writes at most (\d+)$/, (m) => t('a transition reads at most {reads} cells and writes at most {writes}', { reads: m[1], writes: m[2] })],
+  // ---- a recovery phrase (`import_key`, `signer_recovery`): positions, never words ----
+  [/^a recovery phrase is 24 words; this has (\d+)$/, (m) => t('a recovery phrase is 24 words; this has {n}', { n: m[1] })],
+  [/^word (\d+) is not a recovery phrase word$/, (m) => t('word {n} is not a recovery phrase word', { n: m[1] })],
   [/^a transition creates at most (\d+) notes \(pays and mints together\)$/, (m) => t('a transition creates at most {n} notes (pays and mints together)', { n: m[1] })],
 ];
 

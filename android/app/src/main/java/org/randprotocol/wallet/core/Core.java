@@ -57,7 +57,12 @@ public final class Core {
         return object("wallet_info", p("spend_key", spendKey));
     }
 
-    /** 64 hex characters or the contents of a wallet.key.json. */
+    /** The spend key as its 24-word recovery phrase, single spaces (the key itself in words; the address is the same). */
+    public static String recoveryPhrase(String spendKey) throws CoreException {
+        return object("recovery_phrase", p("spend_key", spendKey)).optString("phrase");
+    }
+
+    /** 24-word recovery phrase, 64 hex characters or the contents of a wallet.key.json. */
     public static JSONObject importKey(String input) throws CoreException {
         return object("import_key", p("input", input));
     }

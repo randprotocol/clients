@@ -126,6 +126,10 @@ only network host is the RPC URL the user configures, plus randscan.org when a l
   the key and URL a job is sealed and sent to, and whether the link marked it your own; Settings →
   Prover, `../docs/prover.md` §6) sits beside the spend key under its own account, with the same
   accessibility; the pairing's public fields are in `UserDefaults`, for display only.
+- The backup is the 24-word recovery phrase: the spend key itself in BIP-39's words (the core's
+  `recovery_phrase`), so it is exactly as secret as the key and every existing wallet has one. A new
+  wallet counts as backed up (`Settings.hasBackedUpKey`) only after three of its words are typed
+  back (`RecoveryPhraseCheck`). The words are shown without a copy button and are never stored.
 - A remote proof's pending record (the transaction with its auth proof, about 2.8 MB of hex) is
   held in memory for the length of the send and never written anywhere; an app the system kills
   mid-proof loses it, and nothing is sent.

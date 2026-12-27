@@ -21,7 +21,8 @@ import java.util.Map;
  * ({@code ui/lib/contacts.js}) and iOS's ({@code ContactBook}), word for word in the refusals:
  * <ul>
  *   <li>a name is 1–64 characters (Unicode scalars, as Rust counts {@code chars}) and does not
- *       start with {@code rand1} or {@code randpay:} in any case — a name that looked like an
+ *       start with {@code rand1}, {@code rand2}, {@code rand3} (any address kind, fullnode issue
+ *       #217) or {@code randpay:} in any case — a name that looked like an
  *       address or a link would make "is this a name or a recipient?" ambiguous in the send field;
  *   <li>a name is unique;
  *   <li>an address lives under one name only, so the confirmation line can never name the wrong one.
@@ -34,7 +35,18 @@ import java.util.Map;
  * {@link Backing}: the app's is {@link EncryptedBlob} (EncryptedSharedPreferences), tests use memory.
  */
 public final class Contacts {
-    public static final String NAME_RULE = "a contact name is 1-64 characters and cannot start with rand1 or randpay:";
+    public static final String NAME_RULE = "a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:";
+
+    /** Every shielded-address prefix (fullnode issue #217): rand1 ML-KEM-768 (the wallet's own),
+     *  rand2 ML-KEM-1024, rand3 X25519 + ML-KEM-1024. */
+    public static final String[] ADDRESS_PREFIXES = {"rand1", "rand2", "rand3"};
+
+    /** Whether {@code text} starts like an address of any kind, in any case. */
+    public static boolean looksLikeAddress(String text) {
+        String lower = text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
+        for (String p : ADDRESS_PREFIXES) if (lower.startsWith(p)) return true;
+        return false;
+    }
 
     /** Where the JSON lives. */
     public interface Backing {
@@ -99,7 +111,7 @@ public final class Contacts {
         if (name == null) return L10n.t(R.string.contacts_name_rule, NAME_RULE);
         int chars = name.codePointCount(0, name.length());
         String lower = name.toLowerCase(Locale.ROOT);
-        if (chars == 0 || chars > 64 || lower.startsWith("rand1") || lower.startsWith("randpay:")) return L10n.t(R.string.contacts_name_rule, NAME_RULE);
+        if (chars == 0 || chars > 64 || looksLikeAddress(lower) || lower.startsWith("randpay:")) return L10n.t(R.string.contacts_name_rule, NAME_RULE);
         return null;
     }
 

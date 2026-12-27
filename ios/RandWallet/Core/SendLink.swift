@@ -41,7 +41,9 @@ enum RecipientKind: Equatable {
 
     init(_ text: String) {
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if s.hasPrefix("rand1") { self = .address }
+        // Any address kind (fullnode issue #217): rand1 ML-KEM-768, rand2 ML-KEM-1024, rand3
+        // X25519 + ML-KEM-1024. Whether the chain admits rand2/rand3 is the node's rule.
+        if ContactBook.looksLikeAddress(s) { self = .address }
         else if s.hasPrefix("randpay:") { self = .link }
         else { self = .name }
     }

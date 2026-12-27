@@ -16,6 +16,7 @@ import { avatarMarkup, listMarkup } from '../../lib/rows.js';
 import { unlistedText, canSendAsset, feeDecimals, feeSymbol } from '../../lib/assets.js';
 import { phaseLabel, provingBanner, CANCELLABLE, unknownNotice, unknownConfirm, MEMO_MAX_BYTES, noMemoNotice, proveCost } from './state.js';
 import { t } from '../../i18n.js';
+import { newKemPrefix } from '../../lib/address-kinds.js';
 
 export function shellMarkup() {
   return h`
@@ -302,9 +303,21 @@ export function reviewStepMarkup({ asset, to, units, estimate, canProve, unknown
         <span class="ic">${raw(icons.warning())}</span>
         <span><span class="banner-title">${t('This device cannot prove the transfer')}</span>${canProve.reason || t('Proving is not available here.')}</span>
       </div>`);
+  // A rand2 / rand3 recipient (fullnode issue #217): the chain admits its longer envelope only
+  // from a KEM activation height, and chain 22 has none scheduled, so the node will refuse the
+  // payment after it is proved. Said before the proof, not only after it.
+  const kemPrefix = newKemPrefix(to);
+  const kemNotice = kemPrefix
+    ? raw(h`
+    <div class="banner warn" data-role="kem-notice">
+      <span class="ic">${raw(icons.warning())}</span>
+      <span>${t('This is a {prefix} address, a newer kind that the network accepts only after an upgrade. Until then it refuses the payment and your funds stay in your wallet.', { prefix: kemPrefix })}</span>
+    </div>`)
+    : '';
   return h`
     <h2 class="title" data-role="step-title" tabindex="-1">${t('Review')}</h2>
     ${unknownNoticeMarkup(unknown)}
+    ${kemNotice}
     <p class="confirm-line mono" data-role="confirm-line"></p>
     <p class="confirm-line confirm-memo memo-line mono" data-role="confirm-memo"></p>
     <div class="card">

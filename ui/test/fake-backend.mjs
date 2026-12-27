@@ -36,6 +36,9 @@ export const NO_SPENDABLE_RAND_TEXT = 'a transfer pays its fee in RAND, and this
  * address, in the real grouped shape (four groups of four Crockford digits). NOT the real
  * derivation — the fake has no core — so tests compare against this function, never a literal.
  */
+/** A real 24-word phrase (BIP-39's 0x80… vector), for the screens that show one. */
+export const FAKE_PHRASE = 'letter advice cage absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic avoid letter advice cage absurd amount doctor acoustic bless';
+
 export function fakeFingerprint(address) {
   const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   let h = 2166136261;
@@ -180,11 +183,22 @@ function createBackend(initial = {}, overrides = {}) {
       if (!state.wallet) throw new Error('no wallet');
       return { address: state.wallet.address, pk: state.wallet.pk };
     },
+    // Any kind of address (fullnode issue #217): `rand1`, `rand2` or `rand3`.
     parseAddress: (address) => {
-      const valid = typeof address === 'string' && address.startsWith('rand1') && address.length >= 45;
+      const valid = typeof address === 'string' && /^rand[123]/.test(address) && address.length >= 45;
       return valid ? { valid: true } : { valid: false, reason: 'not a rand1 address' };
     },
+    // OPTIONAL: this wallet's address of another kind. NOT a real derivation: the rand1 address
+    // with its prefix swapped and a scheme tag, enough for a screen to tell the kinds apart.
+    kemAddress: (scheme) => {
+      if (!state.wallet) throw new Error('no wallet');
+      const prefix = { 'ml-kem-768': 'rand1', 'ml-kem-1024': 'rand2', 'x25519-ml-kem-1024': 'rand3' }[scheme];
+      if (!prefix) throw new Error(`${JSON.stringify(scheme)} is not a KEM scheme`);
+      const address = prefix === 'rand1' ? state.wallet.address : `${prefix}${state.wallet.address.slice(5)}${prefix === 'rand2' ? 'm' : 'x'.repeat(4)}`;
+      return { address, scheme, prefix, fingerprint: fakeFingerprint(address) };
+    },
     viewingKey: () => `vk-${state.wallet ? state.wallet.pk : ''}`,
+    recoveryPhrase: () => FAKE_PHRASE,
     exportSpendKey: () => `sk-${state.wallet ? state.wallet.pk : ''}`,
     wipe: () => {
       state.wallet = null;
@@ -378,7 +392,7 @@ function createBackend(initial = {}, overrides = {}) {
   // OPTIONAL in the contract (ui/backend.js): the address-sharing formats. The link grammar here
   // is the real one's shape (`randpay:<address>[?amount=…&asset=…&memo=…]`, percent-encoded
   // memo) without its checks beyond what the screens' tests lean on.
-  const isAddress = (a) => typeof a === 'string' && a.startsWith('rand1') && a.length >= 45;
+  const isAddress = (a) => typeof a === 'string' && /^rand[123]/.test(a) && a.length >= 45;
   const addressDefs = {
     fingerprint: (a) => {
       if (!isAddress(a)) throw new Error('address: not a shielded address');
@@ -412,8 +426,8 @@ function createBackend(initial = {}, overrides = {}) {
     list: () => [...state.contacts.keys()].sort().map((name) => ({ name, address: state.contacts.get(name) })),
     add: (name, address) => {
       const lower = String(name).toLowerCase();
-      if (!name || [...String(name)].length > 64 || lower.startsWith('rand1') || lower.startsWith('randpay:')) {
-        throw new Error('a contact name is 1-64 characters and cannot start with rand1 or randpay:');
+      if (!name || [...String(name)].length > 64 || /^rand[123]/.test(lower) || lower.startsWith('randpay:')) {
+        throw new Error('a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:');
       }
       if (!isAddress(address)) throw new Error('not a shielded address');
       if (state.contacts.has(name)) throw new Error(`a contact named ${name} exists`);
@@ -463,6 +477,7 @@ function createBackend(initial = {}, overrides = {}) {
       state.signers.push({ id: `s${state.signers.length + 1}`, label, index: 1 });
       return signersDefs.list();
     },
+    recovery: ({ scheme }) => ({ phrase: FAKE_PHRASE, scheme: scheme || 'ml-dsa-65', address: 'SignerAddr1', public_key: 'cc'.repeat(16), key_file: `{"seed":"${'5e'.repeat(32)}"}\n` }),
     remove: (id) => { state.signers = state.signers.filter((s) => s.id !== id); return signersDefs.list(); },
     check: () => state.signerCheck,
     sign: (id, proposal, expected, password) => {

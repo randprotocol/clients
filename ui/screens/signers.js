@@ -97,13 +97,16 @@ registerScreen('signers', {
         ${raw(sidebarOffer(ctx))}
         <div class="field"><label class="label" for="signer-label">${t('Label')}</label><input id="signer-label" data-role="label" type="text" maxlength="64" autocomplete="off"></div>
         ${raw(fileField(ctx, { role: 'policy', label: t('Policy file') }))}
-        ${raw(fileField(ctx, { role: 'key', label: t('Signer key file, or its 64-hex seed') }))}
+        ${raw(fileField(ctx, { role: 'key', label: t('Signer key file, its 64-hex seed or its 24 words') }))}
         <div class="field"><label class="label" for="signer-max-fee">${t('Highest fee this signer accepts, in RAND')}</label><input id="signer-max-fee" data-role="max-fee" type="text" inputmode="decimal" value="${formatUnits(BigInt(DEFAULT_MAX_FEE_UNITS))}" autocomplete="off"></div>
         <p class="error field-error" data-role="error" role="alert" hidden></p>
         <button class="btn btn-primary block" type="button" data-role="preview">${t('Check')}</button>
         <div data-role="preview-out"></div>
       </div>
-      <p class="caption">${t('A signer profile is kept in this wallet\'s encrypted vault. Every signature asks for your password again.')}</p>`;
+      <p class="caption">${t('A signer profile is kept in this wallet\'s encrypted vault. Every signature asks for your password again.')}</p>
+      ${raw(typeof group.recovery === 'function' ? h`<h2 class="section-title">${t('Signer key recovery')}</h2>
+      <div class="card stack"><p class="caption">${t('Turn a signer key file into 24 words to write down, or the words back into the file.')}</p>
+        <button class="btn block" type="button" data-go="signer-recovery">${t('Back up or restore a signer key')}</button></div>` : '')}`;
     const errorEl = body.querySelector('[data-role="error"]');
     const out = body.querySelector('[data-role="preview-out"]');
     const field = (r) => body.querySelector(`[data-role="${r}"]`);

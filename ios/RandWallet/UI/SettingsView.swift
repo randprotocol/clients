@@ -16,6 +16,8 @@ struct SettingsView: View {
     @State private var testing = false
     @State private var revealed: (title: String, value: String)?
     @State private var showReveal = false
+    @State private var phraseWords: [String] = []
+    @State private var showPhrase = false
     @State private var confirmForget = false
     @State private var forgetError: String?
     @State private var confirmRescan = false
@@ -57,11 +59,13 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button("Show recovery phrase") { Task { await revealPhrase() } }
+                        .foregroundColor(Theme.negative)
                     Button("Export key file (wallet.key.json)") { Task { await reveal(title: "wallet.key.json", value: wallet.exportKeyFile()) } } // a file name, not a phrase
                     Button("Show spend key") { Task { await reveal(title: String(localized: "Spend key"), value: wallet.exportSpendKey()) } }
                         .foregroundColor(Theme.negative)
                 } header: { Text("Backup") } footer: {
-                    Text("The spend key is the wallet. Anyone who sees it can spend your RAND. The key file is what the rand command-line wallet reads.")
+                    Text("The recovery phrase is your spend key written as 24 words. Anyone who sees either can spend your RAND. The key file is what the rand command-line wallet reads.")
                 }
 
                 Section {
@@ -115,13 +119,14 @@ struct SettingsView: View {
                 }
             }
             .task { await probeProver() }
+            .sheet(isPresented: $showPhrase, onDismiss: { phraseWords = [] }) { RevealPhraseView(words: phraseWords) }
             .sheet(isPresented: $showReveal) {
                 if let r = revealed { RevealView(title: r.title, value: r.value) }
             }
             .confirmationDialog("Rescan the whole tree? Your notes are rebuilt from the chain; nothing is lost.", isPresented: $confirmRescan, titleVisibility: .visible) {
                 Button("Rescan") { Task { await wallet.rescanFromZero() } }
             }
-            .confirmationDialog("Forget this wallet on this phone? Without your spend key backup the funds are gone.", isPresented: $confirmForget, titleVisibility: .visible) {
+            .confirmationDialog("Forget this wallet on this phone? Without your recovery phrase or spend key the funds are gone.", isPresented: $confirmForget, titleVisibility: .visible) {
                 Button("Forget wallet", role: .destructive) {
                     do {
                         try wallet.forgetWallet(contacts: contacts)
@@ -318,6 +323,14 @@ struct SettingsView: View {
         guard let value, await auth.confirmForSecret() else { return }
         revealed = (title, value)
         showReveal = true
+        settings.hasBackedUpKey = true
+    }
+
+    /// Behind the same gate as the spend key: the phrase is that key.
+    private func revealPhrase() async {
+        guard await auth.confirmForSecret(), let phrase = wallet.exportRecoveryPhrase() else { return }
+        phraseWords = phrase.components(separatedBy: " ")
+        showPhrase = true
         settings.hasBackedUpKey = true
     }
 }

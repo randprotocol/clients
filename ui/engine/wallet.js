@@ -472,6 +472,10 @@ export function coreApi(core) {
     keygen: () => call('keygen'),
     walletInfo: (spend_key) => call('wallet_info', { spend_key }),
     importKey: (input) => call('import_key', { input }),
+    // The spend key as 24 words (BIP-39's encoding of the key itself); `importKey` takes them back.
+    recoveryPhrase: (spend_key) => call('recovery_phrase', { spend_key }),
+    // A signer key's file, 64-hex seed or 24 words → all of them, with its address and scheme.
+    signerRecovery: (input, scheme) => call('signer_recovery', { input, ...(scheme ? { scheme } : {}) }),
     parseAddress: (address) => call('parse_address', { address }),
     scanPage: (spend_key, rows) => call('scan_page', { spend_key, rows }),
     rebuiltDeposit: (spend_key, action) => call('rebuilt_deposit', { spend_key, action }),

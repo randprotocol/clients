@@ -489,9 +489,16 @@ final class ProverTests: XCTestCase {
 
     /// A digest shaped like a guest's, for the wire tests; not a guest the core knows.
     static let v2 = String(repeating: "ab", count: 32)
-    /// Chain 17's and 18's guests: bundle guest v3 and the auth guest (split authorisation).
-    static let v3 = "60af094acfe65d85fdb18fb3d06cf9085dcf28c96e59e87f1ee527226e6e3fce"
-    static let auth = "1e4e347f44cf86750b30a9a4bdf9ec9256efe353d4ff8017451eca7d195639c1"
+    /// The current chain's guests, bundle guest v3 and the auth guest (split authorisation). Asked of
+    /// the core: every constraint set moves both digests, and a literal here goes stale unnoticed.
+    static let v3 = currentGuest("hc_bundle")
+    static let auth = currentGuest("hc_auth")
+    private static func currentGuest(_ key: String) -> String {
+        guard let v = try? RandCore.call("version") as? [String: Any], let digest = v[key] as? String, digest.count == 64 else {
+            fatalError("the core's version names no \(key)")
+        }
+        return digest
+    }
 
     /// A bundle guest this core knows that is NOT v3 — v1 or v2, whose witness carries the spend
     /// key — from `version.hc_bundles`; the digest is the core's, never a literal here.

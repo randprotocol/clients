@@ -48,13 +48,17 @@ public class ContactsTest {
     @Test
     public void nameRules() {
         String rule = Contacts.NAME_RULE;
-        assertEquals("a contact name is 1-64 characters and cannot start with rand1 or randpay:", rule);
+        assertEquals("a contact name is 1-64 characters and cannot start with rand1, rand2, rand3 or randpay:", rule);
         assertEquals(rule, Contacts.checkName(""));
         assertEquals(rule, Contacts.checkName("x".repeat(65)));
         assertNull(Contacts.checkName("x".repeat(64)));
         assertEquals(rule, Contacts.checkName("rand1alice"));
         assertEquals(rule, Contacts.checkName("RAND1alice"));
         assertEquals(rule, Contacts.checkName("RandPay:alice"));
+        // Every address kind (fullnode issue #217), in any case; rand4 and other rand… names are names.
+        assertEquals(rule, Contacts.checkName("rand2alice"));
+        assertEquals(rule, Contacts.checkName("RAND3alice"));
+        assertNull(Contacts.checkName("rand4"));
         assertNull(Contacts.checkName("randy"));
         assertNull(Contacts.checkName("alice"));
         // Characters as the CLI counts them (Unicode scalars), not UTF-16 units or bytes.

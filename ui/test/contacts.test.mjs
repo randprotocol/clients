@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './dom-env.mjs';
-import { listContacts, addContact, removeContact, nameOf, CONTACTS_KEY } from '../lib/contacts.js';
+import { listContacts, addContact, removeContact, nameOf, addressOf, CONTACTS_KEY } from '../lib/contacts.js';
 import { mapStorage } from './backend-fixtures.mjs';
 import { unlockedBackend, fakeFingerprint } from './fake-backend.mjs';
 import { mountApp } from './helpers.mjs';
@@ -31,8 +31,8 @@ test('add, list and remove, stored under the `contacts` key', async () => {
 
 test('a name that looks like an address or a link is refused, in any case', async () => {
   const s = mapStorage();
-  for (const bad of ['', 'rand1abc', 'RAND1abc', 'Rand1x', 'randpay:x', 'RandPay:x', 'n'.repeat(65)]) {
-    await assert.rejects(addContact(s, bad, ALICE), /1-64 characters and cannot start with rand1 or randpay:/, JSON.stringify(bad));
+  for (const bad of ['', 'rand1abc', 'RAND1abc', 'Rand1x', 'rand2abc', 'RAND3x', 'Rand3', 'randpay:x', 'RandPay:x', 'n'.repeat(65)]) {
+    await assert.rejects(addContact(s, bad, ALICE), /1-64 characters and cannot start with rand1, rand2, rand3 or randpay:/, JSON.stringify(bad));
   }
   await addContact(s, 'n'.repeat(64), ALICE);
   assert.equal((await listContacts(s)).length, 1, 'exactly 64 characters is allowed');
@@ -159,7 +159,7 @@ test('a refused name is explained on the form, and nothing is saved', async (t) 
   root.querySelector('textarea[name=contact-address]').value = ALICE;
   root.querySelector('[data-role="contact-form"]').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   await app.idle();
-  assert.match(root.textContent, /cannot start with rand1 or randpay:/);
+  assert.match(root.textContent, /cannot start with rand1, rand2, rand3 or randpay:/);
   assert.equal(root.querySelector('[data-role="save-contact"]'), null);
   assert.equal((await b.contacts.list()).length, 0);
 });
@@ -182,4 +182,21 @@ test('settings links to contacts', async (t) => {
   const { app, root } = await mountApp(t, b, { hash: '#settings' });
   await app.idle();
   assert.ok(root.querySelector('[data-go="contacts"]'), 'a way to the contacts screen from settings');
+});
+
+test('rand2 and rand3 are address prefixes too (fullnode issue #217), but rand4 and other rand… names are names', async () => {
+  const s = mapStorage();
+  await addContact(s, 'rand4', ALICE);
+  await addContact(s, 'randall', BOB);
+  assert.deepEqual((await listContacts(s)).map((c) => c.name).sort(), ['rand4', 'randall']);
+});
+
+test('a contact may be a rand2 or rand3 address', async () => {
+  const s = mapStorage();
+  const r2 = `rand2${'k'.repeat(60)}`;
+  const r3 = `rand3${'k'.repeat(60)}`;
+  await addContact(s, 'kyber', r2);
+  await addContact(s, 'hybrid', r3);
+  assert.equal(await addressOf(s, 'hybrid'), r3);
+  assert.equal(await nameOf(s, r2), 'kyber');
 });

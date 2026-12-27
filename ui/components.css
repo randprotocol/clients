@@ -1321,6 +1321,19 @@ body.wide .toast-area { bottom: var(--s-6); }
   text-align: center;
 }
 .hold-reveal .key-mask.masked { color: var(--text-mute); letter-spacing: .35em; user-select: none; }
+.hold-reveal .key-mask > .phrase-grid { flex: 1; }
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  word-break: normal;
+}
+.phrase-grid li { display: flex; gap: var(--s-2); align-items: baseline; }
+.phrase-n { min-width: 2ch; text-align: right; color: var(--text-mute); user-select: none; }
 .hold-btn {
   /* `.btn.block` already sets width: 100%, but `.hold-btn` renders a few px narrower than the
      rest of its column without an explicit width of its own — set it directly rather than lean on
@@ -1417,6 +1430,13 @@ body.wide .narrow { max-width: 440px; margin: 0 auto; }
   background: var(--bg-soft);
   color: var(--text-mute);
 }
+
+/* ------------------------------------------------------------- receive: other address kinds --- */
+/* Receive's "Other address formats" (fullnode issue #217): a native disclosure, closed by default,
+   so the rand1 address stays the one on screen unless the user asks. */
+.address-kinds summary { cursor: pointer; color: var(--text-strong); font-size: 13px; }
+.address-kinds summary::marker { color: var(--text-soft); }
+.address-kinds[open] summary { margin-bottom: var(--s-2); }
 
 /* ------------------------------------------------------------------------- the explore tree --- */
 /* A collapsible JSON tree (ui/screens/explore.js's Lookup result): one `<details>` per

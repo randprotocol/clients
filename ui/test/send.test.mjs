@@ -1831,3 +1831,59 @@ test('CLI-1006: the confirmation read answered with JSON-RPC code 20 says "outco
   assertGone(root.querySelector('[data-action="prove"]'), 'no way to prove it again');
   assertGone(root.querySelector('[data-role="retry"]'), 'and no retry');
 });
+
+// ------------------------------------------------ fullnode issue #217: rand2 / rand3 recipients --
+
+const TO_RAND2 = `rand2${'p'.repeat(60)}`;
+const TO_RAND3 = `rand3${'p'.repeat(60)}`;
+
+test('a rand2 or rand3 address is an address in the recipient field, not a contact name', async () => {
+  const { recipientKind } = await import('../screens/send/state.js');
+  for (const s of [TO, TO_RAND2, TO_RAND3, ' RAND3x ', 'Rand2abc']) assert.equal(recipientKind(s), 'address', s);
+  assert.equal(recipientKind(`randpay:${TO_RAND3}`), 'link');
+  for (const s of ['rand4x', 'random', 'alice']) assert.equal(recipientKind(s), 'name', s);
+});
+
+test('review of a rand3 recipient warns before the proof that the network accepts it only after an upgrade', async (t) => {
+  const b = unlockedBackend({ send: { canProve: async () => ({ ok: true }) } });
+  const { root } = await review(t, b, { to: TO_RAND3 });
+  const notice = root.querySelector('[data-role="kem-notice"]');
+  assert.ok(notice, 'a notice on review');
+  assert.match(notice.textContent, /This is a rand3 address, a newer kind that the network accepts only after an upgrade/);
+  assert.ok(root.querySelector('[data-action="prove"]'), 'still sendable: the chain, not the wallet, decides');
+});
+
+test('review of a rand1 recipient carries no such notice', async (t) => {
+  const b = unlockedBackend({ send: { canProve: async () => ({ ok: true }) } });
+  const { root } = await review(t, b);
+  assertGone(root.querySelector('[data-role="kem-notice"]'), 'the rand2/rand3 notice');
+});
+
+test('explainProvingError: the node refusing a rand2/rand3 envelope is said in words, nothing else changes', () => {
+  const plain = /does not accept payments to rand2 or rand3 addresses yet\. Nothing was sent/;
+  // Chain 22 (no KEM height on the build): the ledger's size error, for a rand2/rand3 payee only.
+  assert.match(explainProvingError('rand_sendTransaction: envelope is 2373 bytes, this chain requires exactly 1860', { to: TO_RAND3 }), plain);
+  assert.match(explainProvingError(new Error('envelope exceeds 2048 bytes'), { to: TO_RAND2 }), plain);
+  // A scheduled height not yet reached: KemNotAllowed names itself, whoever the payee.
+  assert.match(explainProvingError('a ML-KEM-1024 address or envelope is not admitted before the KEM activation height'), plain);
+  // The same size error on a rand1 send is something else, and is passed through.
+  const odd = 'envelope is 1348 bytes, this chain requires exactly 1860';
+  assert.equal(explainProvingError(odd, { to: TO }), odd);
+  assert.equal(explainProvingError(odd), odd);
+});
+
+test('a definite refusal of a rand3 payment lands on the failed step with the plain explanation and Retry', async (t) => {
+  const { b, ctl } = controlledSend();
+  const { root } = await review(t, b, { to: TO_RAND3 });
+  root.querySelector('[data-action="prove"]').click();
+  await turns();
+  ctl.emit('submitting');
+  await turns();
+  const err = new Error('rand_sendTransaction: envelope is 2373 bytes, this chain requires exactly 1860');
+  err.definite = true;
+  ctl.fail(err);
+  await turns();
+  assert.match(root.textContent, /does not accept payments to rand2 or rand3 addresses yet/);
+  assert.match(root.textContent, /Ask the recipient for their rand1 address/);
+  assert.ok(root.querySelector('[data-role="retry"]'));
+});

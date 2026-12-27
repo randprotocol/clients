@@ -49,7 +49,7 @@ emulator's alias for the host) and **Test connection** should report chain id, h
 A debug build allows cleartext HTTP to `10.0.2.2`, `127.0.0.1` and `localhost` only
 (`res/xml/network_security_config.xml`); release builds are HTTPS-only.
 
-Flow to try: Create wallet → save the spend key → Faucet (100 RAND lands after the mint
+Flow to try: Create wallet → write down the 24-word recovery phrase and type back three of its words → Faucet (100 RAND lands after the mint
 commits) → Send 1.5 RAND to a second wallet's address (a bundle proof takes a few minutes on
 the emulator; a notification shows while it runs) → Activity → Disclose this payment → paste
 the transaction key on randscan.org.
@@ -81,7 +81,8 @@ the transaction key on randscan.org.
 ## What the app stores
 
 - The spend key, in `EncryptedSharedPreferences` (AES-256-GCM, Keystore-backed master key).
-  Never the viewing key: it is derived on demand. Beside it, a paired prover's record (Settings →
+  Never the viewing key: it is derived on demand. Nor the 24-word recovery phrase: it is the spend
+  key itself in words (the core's `recovery_phrase`), made when a screen shows it. Beside it, a paired prover's record (Settings →
   Prover, `../docs/prover.md` §6): the token, the key and URL a job is sealed and sent to, and
   whether the link marked the prover as your own; the pairing's public fields are in plain
   preferences, for display only.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 24 words (PhraseGrid): left to right in every language, because the words are English. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <GridLayout android:id="@+id/words" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2" android:orientation="horizontal" android:layoutDirection="ltr" android:paddingLeft="16dp" android:paddingRight="8dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:background="@drawable/bg_surface_card" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" style="@style/Text.Caption" android:text="@string/create_words_english" />
+</LinearLayout>

@@ -25,6 +25,7 @@ import org.randprotocol.wallet.BuildConfig;
 import org.randprotocol.wallet.R;
 import org.randprotocol.wallet.core.Core;
 import org.randprotocol.wallet.databinding.ActivitySettingsBinding;
+import org.randprotocol.wallet.databinding.DialogPhraseBinding;
 import org.randprotocol.wallet.rpc.RpcClient;
 import org.randprotocol.wallet.security.Prefs;
 import org.randprotocol.wallet.wallet.ProverCore;
@@ -128,6 +129,7 @@ public class SettingsActivity extends BaseActivity {
             copy(getString(R.string.clip_viewing_key), viewing, null);
             open(EXPLORER + "/viewing");
         });
+        b.exportPhrase.setOnClickListener(v -> confirmSecret(this::showPhrase));
         b.exportFile.setOnClickListener(v -> confirmSecret(() -> {
             try {
                 String file = wallet().walletInfo().optString("key_file");
@@ -140,12 +142,15 @@ public class SettingsActivity extends BaseActivity {
         b.exportSpend.setOnClickListener(v -> confirmSecret(() -> {
             try {
                 String sk = wallet().walletInfo().optString("spend_key");
-                new AlertDialog.Builder(this)
+                AlertDialog dialog = new AlertDialog.Builder(this)
                         .setTitle(R.string.settings_export_spend)
                         .setMessage(sk)
                         .setPositiveButton(R.string.create_copy, (d, w) -> copy(getString(R.string.clip_spend_key), sk, getString(R.string.copied)))
                         .setNegativeButton(R.string.ok, null)
-                        .show();
+                        .create();
+                // A dialog is a window of its own and does not take the activity's FLAG_SECURE.
+                dialog.getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+                dialog.show();
             } catch (Exception e) {
                 toast(e.getLocalizedMessage());
             }
@@ -421,6 +426,24 @@ public class SettingsActivity extends BaseActivity {
     private static int indexOf(String[] arr, String v) {
         for (int i = 0; i < arr.length; i++) if (arr[i].equals(v)) return i;
         return 0;
+    }
+
+    /** The recovery phrase, to read: no copy action. */
+    private void showPhrase() {
+        try {
+            DialogPhraseBinding p = DialogPhraseBinding.inflate(getLayoutInflater());
+            PhraseGrid.fill(p.phrase.words, RecoveryCheck.words(wallet().recoveryPhrase()));
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle(R.string.settings_export_phrase)
+                    .setView(p.getRoot())
+                    .setPositiveButton(R.string.ok, null)
+                    .create();
+            // A dialog is a window of its own and does not take the activity's FLAG_SECURE.
+            dialog.getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+            dialog.show();
+        } catch (Exception e) {
+            toast(e.getLocalizedMessage());
+        }
     }
 
     private void confirmSecret(Runnable then) {

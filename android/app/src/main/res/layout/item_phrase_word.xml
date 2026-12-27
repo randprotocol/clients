@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One numbered word: half the grid's width. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:paddingTop="6dp" android:paddingBottom="6dp" android:textDirection="ltr" android:gravity="left" style="@style/Text.Mono" android:textSize="14sp" />

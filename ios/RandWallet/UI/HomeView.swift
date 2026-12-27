@@ -32,7 +32,7 @@ struct HomeView: View {
                         Card {
                             HStack {
                                 Image(systemName: "exclamationmark.triangle.fill").foregroundColor(Theme.warning)
-                                Text("Back up your spend key in Settings.").font(.ui(13)).foregroundColor(Theme.text)
+                                Text("Back up your recovery phrase in Settings.").font(.ui(13)).foregroundColor(Theme.text)
                             }
                         }
                     }

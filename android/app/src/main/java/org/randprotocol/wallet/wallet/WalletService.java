@@ -240,6 +240,13 @@ public final class WalletService {
         return Core.walletInfo(sk);
     }
 
+    /** The spend key as 24 English words. A secret like the key: only for a FLAG_SECURE window, never kept. */
+    public String recoveryPhrase() throws CoreException {
+        String sk = vault.spendKey();
+        if (sk == null) throw new CoreException(L10n.t(R.string.error_no_wallet, "no wallet"));
+        return Core.recoveryPhrase(sk);
+    }
+
     public String address() {
         if (cachedAddress == null) {
             try {

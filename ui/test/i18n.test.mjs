@@ -121,6 +121,9 @@ const ALLOWED = new Set([
   // The receive screen's data: the `randpay:` link's scheme, and the fake wallet's address
   // fingerprint (fakeFingerprint of the fake address, Crockford digits split into "DPE5-S6JD-…").
   'randpay', 'DPE', 'JD', 'DEEX',
+  // Receive → Other address formats: the KEM schemes' technical names (fullnode issue #217,
+  // "rand2 · ML-KEM-1024"), the same in every language like the prefixes beside them.
+  'ML', 'KEM',
   // Settings → Prover: the `randprover:` link's scheme (the pairing field's placeholder), and the
   // fake prover pool's member fingerprints (Crockford digits, "6DYD-YDEN-6XYX-YDY5" and the like).
   'randprover', 'DYD', 'YDEN', 'XYX', 'YDY', 'FD', 'ZD', 'GHWN', 'SMN', 'HC',
@@ -162,10 +165,10 @@ function unmarked(root) {
     const rest = String(text)
       .replace(new RegExp(`${MARK_L}[^${MARK_R}]*${MARK_R}`, 'g'), ' ')
       // Addresses, hashes, keys and URLs are data, not sentences.
-      .replace(/rand1[\w…]*/g, ' ').replace(/0x[0-9a-fA-F…]+/g, ' ').replace(/\b[0-9a-f]{16,}\b/g, ' ')
+      .replace(/rand[123][\w…]*/g, ' ').replace(/0x[0-9a-fA-F…]+/g, ' ').replace(/\b[0-9a-f]{16,}\b/g, ' ')
       .replace(/https?:\/\/\S+/g, ' ');
     const words = rest.match(/[A-Za-z][A-Za-z'’]+/g) || [];
-    const leaks = words.filter((w) => !ALLOWED.has(w) && !/^rand1/.test(w) && !/^0x/.test(w));
+    const leaks = words.filter((w) => !ALLOWED.has(w) && !/^rand[123]/.test(w) && !/^0x/.test(w));
     if (leaks.length) out.push(`${where}: "${rest.trim().slice(0, 80)}"`);
   };
   const walk = (node) => {

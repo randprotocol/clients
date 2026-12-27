@@ -239,6 +239,10 @@ export function makeSigners(deps) {
       const signer = await c.msauthSignerImport(cleanText(key), pol);
       return { fingerprint: info.fingerprint, threshold: info.threshold, signers: info.signers, address: info.address, policyHash: info.policy_hash, index: signer.index, publicKey: signer.public_key };
     },
+    /** A signer key as its 24 words and as its key file, from either. Stores nothing. */
+    async recovery({ input, scheme }) {
+      return c.signerRecovery(cleanText(input), scheme);
+    },
     async add({ label, policy, key, password, maxFee }) {
       const name = String(label ?? '').trim();
       if (!name || [...name].length > 64) throw new Error(t('a signer label is 1-64 characters'));

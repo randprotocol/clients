@@ -363,6 +363,8 @@ test('b. before any note: the empty shapes of every read the wallet makes', { sk
   assert.deepEqual(await call('getPeers'), []);
   assert.equal((await call('getSupply')).invariant_holds, true);
   assert.equal((await call('getMempoolInfo')).count, 0);
+  // Operator-side (fullnode v0.8.10, #214): a node older than that answers "method not found".
+  try { assert.equal(typeof (await call('getPqLegacyKeys')), 'object'); } catch (err) { assert.match(String(err && err.message), /method not found|unknown method/i); }
   assert.equal((await call('getEmission')).faucet, true);
 
   // The limits the wallet seals and proves to.

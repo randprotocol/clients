@@ -62,13 +62,13 @@ registerScreen('lock', {
           <span class="ic">${raw(icons.warning())}</span>
           <span>
             <span class="banner-title">${t('This wallet cannot be opened')}</span>
-            ${t('{reason} Your funds are on chain: wipe this device and restore with your recovery key.', {
+            ${t('{reason} Your funds are on chain: wipe this device and restore with your recovery phrase.', {
               reason: (err && err.message) || t('The stored wallet data could not be read.'),
             })}
           </span>
         </div>`;
       wipeBtn.classList.add('btn-primary');
-      wipeBtn.textContent = t('Wipe and restore from your recovery key');
+      wipeBtn.textContent = t('Wipe and restore from your recovery phrase');
     }
 
     async function onSubmit(evt) {
@@ -207,7 +207,7 @@ registerScreen('lock', {
       evt.preventDefault();
       const dialog = ctx.sheet(h`
         <h3 class="sheet-title">${t('Wipe this wallet?')}</h3>
-        <p class="sheet-sub">${t('This removes the wallet from this device. You will need your recovery key to restore it.')}</p>
+        <p class="sheet-sub">${t('This removes the wallet from this device. You will need your recovery phrase to restore it.')}</p>
         <div class="sheet-foot">
           <button class="btn" type="button" data-role="cancel">${t('Keep wallet')}</button>
           <button class="btn danger" type="button" data-role="confirm">${t('Wipe wallet')}</button>

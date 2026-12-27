@@ -10,6 +10,7 @@ import { icons } from '../lib/icons.js';
 import { registerScreen } from '../app.js';
 import { markInvalid, markValid } from '../lib/forms.js';
 import { paintField } from '../lib/entropy.js';
+import { paintPhrase, pickPositions, wordMatches, wordsOf, checkFieldsMarkup } from '../lib/phrase.js';
 import { t } from '../i18n.js';
 
 /** The strength meter's caption for a 0–4 score; read at each change so it follows the language. */
@@ -71,10 +72,10 @@ function passwordFormMarkup({ mode }) {
       <form novalidate class="stack loose">
         ${isImport ? raw(h`
         <label class="field">
-          <span class="label">${t('Recovery key')}</span>
-          <textarea name="key" rows="3" spellcheck="false" autocomplete="off" placeholder="${t('Paste your recovery key')}" aria-describedby="key-hint"></textarea>
-          <span class="hint" id="key-hint">${t('The key you exported when this wallet was created.')}</span>
-          <span class="error" id="key-error">${t('Enter your recovery key.')}</span>
+          <span class="label">${t('Recovery phrase')}</span>
+          <textarea name="key" rows="4" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" dir="ltr" placeholder="${t('Type or paste your 24 words')}" aria-describedby="key-hint"></textarea>
+          <span class="hint" id="key-hint">${t('The 24 words you wrote down. A 64-character recovery key or a wallet.key.json works too.')}</span>
+          <span class="error" id="key-error">${t('Enter your recovery phrase.')}</span>
         </label>`) : ''}
         <label class="field">
           <span class="label">${isImport ? t('New password') : t('Password')}</span>
@@ -197,6 +198,8 @@ registerScreen('import', {
 });
 
 // ----------------------------------------------------------------------------------- backup ---
+const PHRASE_MASK = '•••• •••• •••• •••• •••• •••• •••• ••••';
+
 registerScreen('backup', {
   nav: false, // a security gate — no tab bar/sidebar to tab away through mid-flow
   render() {
@@ -206,58 +209,68 @@ registerScreen('backup', {
         <div class="stack loose">
           <div class="banner">
             <span class="ic">${raw(icons.shield())}</span>
-            <span><span class="banner-title">${t('Save your recovery key')}</span>${t('This key is your wallet. Anyone who has it can spend your funds, and without it a lost device ' +
-              'means lost funds. You can view it again in Settings with your password.')}</span>
+            <span><span class="banner-title">${t('Save your recovery phrase')}</span>${t('These 24 words are your wallet. Anyone who has them can spend your funds, and without them a lost ' +
+              'device means lost funds. Write them down in order and keep them offline. You can view them again in Settings with your password.')}</span>
           </div>
-          <div class="hold-reveal">
-            <span class="key-mask masked" data-role="key">•••• •••• •••• •••• •••• •••• •••• ••••</span>
+          <div class="hold-reveal" data-role="show-step">
+            <span class="key-mask masked" data-role="key">${PHRASE_MASK}</span>
             <button class="btn block hold-btn" type="button" data-role="hold">
               <span class="fill"></span>${raw(icons.eye())}${t('Hold to reveal')}
             </button>
           </div>
           <form novalidate class="stack" data-role="check-form" hidden>
-            <label class="field">
-              <span class="label">${t('Confirm you saved it')}</span>
-              <input name="check" type="text" autocomplete="off" spellcheck="false" placeholder="${t('First 4 characters')}" aria-describedby="check-hint">
-              <span class="hint" id="check-hint">${t('Enter the first 4 characters of your recovery key.')}</span>
-              <span class="error" id="check-error">${t('That does not match — reveal the key again and check.')}</span>
-            </label>
+            <span class="hint">${t('The words are always in English.')}</span>
+            <button class="btn block" type="button" data-role="written">${t('I have written them down')}</button>
+          </form>
+          <form novalidate class="stack" data-role="words-form" hidden>
+            <span class="label">${t('Enter these words from your written copy.')}</span>
+            <div class="stack" data-role="words"></div>
+            <p class="error field-error" data-role="words-error" role="alert" hidden>${t('That does not match. Check your written copy.')}</p>
+            <button class="btn block" type="button" data-role="again">${t('Show the words again')}</button>
             <button class="btn btn-primary block" type="submit">${t('Continue')}</button>
           </form>
         </div>
       </div>`;
   },
   async after(ctx, root) {
-    let key = null;
+    let phrase = null;
     try {
-      key = await ctx.backend.wallet.exportSpendKey();
+      phrase = await ctx.backend.wallet.recoveryPhrase();
     } catch {
-      if (ctx.isCurrent()) ctx.toast(t('Could not load your recovery key.'), { kind: 'negative' });
+      if (ctx.isCurrent()) ctx.toast(t('Could not load your recovery phrase.'), { kind: 'negative' });
     }
-    // The user may have navigated away while the key was being exported. Drop it on the floor
-    // rather than wiring up a screen that is no longer on display: `key` goes out of scope with
+    // The user may have navigated away while the phrase was being made. Drop it on the floor
+    // rather than wiring up a screen that is no longer on display: `phrase` goes out of scope with
     // this function, so it is never written anywhere at all.
-    if (!ctx.isCurrent()) { key = null; return; }
+    if (!ctx.isCurrent()) { phrase = null; return; }
 
     const mask = root.querySelector('[data-role="key"]');
     const holdBtn = root.querySelector('[data-role="hold"]');
-    const form = root.querySelector('[data-role="check-form"]');
-    const input = form.querySelector('input[name=check]');
-    const wrap = input.closest('.field');
+    const showStep = root.querySelector('[data-role="show-step"]');
+    const writtenForm = root.querySelector('[data-role="check-form"]');
+    const form = root.querySelector('[data-role="words-form"]');
+    const fields = root.querySelector('[data-role="words"]');
+    const errorEl = root.querySelector('[data-role="words-error"]');
     let holdTimer = null;
     let revealed = false;
+    let positions = [];
 
+    function remask() {
+      mask.textContent = PHRASE_MASK;
+      mask.classList.add('masked');
+    }
     function reveal() {
-      if (!key) return;
+      if (!phrase) return;
       revealed = true;
-      mask.textContent = key; // the only place the key is ever written: this text node
+      paintPhrase(mask, phrase); // the only place the words are ever written: text nodes in here
       mask.classList.remove('masked');
       holdBtn.classList.remove('holding');
-      form.hidden = false;
+      holdBtn.hidden = true;
+      writtenForm.hidden = false;
     }
     function startHold(evt) {
       evt.preventDefault();
-      if (!key) return;
+      if (!phrase) return;
       holdBtn.classList.add('holding');
       clearTimeout(holdTimer);
       holdTimer = setTimeout(reveal, 650);
@@ -275,21 +288,44 @@ registerScreen('backup', {
     });
     holdBtn.addEventListener('keyup', cancelHold);
 
+    // The words leave the screen before three of them are asked for, or the check proves nothing.
+    root.querySelector('[data-role="written"]').addEventListener('click', () => {
+      if (!revealed || !phrase) return;
+      remask();
+      positions = pickPositions(wordsOf(phrase).length);
+      fields.innerHTML = checkFieldsMarkup(positions);
+      errorEl.setAttribute('hidden', '');
+      showStep.hidden = true;
+      writtenForm.hidden = true;
+      form.hidden = false;
+      const first = fields.querySelector('input');
+      if (first && typeof first.focus === 'function') first.focus();
+    });
+    root.querySelector('[data-role="again"]').addEventListener('click', () => {
+      fields.textContent = '';
+      form.hidden = true;
+      showStep.hidden = false;
+      reveal();
+    });
+
     form.addEventListener('submit', (evt) => {
       evt.preventDefault();
-      if (!revealed || !key || input.value.trim() !== key.slice(0, 4)) {
-        markInvalid(wrap, input, 'check-error');
+      const inputs = [...fields.querySelectorAll('input')];
+      const ok = revealed && phrase && positions.length > 0 && inputs.length === positions.length
+        && inputs.every((input, i) => wordMatches(phrase, positions[i], input.value));
+      if (!ok) {
+        errorEl.removeAttribute('hidden');
         return;
       }
-      markValid(wrap, input, 'check-hint');
       cleanup();
       ctx.go('#home');
     });
 
     function cleanup() {
-      key = null;
+      phrase = null;
       mask.textContent = '';
       mask.classList.add('masked');
+      fields.textContent = '';
       clearTimeout(holdTimer);
     }
     return cleanup;

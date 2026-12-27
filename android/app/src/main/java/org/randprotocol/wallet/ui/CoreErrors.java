@@ -59,6 +59,7 @@ public final class CoreErrors {
     static {
         // ---- importing a key (import_key) ----
         e(R.string.core_err_spend_key_format, "a spend key is 64 hex characters, or a wallet.key.json");
+        e(R.string.core_err_phrase_checksum, "these 24 words do not belong together: check each word and their order");
         e(R.string.core_err_key_file_version, "key file must be version 2");
         e(R.string.core_err_key_file_no_spend_key, "key file has no spend_key");
         e(R.string.core_err_spend_key_hex, "spend_key must be 64 hex characters");
@@ -116,6 +117,9 @@ public final class CoreErrors {
         p("^address: (.+)$", R.string.core_err_address, "address: %1$s", 1);
         p("^bad address: (.+)$", R.string.core_err_bad_address, "bad address: %1$s", 1);
         p("^not a key file: (.+)$", R.string.core_err_not_key_file, "not a key file: %1$s");
+        // ---- a recovery phrase (import_key, msauth_signer_import) ----
+        p("^a recovery phrase is 24 words; this has (\\d+)$", R.string.core_err_phrase_count, "a recovery phrase is 24 words; this has %1$s");
+        p("^word (\\d+) is not a recovery phrase word$", R.string.core_err_phrase_word, "word %1$s is not a recovery phrase word");
         // ---- an address ----
         p("^shielded address decodes to (\\d+) bytes, expected (\\d+)$", R.string.core_err_address_length, "shielded address decodes to %1$s bytes, expected %2$s");
         // ---- a randpay: link ----
