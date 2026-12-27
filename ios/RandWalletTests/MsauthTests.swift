@@ -90,7 +90,7 @@ final class MsauthTests: XCTestCase {
 
     func testConfirmsAndClean() {
         XCTAssertTrue(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: " ss8z"))
-        XCTAssertFalse(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "aak"))
+        XCTAssertFalse(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "ss8"))
         XCTAssertFalse(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "e5k9"))
         XCTAssertEqual(MsauthRules.clean("\u{FEFF} {\"a\":1}\r\n"), "{\"a\":1}")
         XCTAssertEqual(MsauthRules.payees([" rand1a:5 ", "rand1b:2\n"]), ["rand1a:5", "rand1b:2"])

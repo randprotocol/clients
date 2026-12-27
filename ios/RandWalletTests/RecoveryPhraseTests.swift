@@ -122,7 +122,7 @@ final class RecoveryPhraseTests: XCTestCase {
         let good = Array(repeating: "abandon", count: 23) + ["art"]
         XCTAssertEqual(message(good.dropLast().joined(separator: " ")), "a recovery phrase is 24 words; this has 23")
         var unknown = good
-        unknown[6] = "rand"
+        unknown[6] = "kage" // not "rand": four letters are enough for a word, and that is "random"
         XCTAssertEqual(message(unknown.joined(separator: " ")), "word 7 is not a recovery phrase word")
         XCTAssertEqual(message(Array(repeating: "abandon", count: 24).joined(separator: " ")), Self.checksum)
     }

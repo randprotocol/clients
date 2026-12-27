@@ -73,9 +73,9 @@ final class SignScreenTests: XCTestCase {
     }
 
     func testTheConfirmationIgnoresInnerWhitespaceAsTheWebDoes() {
-        XCTAssertTrue(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "a a k 3"))
-        XCTAssertTrue(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: " A-A\tk3\n"))
-        XCTAssertFalse(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "a a k"))
+        XCTAssertTrue(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "s s 8 z"))
+        XCTAssertTrue(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: " S-S\t8z\n"))
+        XCTAssertFalse(MsauthRules.confirms(fingerprint: "SSJG-ERXD-74B6-SS8Z", typed: "s s 8"))
     }
 
     // MARK: rows to entries
@@ -208,11 +208,11 @@ final class SignScreenTests: XCTestCase {
         let m = SignProposalModel(summary: s, verdict: .signable(blocksLeft: 100))
         XCTAssertFalse(m.canSign(typed: "", stale: false))
         XCTAssertFalse(m.canSign(typed: "e5k9", stale: false))
-        XCTAssertFalse(m.canSign(typed: "aak", stale: false))
+        XCTAssertFalse(m.canSign(typed: "ss8", stale: false))
         XCTAssertTrue(m.canSign(typed: "SS8Z", stale: false))
         XCTAssertTrue(m.canSign(typed: " ss8z ", stale: false))
         XCTAssertTrue(m.canSign(typed: "e5k9-ss8z", stale: false) == false, "more than the last four is not the last four")
-        XCTAssertTrue(m.canSign(typed: "a-a-k-3", stale: false), "dashes are ignored")
+        XCTAssertTrue(m.canSign(typed: "s-s-8-z", stale: false), "dashes are ignored")
     }
 
     func testStaleDisarmsSignEvenWhenConfirmed() {
