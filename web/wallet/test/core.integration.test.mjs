@@ -559,3 +559,18 @@ test('the wasm core checks and signs fullnode\'s private-multisig vectors exactl
   const imported = await core.call('msauth_signer_import', { input: seeds.members[2], policy });
   assert.equal(imported.index, 2);
 });
+
+test('signer recovery offers every signature scheme the vendored node has, and restores each', { skip }, async () => {
+  // A scheme the core can turn into words but the screen cannot name is a backup nobody can restore.
+  const { SCHEMES } = await import('../../../ui/screens/signer-recovery.js');
+  const CRYPTO = new URL('../../../core/vendor/fullnode/crates/randprotocol-core/src/crypto.rs', import.meta.url);
+  const names = [...new Set([...readFileSync(CRYPTO, 'utf8').matchAll(/SigScheme::\w+ => "([a-z0-9-]+)"/g)].map((m) => m[1]))];
+  assert.ok(names.includes('ml-dsa-65') && names.includes('dilithium2'), 'the names were found in crypto.rs');
+  assert.deepEqual(SCHEMES.map(([id]) => id).sort(), names.sort());
+  const core = coreApi(await realCore());
+  for (const name of names) {
+    const made = await core.signerRecovery('07'.repeat(32), name);
+    assert.deepEqual(await core.signerRecovery(made.phrase, name), made, name);
+    assert.deepEqual(await core.signerRecovery(made.key_file), made, name);
+  }
+});

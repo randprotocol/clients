@@ -76,6 +76,17 @@ pub fn wallet_phrase(spend_key_hex: &str) -> Result<Value> {
     Ok(json!({ "phrase": phrase_of(&secret).as_str() }))
 }
 
+/// `rand-node keygen`'s file (node `keyfile.rs`), in its field order, so a restored file is the
+/// original byte for byte.
+#[derive(serde::Serialize)]
+struct SignerKeyFile<'a> {
+    seed: String,
+    address: &'a str,
+    public_key: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scheme: Option<String>,
+}
+
 /// `signer_recovery`: a signer key (treasury, validator, private multisig) as its words AND as the
 /// key file `rand-node` reads, from any one of the file, the 64-hex seed or the words.
 ///
@@ -113,16 +124,18 @@ pub fn signer_recovery(input: &str, scheme: Option<&str>) -> Result<Value> {
             return bad("the key file's address is not the one its seed derives");
         }
     }
-    let mut key_file = json!({ "seed": hex::encode(&secret[..]), "address": address, "public_key": public_key });
-    if !scheme.is_legacy() {
-        key_file["scheme"] = json!(scheme.to_string());
-    }
+    let key_file = SignerKeyFile {
+        seed: hex::encode(&secret[..]),
+        address: &address,
+        public_key: &public_key,
+        scheme: (!scheme.is_legacy()).then(|| scheme.to_string()),
+    };
     Ok(json!({
         "phrase": phrase_of(&secret).as_str(),
         "scheme": scheme.to_string(),
         "address": address,
         "public_key": public_key,
-        "key_file": serde_json::to_string_pretty(&key_file).map_err(|e| e.to_string())? + "\n",
+        "key_file": serde_json::to_string_pretty(&key_file).map_err(|e| e.to_string())?,
     }))
 }
 
@@ -201,6 +214,11 @@ mod tests {
             assert_eq!(a["address"], json!(kp.address().to_base58()));
             let file: Value = serde_json::from_str(a["key_file"].as_str().unwrap()).unwrap();
             assert_eq!(file.get("scheme").is_none(), scheme == SigScheme::Dilithium2, "rand-node's own rule");
+            // byte for byte what `rand-node keygen` writes (node `keyfile.rs`): its field order, two
+            // spaces, no final newline, and no scheme for Dilithium2
+            let tag = if scheme == SigScheme::Dilithium2 { String::new() } else { format!(",\n  \"scheme\": \"{name}\"") };
+            let node = format!("{{\n  \"seed\": \"{}\",\n  \"address\": \"{}\",\n  \"public_key\": \"{}\"{tag}\n}}", "42".repeat(32), kp.address().to_base58(), kp.public_key().to_hex());
+            assert_eq!(a["key_file"], json!(node));
             // the file needs no scheme named; the phrase does, and gives back the identical file
             let b = call("signer_recovery", json!({ "input": a["key_file"] })).unwrap();
             let c = call("signer_recovery", json!({ "input": a["phrase"], "scheme": name })).unwrap();

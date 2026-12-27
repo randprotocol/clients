@@ -13,6 +13,7 @@ export const SCHEMES = [
   ['ml-dsa-65', 'ML-DSA-65'],
   ['ml-dsa-87', 'ML-DSA-87'],
   ['ml-dsa-44', 'ML-DSA-44'],
+  ['hybrid-ml-dsa-65-slh-dsa-128s', 'ML-DSA-65 + SLH-DSA-128s'],
   ['dilithium2', 'Dilithium2'],
 ];
 const isFile = (text) => String(text || '').replace(/^\ufeff/, '').trim().startsWith('{');
